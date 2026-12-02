@@ -135,7 +135,6 @@
 
   <div class="app-container">
 
-    <!-- ЭКРАН ЯЗЫКА (только для первого входа) -->
     <div class="screen" id="scr-lang">
       <div class="center-content">
         <h1 class="title" style="text-align:center; margin-bottom:32px;">Language</h1>
@@ -147,7 +146,6 @@
       </div>
     </div>
 
-    <!-- НИКНЕЙМ (только для первого входа) -->
     <div class="screen hidden" id="scr-nick">
       <div class="center-content">
         <h1 class="title" id="t-nickTitle"></h1>
@@ -157,7 +155,6 @@
       </div>
     </div>
 
-    <!-- ГЛАВНАЯ -->
     <div class="screen hidden" id="scr-home">
       <div class="top-bar">
         <div class="daw-btn glass" id="btn-daw">DAW</div>
@@ -178,7 +175,6 @@
       </div>
     </div>
 
-    <!-- ПРОФИЛЬ -->
     <div class="screen hidden" id="scr-prof">
       <div class="scroll-area">
         <div class="header-row">
@@ -341,6 +337,20 @@
       ['t-ach2','ach2'],['t-ach3','ach3'],['t-ach4','ach4']
     ];
 
+    // ===== КОПИРОВАНИЕ ПРОГРЕССА ПРИ СМЕНЕ ЯЗЫКА =====
+    function copyProgress(oldLang, newLang) {
+      if (oldLang === newLang) return;
+      
+      // Копируем прогресс модуля 01
+      var oldKey = 'module01_progress_' + oldLang;
+      var newKey = 'module01_progress_' + newLang;
+      var oldProgress = localStorage.getItem(oldKey);
+      
+      if (oldProgress !== null) {
+        localStorage.setItem(newKey, oldProgress);
+      }
+    }
+
     // ===== МОДАЛКИ =====
     function showLangModal() {
       var t = T[S.lang] || T.ru;
@@ -366,8 +376,13 @@
             btn.style.pointerEvents = 'none';
           }
           btn.onclick = function() {
+            var oldLang = S.lang;
             S.lang = langCode;
             localStorage.setItem('appLang', S.lang);
+            
+            // Копируем прогресс со старого языка на новый
+            copyProgress(oldLang, S.lang);
+            
             hideAllModals();
             render();
           };
