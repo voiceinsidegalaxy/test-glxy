@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>VoiceInsideGalaxy</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -22,7 +21,7 @@
       overflow-x: hidden;
     }
 
-    body.dark .mac-window {
+    body.dark .app-window {
       width: 100%;
       max-width: 420px;
       min-height: calc(100vh - 40px);
@@ -38,183 +37,299 @@
       position: relative;
     }
 
-    body.dark .bg-container {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: 0;
-      overflow: hidden;
-      border-radius: 24px;
-    }
-
-    body.dark .bg-video {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      position: absolute;
-      top: 0; left: 0;
-      opacity: 0.6;
-    }
-
-    body.dark .bg-container::after {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    body.dark .content-area {
+    body.dark .screen {
       flex-grow: 1;
-      overflow-y: auto;
-      position: relative;
-      z-index: 2;
-      padding: 60px 20px 100px 20px;
+      padding: 60px 24px 40px 24px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-    }
-
-    body.dark h1 {
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 24px;
-      color: #fff;
-      text-shadow: 0 4px 20px rgba(0,0,0,0.5);
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeUpLoad 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s forwards;
-    }
-
-    body.dark .links {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-
-    body.dark .link-btn {
-      display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      padding: 14px 20px;
+      gap: 16px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    body.dark .screen-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    body.dark .screen-subtitle {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    body.dark .lang-btn,
+    body.dark .action-btn {
+      width: 100%;
+      padding: 18px 24px;
       background: rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 16px;
       color: #fff;
-      text-decoration: none;
       font-size: 16px;
       font-weight: 600;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-      height: 60px;
       cursor: pointer;
-      opacity: 0;
-      transform: translateY(20px);
       transition: all 0.3s ease;
+      text-align: center;
     }
 
-    body.dark .link-btn.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    body.dark .link-btn:hover {
+    body.dark .lang-btn:hover,
+    body.dark .action-btn:hover {
       background: rgba(255, 255, 255, 0.2);
       border-color: rgba(255, 255, 255, 0.3);
       transform: scale(1.02);
     }
 
-    body.dark .link-btn:active {
+    body.dark .lang-btn:active,
+    body.dark .action-btn:active {
       transform: scale(0.98);
       background: rgba(255, 255, 255, 0.25);
     }
 
-    body.dark .icon-wrapper {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-      overflow: hidden;
+    body.dark .lang-btn.selected {
+      background: rgba(255, 215, 0, 0.2);
+      border-color: rgba(255, 215, 0, 0.5);
+      color: #FFD700;
     }
 
-    body.dark .bg-twitch { background: #9146FF; }
-    body.dark .bg-boosty { background: #f97316; }
-    body.dark .bg-donatepay { background: #22c55e; }
-    body.dark .bg-telegram { background: #26A5E4; }
-    body.dark .bg-tiktok { background: #000000; border: 1px solid rgba(255,255,255,0.2); }
-    body.dark .bg-youtube { background: #FF0000; }
-    body.dark .bg-spotify { background: #1DB954; }
-    body.dark .bg-apple { background: #FA243C; }
-    body.dark .bg-linemusic { background: #06C755; }
-
-    body.dark .icon-wrapper img {
-      width: 24px; height: 24px;
-      display: block;
-      object-fit: contain;
-      filter: brightness(0) invert(1);
-    }
-
-    body.dark .icon-wrapper svg {
-      width: 24px; height: 24px;
-      fill: #fff;
-      display: block;
-    }
-
-    body.dark .bg-telegram i,
-    body.dark .bg-telegram svg {
-      width: 28px !important;
-      height: 28px !important;
-      transform: scale(1.25);
-    }
-
-    body.dark .dock-wrapper {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-    }
-
-    body.dark .dock {
-      width: 195px;
-      height: 58px;
-      padding: 3px;
-      background: rgba(40, 40, 40, 0.6);
-      backdrop-filter: blur(30px) saturate(150%);
-      -webkit-backdrop-filter: blur(30px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    body.dark .input-field {
+      width: 100%;
+      padding: 18px 24px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: center;
+      outline: none;
       transition: all 0.3s ease;
-      overflow: hidden;
+      font-family: 'Inter', sans-serif;
     }
 
-    body.dark .dock:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    body.dark .input-field::placeholder {
+      color: rgba(255,255,255,0.4);
     }
 
-    body.dark .dock-logo img {
-      width: 105%;
-      height: 105%;
-      object-fit: cover;
-      display: block;
+    body.dark .input-field:focus {
+      border-color: rgba(255, 215, 0, 0.5);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    body.dark .action-btn.primary {
+      background: rgba(255, 215, 0, 0.9);
+      color: #000;
+      border-color: rgba(255, 215, 0, 1);
+    }
+
+    body.dark .action-btn.primary:hover {
+      background: rgba(255, 215, 0, 1);
+    }
+
+    body.dark .action-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    body.dark .action-btn:disabled:hover {
+      transform: none;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark .course-card {
+      width: 100%;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 215, 0, 0.5);
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    body.dark .course-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFD700;
+      margin-bottom: 8px;
+    }
+
+    body.dark .course-card-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    body.dark .top-bar {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    body.dark .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    body.dark .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+    }
+
+    body.dark .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    body.dark .back-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+    }
+
+    body.dark .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    body.dark .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 215, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    body.dark .profile-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    body.dark .profile-lang {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    body.dark .stats {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 24px;
+    }
+
+    body.dark .stat-card {
+      flex: 1;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    body.dark .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    body.dark .stat-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    body.dark .setting-item {
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    body.dark .setting-item:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    body.dark .setting-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    body.dark .setting-arrow {
+      font-size: 18px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    body.dark .danger-btn {
+      width: 100%;
+      padding: 16px;
+      background: rgba(255, 59, 48, 0.1);
+      border: 1px solid rgba(255, 59, 48, 0.3);
+      border-radius: 16px;
+      color: #FF3B30;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 16px;
+    }
+
+    body.dark .danger-btn:hover {
+      background: rgba(255, 59, 48, 0.2);
     }
 
     /* ===== СВЕТЛАЯ ТЕМА ===== */
@@ -245,7 +360,7 @@
       66% { transform: translate(-20px, 20px) rotate(-5deg); }
     }
 
-    body.light .app-container {
+    body.light .app-window {
       width: 100%;
       max-width: 420px;
       min-height: 100vh;
@@ -263,68 +378,60 @@
         inset 0 -1px 0 rgba(255, 255, 255, 0.2);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 32px;
       overflow-y: auto;
     }
 
-    body.light .app-container::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, transparent 100%);
-      pointer-events: none;
+    body.light .screen {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      animation: fadeUp 0.4s ease;
     }
 
-    body.light .hero {
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    body.light .hero-title {
-      font-size: 32px;
+    body.light .screen-title {
+      font-size: 28px;
       font-weight: 700;
-      letter-spacing: -0.5px;
       color: #000;
-      margin-bottom: 12px;
-      line-height: 1.2;
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
     }
 
-    body.light .hero-desc {
-      font-size: 16px;
-      line-height: 1.45;
+    body.light .screen-subtitle {
+      font-size: 15px;
       color: #555;
+      text-align: center;
+      margin-bottom: 24px;
+      line-height: 1.4;
       font-weight: 500;
     }
 
-    body.light .buttons {
+    body.light .lang-btn,
+    body.light .action-btn {
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      position: relative;
-      z-index: 1;
-    }
-
-    body.light .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 56px;
+      padding: 18px 24px;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: 999px;
-      font-size: 17px;
+      color: #0077FF;
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      text-decoration: none;
+      cursor: pointer;
       transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-      position: relative;
-      overflow: hidden;
+      text-align: center;
+      box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.4);
     }
 
-    body.light .btn::before {
+    body.light .lang-btn::before,
+    body.light .action-btn::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
@@ -334,43 +441,278 @@
       pointer-events: none;
     }
 
-    body.light .btn:hover { transform: translateY(-2px); }
-    body.light .btn:active { transform: scale(0.96) translateY(0); }
-    body.light .btn span { position: relative; z-index: 1; }
-
-    body.light .btn-light {
-      background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      color: #0077FF;
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.4);
-      border: 1px solid rgba(255, 255, 255, 0.6);
+    body.light .lang-btn,
+    body.light .action-btn {
+      position: relative;
+      overflow: hidden;
     }
 
-    body.light .btn-light:hover {
+    body.light .lang-btn:hover,
+    body.light .action-btn:hover {
+      transform: translateY(-2px);
       background: rgba(255, 255, 255, 0.5);
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
-    body.light .btn-dark {
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      color: #fff;
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+    body.light .lang-btn:active,
+    body.light .action-btn:active {
+      transform: scale(0.96) translateY(0);
+      background: rgba(255, 255, 255, 0.3);
     }
 
-    body.light .btn-dark:hover {
+    body.light .lang-btn.selected {
+      background: rgba(0, 119, 255, 0.15);
+      border-color: rgba(0, 119, 255, 0.4);
+      color: #0077FF;
+    }
+
+    body.light .input-field {
+      width: 100%;
+      padding: 18px 24px;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      color: #1d1d1f;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: center;
+      outline: none;
+      transition: all 0.3s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    body.light .input-field::placeholder {
+      color: rgba(0,0,0,0.4);
+    }
+
+    body.light .input-field:focus {
+      border-color: rgba(0, 119, 255, 0.4);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    body.light .action-btn.primary {
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      border-color: rgba(0, 0, 0, 0.9);
+      box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    body.light .action-btn.primary:hover {
+      background: rgba(0, 0, 0, 0.9);
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
-    /* ===== ПЕРЕКЛЮЧАТЕЛЬ ТЕМ ===== */
+    body.light .action-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    body.light .action-btn:disabled:hover {
+      transform: none;
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    body.light .course-card {
+      width: 100%;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(0, 119, 255, 0.4);
+      border-radius: 24px;
+      text-align: center;
+      box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    body.light .course-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0077FF;
+      margin-bottom: 8px;
+    }
+
+    body.light .course-card-sub {
+      font-size: 14px;
+      color: #555;
+    }
+
+    body.light .top-bar {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    body.light .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #0077FF;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    body.light .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.5);
+      transform: scale(1.1);
+    }
+
+    body.light .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #0077FF;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 10;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    body.light .back-btn:hover {
+      background: rgba(255, 255, 255, 0.5);
+      transform: scale(1.1);
+    }
+
+    body.light .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    body.light .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      border: 2px solid rgba(0, 119, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    body.light .profile-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #000;
+    }
+
+    body.light .profile-lang {
+      font-size: 14px;
+      color: #555;
+    }
+
+    body.light .stats {
+      display: flex;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 24px;
+    }
+
+    body.light .stat-card {
+      flex: 1;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    body.light .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #000;
+      margin-bottom: 4px;
+    }
+
+    body.light .stat-label {
+      font-size: 11px;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    body.light .setting-item {
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    body.light .setting-item:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    body.light .setting-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: #1d1d1f;
+    }
+
+    body.light .setting-arrow {
+      font-size: 18px;
+      color: rgba(0,0,0,0.4);
+    }
+
+    body.light .danger-btn {
+      width: 100%;
+      padding: 16px;
+      background: rgba(255, 59, 48, 0.1);
+      border: 1px solid rgba(255, 59, 48, 0.3);
+      border-radius: 16px;
+      color: #FF3B30;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 16px;
+    }
+
+    body.light .danger-btn:hover {
+      background: rgba(255, 59, 48, 0.2);
+    }
+
+    /* ===== ОБЩЕЕ ===== */
     .theme-toggle {
       position: fixed;
       top: 20px;
@@ -407,156 +749,262 @@
       transform: scale(0.95);
     }
 
-    @keyframes fadeUpLoad {
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Скрываем элементы неактивной темы */
-    body.dark .app-container { display: none; }
-    body.light .mac-window { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body class="dark">
 
-  <!-- Переключатель тем -->
-  <button class="theme-toggle" id="themeToggle" aria-label="Сменить тему">
-    <i class="fas fa-sun"></i>
-  </button>
+  <button class="theme-toggle" id="themeToggle">🌙</button>
 
-  <!-- ТЁМНАЯ ТЕМА -->
-  <div class="mac-window">
-    <div class="bg-container">
-      <video
-        id="myVideo"
-        class="bg-video"
-        autoplay loop muted playsinline
-        webkit-playsinline="true"
-        preload="auto">
-        <source src="video.MP4" type="video/mp4">
-      </video>
+  <div class="app-window">
+
+    <!-- ЭКРАН 1: ВЫБОР ЯЗЫКА -->
+    <div class="screen" id="screen-lang">
+      <h1 class="screen-title">Выбери язык</h1>
+      <div class="lang-btn" data-lang="ru">Русский</div>
+      <div class="lang-btn" data-lang="en">English</div>
+      <div class="lang-btn" data-lang="es">Español</div>
+      <div class="lang-btn" data-lang="ja">日本語</div>
+      <div class="lang-btn" data-lang="ko">한국어</div>
     </div>
 
-    <div class="content-area">
-      <h1>@VoiceInsideGalaxy</h1>
-      <div class="links" id="links-container"></div>
+    <!-- ЭКРАН 2: НИКНЕЙМ -->
+    <div class="screen hidden" id="screen-nick">
+      <button class="back-btn" id="backToLang">←</button>
+      <h1 class="screen-title" id="nickTitle">Как тебя зовут?</h1>
+      <p class="screen-subtitle" id="nickSubtitle">Это имя будет в профиле</p>
+      <input type="text" class="input-field" id="nickInput" placeholder="Введи никнейм" maxlength="20">
+      <button class="action-btn primary" id="nickNext" disabled>Продолжить</button>
     </div>
 
-    <div class="dock-wrapper">
-      <div class="dock">
-        <div class="dock-logo">
-          <img src="Photoroom_20261129_235317.png" alt="Voice Inside Galaxy">
+    <!-- ЭКРАН 3: ГЛАВНЫЙ (КУРС) -->
+    <div class="screen hidden" id="screen-home">
+      <div class="top-bar">
+        <button class="icon-btn" id="themeBtnHome">🌙</button>
+        <button class="icon-btn" id="profileBtn">👤</button>
+      </div>
+      <h1 class="screen-title" id="homeTitle">Выбери курс</h1>
+      <p class="screen-subtitle" id="homeSubtitle">52 модуля от физики звука до сдачи проекта</p>
+      <div class="course-card">
+        <div class="course-card-title" id="courseTitle">Сведение Вокала</div>
+        <div class="course-card-sub" id="courseSub">Открыть карту курса</div>
+      </div>
+      <button class="action-btn" disabled id="openCourseBtn">Открыть карту курса</button>
+    </div>
+
+    <!-- ЭКРАН 4: ПРОФИЛЬ -->
+    <div class="screen hidden" id="screen-profile">
+      <button class="back-btn" id="backToHome">←</button>
+      <div class="profile-header">
+        <div class="avatar">👤</div>
+        <div>
+          <div class="profile-name" id="profileName">User</div>
+          <div class="profile-lang" id="profileLang">Русский</div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- СВЕТЛАЯ ТЕМА -->
-  <div class="app-container">
-    <div class="hero">
-      <h1 class="hero-title">Voice Inside Galaxy</h1>
-      <p class="hero-desc">Курс сведения вокала · 52 модуля · от физики звука до сдачи проекта</p>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-value">0</div>
+          <div class="stat-label" id="statModules">Модулей</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0</div>
+          <div class="stat-label" id="statCards">Карточек</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0</div>
+          <div class="stat-label" id="statStreak">Дней подряд</div>
+        </div>
+      </div>
+
+      <div class="setting-item" id="changeLangBtn">
+        <span class="setting-text" id="settingLang">Язык</span>
+        <span class="setting-arrow">›</span>
+      </div>
+
+      <button class="danger-btn" id="logoutBtn">Сменить аккаунт</button>
     </div>
 
-    <div class="buttons">
-      <a href="#" class="btn btn-light"><span>🎓 Открыть курс</span></a>
-      <a href="#" class="btn btn-light"><span>💬 Telegram канал</span></a>
-      <a href="#" class="btn btn-light"><span>📺 YouTube</span></a>
-      <a href="#" class="btn btn-dark"><span>🎧 Spotify</span></a>
-      <a href="#" class="btn btn-dark"><span>🍎 Apple Music</span></a>
-    </div>
   </div>
 
   <script>
-    // Ссылки для тёмной темы
-    const myLinks = [
-      { name: 'Twitch', url: 'https://twitch.tv/voiceinsidegalaxy', type: 'icon', iconClass: 'fab fa-twitch', colorClass: 'bg-twitch' },
-      { name: 'Boosty', url: '#', type: 'icon', iconClass: 'fas fa-bolt', colorClass: 'bg-boosty' },
-      { name: 'DonatePay', url: '#', type: 'icon', iconClass: 'fas fa-heart', colorClass: 'bg-donatepay' },
-      { name: 'Telegram', url: 'https://t.me/voiceinsidegalaxy', type: 'icon', iconClass: 'fab fa-telegram-plane', colorClass: 'bg-telegram' },
-      { name: 'TikTok', url: '#', type: 'icon', iconClass: 'fab fa-tiktok', colorClass: 'bg-tiktok' },
-      { name: 'YouTube', url: '#', type: 'icon', iconClass: 'fab fa-youtube', colorClass: 'bg-youtube' },
-      { name: 'Spotify', url: '#', type: 'icon', iconClass: 'fab fa-spotify', colorClass: 'bg-spotify' },
-      { name: 'Apple Music', url: '#', type: 'icon', iconClass: 'fab fa-apple', colorClass: 'bg-apple' },
-      { name: 'Line Music', url: '#', type: 'svg', id: 'linemusic', colorClass: 'bg-linemusic' },
-    ];
+    const translations = {
+      ru: {
+        nickTitle: "Как тебя зовут?", nickSubtitle: "Это имя будет в профиле",
+        nickPlaceholder: "Введи никнейм", nickNext: "Продолжить",
+        homeTitle: "Выбери курс", homeSubtitle: "52 модуля от физики звука до сдачи проекта",
+        courseTitle: "Сведение Вокала", courseSub: "Открыть карту курса",
+        profileTitle: "Профиль", statModules: "Модулей", statCards: "Карточек", statStreak: "Дней подряд",
+        settingLang: "Язык", logout: "Сменить аккаунт",
+        langName: "Русский"
+      },
+      en: {
+        nickTitle: "What's your name?", nickSubtitle: "This name will be in your profile",
+        nickPlaceholder: "Enter nickname", nickNext: "Continue",
+        homeTitle: "Choose a course", homeSubtitle: "52 modules from sound physics to project delivery",
+        courseTitle: "Vocal Mixing", courseSub: "Open course map",
+        profileTitle: "Profile", statModules: "Modules", statCards: "Cards", statStreak: "Day streak",
+        settingLang: "Language", logout: "Change account",
+        langName: "English"
+      },
+      es: {
+        nickTitle: "¿Cómo te llamas?", nickSubtitle: "Este nombre estará en tu perfil",
+        nickPlaceholder: "Introduce apodo", nickNext: "Continuar",
+        homeTitle: "Elige un curso", homeSubtitle: "52 módulos desde la física del sonido hasta la entrega",
+        courseTitle: "Mezcla de Voz", courseSub: "Abrir mapa del curso",
+        profileTitle: "Perfil", statModules: "Módulos", statCards: "Tarjetas", statStreak: "Días seguidos",
+        settingLang: "Idioma", logout: "Cambiar cuenta",
+        langName: "Español"
+      },
+      ja: {
+        nickTitle: "あなたの名前", nickSubtitle: "この名前がプロフィールに表示されます",
+        nickPlaceholder: "ニックネームを入力", nickNext: "続ける",
+        homeTitle: "コースを選択", homeSubtitle: "音の物理からプロジェクト納品まで52モジュール",
+        courseTitle: "ボーカルミキシング", courseSub: "コースマップを開く",
+        profileTitle: "プロフィール", statModules: "モジュール", statCards: "カード", statStreak: "連続日数",
+        settingLang: "言語", logout: "アカウント変更",
+        langName: "日本語"
+      },
+      ko: {
+        nickTitle: "이름이 뭐예요?", nickSubtitle: "이 이름이 프로필에 표시됩니다",
+        nickPlaceholder: "닉네임을 입력하세요", nickNext: "계속하기",
+        homeTitle: "코스 선택", homeSubtitle: "소리 물리학부터 프로젝트 완료까지 52개 모듈",
+        courseTitle: "보컬 믹싱", courseSub: "코스 맵 열기",
+        profileTitle: "프로필", statModules: "모듈", statCards: "카드", statStreak: "연속 일수",
+        settingLang: "언어", logout: "계정 변경",
+        langName: "한국어"
+      }
+    };
 
-    // Рендер кнопок тёмной темы
-    document.addEventListener("DOMContentLoaded", function() {
-      const container = document.getElementById('links-container');
-      myLinks.forEach((link, index) => {
-        const a = document.createElement('a');
-        a.href = link.url; a.className = 'link-btn'; a.target = '_blank';
+    let currentLang = null;
+    let currentNick = '';
 
-        const iconDiv = document.createElement('div');
-        iconDiv.className = `icon-wrapper ${link.colorClass}`;
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
 
-        if (link.type === 'icon') {
-          const i = document.createElement('i'); i.className = link.iconClass; iconDiv.appendChild(i);
-        } else if (link.type === 'image') {
-          const img = document.createElement('img'); img.src = link.imgSrc; img.alt = link.name; iconDiv.appendChild(img);
-        } else if (link.type === 'svg') {
-          if (link.id === 'linemusic') {
-            iconDiv.innerHTML = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 24px; fill: none; stroke: #ffffff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; display: block;">
-              <path d="M8 5 L20 2" /><path d="M8 9 L20 6" /><path d="M8 9 V18" />
-              <circle cx="5" cy="18" r="3" /><path d="M20 6 V15" /><circle cx="17" cy="15" r="3" />
-            </svg>`;
-          }
-        }
+    function updateTexts() {
+      const t = translations[currentLang] || translations.ru;
+      document.getElementById('nickTitle').textContent = t.nickTitle;
+      document.getElementById('nickSubtitle').textContent = t.nickSubtitle;
+      document.getElementById('nickInput').placeholder = t.nickPlaceholder;
+      document.getElementById('nickNext').textContent = t.nickNext;
+      document.getElementById('homeTitle').textContent = t.homeTitle;
+      document.getElementById('homeSubtitle').textContent = t.homeSubtitle;
+      document.getElementById('courseTitle').textContent = t.courseTitle;
+      document.getElementById('courseSub').textContent = t.courseSub;
+      document.getElementById('openCourseBtn').textContent = t.courseSub;
+      document.getElementById('profileName').textContent = currentNick || 'User';
+      document.getElementById('profileLang').textContent = t.langName;
+      document.getElementById('statModules').textContent = t.statModules;
+      document.getElementById('statCards').textContent = t.statCards;
+      document.getElementById('statStreak').textContent = t.statStreak;
+      document.getElementById('settingLang').textContent = t.settingLang;
+      document.getElementById('logoutBtn').textContent = t.logout;
+    }
 
-        const textNode = document.createTextNode(link.name);
-        a.appendChild(iconDiv); a.appendChild(textNode); container.appendChild(a);
-      });
-
-      const buttons = document.querySelectorAll('.link-btn');
-      requestAnimationFrame(() => {
-        buttons.forEach((btn, index) => {
-          btn.style.transitionDelay = `${index * 0.05}s`;
-          setTimeout(() => { btn.classList.add('visible'); }, 50 + (index * 50));
-        });
+    // Выбор языка
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        updateTexts();
+        showScreen('screen-nick');
       });
     });
 
-    // Видео автоплей
-    document.addEventListener("DOMContentLoaded", function() {
-      const video = document.getElementById('myVideo');
-      if (video) {
-        video.muted = true;
-        let playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(error => {
-            const playOnInteraction = () => video.play();
-            document.body.addEventListener('touchstart', playOnInteraction, { once: true });
-            document.body.addEventListener('click', playOnInteraction, { once: true });
-          });
-        }
+    // Назад к языку
+    document.getElementById('backToLang').addEventListener('click', () => {
+      currentLang = null;
+      showScreen('screen-lang');
+    });
+
+    // Ввод никнейма
+    const nickInput = document.getElementById('nickInput');
+    const nickNext = document.getElementById('nickNext');
+
+    nickInput.addEventListener('input', () => {
+      currentNick = nickInput.value.trim();
+      nickNext.disabled = currentNick.length < 2;
+    });
+
+    nickNext.addEventListener('click', () => {
+      if (currentNick.length >= 2) {
+        updateTexts();
+        showScreen('screen-home');
       }
     });
 
-    // Переключатель тем
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = themeToggle.querySelector('i');
+    nickInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && currentNick.length >= 2) {
+        updateTexts();
+        showScreen('screen-home');
+      }
+    });
 
-    themeToggle.addEventListener('click', () => {
+    // Профиль
+    document.getElementById('profileBtn').addEventListener('click', () => {
+      updateTexts();
+      showScreen('screen-profile');
+    });
+
+    document.getElementById('backToHome').addEventListener('click', () => {
+      showScreen('screen-home');
+    });
+
+    // Смена языка из профиля
+    document.getElementById('changeLangBtn').addEventListener('click', () => {
+      currentLang = null;
+      currentNick = '';
+      nickInput.value = '';
+      showScreen('screen-lang');
+    });
+
+    // Выход
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      currentLang = null;
+      currentNick = '';
+      nickInput.value = '';
+      showScreen('screen-lang');
+    });
+
+    // Переключатель темы
+    const themeToggle = document.getElementById('themeToggle');
+    const themeBtnHome = document.getElementById('themeBtnHome');
+
+    function toggleTheme() {
       const body = document.body;
       if (body.classList.contains('dark')) {
         body.classList.remove('dark');
         body.classList.add('light');
-        themeIcon.className = 'fas fa-moon';
+        themeToggle.textContent = '☀️';
+        themeBtnHome.textContent = '☀️';
         localStorage.setItem('theme', 'light');
       } else {
         body.classList.remove('light');
         body.classList.add('dark');
-        themeIcon.className = 'fas fa-sun';
+        themeToggle.textContent = '🌙';
+        themeBtnHome.textContent = '🌙';
         localStorage.setItem('theme', 'dark');
       }
-    });
+    }
 
-    // Сохранение выбранной темы
+    themeToggle.addEventListener('click', toggleTheme);
+    themeBtnHome.addEventListener('click', toggleTheme);
+
+    // Сохранение темы
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'light') {
       document.body.classList.remove('dark');
       document.body.classList.add('light');
-      themeIcon.className = 'fas fa-moon';
+      themeToggle.textContent = '☀️';
+      themeBtnHome.textContent = '☀️';
     }
   </script>
 </body>
