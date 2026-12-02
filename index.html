@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>VoiceInsideGalaxy</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --radius-pill: 999px;
+      --radius-card: 24px;
+      --anim-speed: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
@@ -13,761 +19,367 @@
       min-height: 100vh;
       width: 100%;
       overflow-x: hidden;
-      transition: background 0.4s ease, color 0.4s ease;
+      transition: background 0.5s ease, color 0.5s ease;
     }
 
     /* ===== ТЁМНАЯ ТЕМА ===== */
-    body.dark {
-      background-color: #000000;
-      color: #FFFFFF;
-    }
-
-    body.dark .icon-svg { fill: #FFFFFF; stroke: #FFFFFF; }
-    body.dark .icon-stroke { stroke: #FFFFFF; }
-    body.dark .icon-fill { fill: #FFFFFF; }
-
-    body.dark .glass-card {
-      background: rgba(28, 28, 30, 0.6);
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    body.dark { background-color: #000; color: #fff; }
+    
+    body.dark .glass {
+      background: rgba(28, 28, 30, 0.65);
+      backdrop-filter: blur(25px) saturate(150%);
+      -webkit-backdrop-filter: blur(25px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
     }
 
     body.dark .glass-btn {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.15),
-        inset 0 1px 0 rgba(255, 255, 255, 0.15),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      color: #fff;
     }
-
-    body.dark .glass-btn::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 100%);
-      border-radius: inherit;
-      pointer-events: none;
-    }
-
+    
     body.dark .glass-btn-primary {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       color: #000;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow:
-        0 4px 15px rgba(255, 255, 255, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 1),
-        inset 0 -1px 0 rgba(200, 200, 200, 0.5);
-    }
-
-    body.dark .glass-btn-primary::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, transparent 100%);
-      border-radius: inherit;
-      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow: 0 4px 20px rgba(255,255,255,0.15);
     }
 
     body.dark .input-glass {
-      background: rgba(28, 28, 30, 0.6);
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(28, 28, 30, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: #fff;
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
-
     body.dark .input-glass::placeholder { color: rgba(255,255,255,0.4); }
 
-    body.dark .modal-overlay { background: rgba(0, 0, 0, 0.7); }
-    body.dark .modal-box {
-      background: rgba(28, 28, 30, 0.9);
-      backdrop-filter: blur(30px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    body.dark .icon-stroke { stroke: #fff; }
+    body.dark .icon-fill { fill: #fff; }
+    body.dark .achievement-icon { background: rgba(255,255,255,0.15); }
+    body.dark .modal-bg { background: rgba(0,0,0,0.7); }
+    body.dark .modal-content { 
+      background: rgba(28, 28, 30, 0.9); 
+      border: 1px solid rgba(255,255,255,0.15); 
     }
-    body.dark .modal-close-btn {
-      background: rgba(255,255,255,0.15);
-      color: #fff;
-    }
-
-    body.dark .achievement-icon-box { background: rgba(255,255,255,0.2); }
-    body.dark .danger-btn {
-      background: rgba(255, 59, 48, 0.1);
-      border: 1px solid rgba(255, 59, 48, 0.3);
-      color: #FF3B30;
-    }
-    body.dark .danger-btn:hover { background: rgba(255, 59, 48, 0.2); }
-
-    body.dark .divider { border-top-color: rgba(255,255,255,0.1); }
-
-    /* ===== СВЕТЛАЯ ТЕМА ===== */
-    body.light {
-      background: linear-gradient(135deg, #a8dadc 0%, #c6e7f5 50%, #e8f4f8 100%);
-      color: #1d1d1f;
+    body.dark .danger-zone { border-top-color: rgba(255,255,255,0.1); }
+    body.dark .danger-btn { 
+      background: rgba(255, 59, 48, 0.1); 
+      border: 1px solid rgba(255, 59, 48, 0.3); 
+      color: #FF3B30; 
     }
 
-    body.light::before {
-      content: '';
-      position: fixed;
-      top: -50%; left: -50%;
-      width: 200%; height: 200%;
-      background:
-        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.5) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.4) 0%, transparent 50%);
-      animation: float 15s ease-in-out infinite;
-      pointer-events: none;
-      z-index: 0;
+    /* ===== СВЕТЛАЯ ТЕМА (ЧБ акценты) ===== */
+    body.light { 
+      background: linear-gradient(145deg, #f0f2f5 0%, #e2e8f0 100%); 
+      color: #000; 
     }
 
-    @keyframes float {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      33% { transform: translate(30px, -30px) rotate(5deg); }
-      66% { transform: translate(-20px, 20px) rotate(-5deg); }
-    }
-
-    body.light .icon-svg { fill: #000000; stroke: #000000; }
-    body.light .icon-stroke { stroke: #000000; }
-    body.light .icon-fill { fill: #000000; }
-
-    body.light .glass-card {
-      background: rgba(255, 255, 255, 0.4);
+    body.light .glass {
+      background: rgba(255, 255, 255, 0.55);
       backdrop-filter: blur(30px) saturate(180%);
       -webkit-backdrop-filter: blur(30px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.08),
-        0 2px 8px rgba(0, 0, 0, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.8);
     }
 
     body.light .glass-btn {
-      background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      color: #0077FF;
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #000;
     }
-
-    body.light .glass-btn::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, transparent 100%);
-      border-radius: inherit;
-      pointer-events: none;
-    }
-
+    
     body.light .glass-btn-primary {
-      background: rgba(0, 0, 0, 0.85);
+      background: #000;
       color: #fff;
-      border: 1px solid rgba(0, 0, 0, 0.9);
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.3);
-    }
-
-    body.light .glass-btn-primary::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 100%);
-      border-radius: inherit;
-      pointer-events: none;
+      border: 1px solid #000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
     }
 
     body.light .input-glass {
-      background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      color: #1d1d1f;
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #000;
     }
-
     body.light .input-glass::placeholder { color: rgba(0,0,0,0.4); }
 
-    body.light .modal-overlay {
-      background: rgba(0,0,0,0.3);
-      backdrop-filter: blur(5px);
+    body.light .icon-stroke { stroke: #000; }
+    body.light .icon-fill { fill: #000; }
+    body.light .achievement-icon { background: rgba(0,0,0,0.1); }
+    body.light .modal-bg { background: rgba(0,0,0,0.2); backdrop-filter: blur(5px); }
+    body.light .modal-content { 
+      background: rgba(255, 255, 255, 0.9); 
+      border: 1px solid rgba(255,255,255,0.8); 
     }
-    body.light .modal-box {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(30px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    body.light .danger-zone { border-top-color: rgba(0,0,0,0.1); }
+    body.light .danger-btn { 
+      background: rgba(255, 59, 48, 0.08); 
+      border: 1px solid rgba(255, 59, 48, 0.2); 
+      color: #D32F2F; 
     }
-    body.light .modal-close-btn {
-      background: rgba(0,0,0,0.85);
-      color: #fff;
-    }
-
-    body.light .achievement-icon-box { background: rgba(0,0,0,0.15); }
-    body.light .danger-btn {
-      background: rgba(255, 59, 48, 0.1);
-      border: 1px solid rgba(255, 59, 48, 0.3);
-      color: #FF3B30;
-    }
-    body.light .danger-btn:hover { background: rgba(255, 59, 48, 0.2); }
-
-    body.light .divider { border-top-color: rgba(0,0,0,0.1); }
 
     /* ===== ОБЩИЕ СТИЛИ ===== */
     .hidden { display: none !important; }
+    
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .app-container {
-      min-height: 100vh;
-      width: 100%;
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .screen {
-      flex: 1;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      animation: fadeUp 0.3s ease;
+    .app-container { min-height: 100vh; position: relative; z-index: 1; display: flex; flex-direction: column; }
+    
+    .screen { 
+      flex: 1; 
+      padding: 24px; 
+      display: flex; 
+      flex-direction: column; 
+      animation: fadeUp 0.4s var(--anim-speed);
       position: relative;
     }
 
-    .screen-center {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-top: 60px;
-    }
+    .center-content { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 400px; margin: 0 auto; width: 100%; }
 
-    /* Typography */
-    .title {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 12px;
-    }
+    .title { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .subtitle { font-size: 16px; line-height: 1.5; margin-bottom: 32px; opacity: 0.6; font-weight: 400; }
 
-    .subtitle {
-      font-size: 15px;
-      line-height: 22px;
-      margin-bottom: 32px;
-      opacity: 0.7;
-    }
-
-    /* Buttons */
-    .choice-btn, .action-btn, .setting-item {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      padding: 18px 24px;
-      margin-bottom: 12px;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 600;
+    /* Кнопки и инпуты */
+    .btn, .choice-btn {
+      position: relative; overflow: hidden;
+      width: 100%; padding: 18px 24px;
+      margin-bottom: 12px; border-radius: var(--radius-pill);
+      font-size: 17px; font-weight: 600; text-align: center;
+      cursor: pointer; transition: all var(--anim-speed);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
       user-select: none;
-      border-radius: 999px;
     }
 
-    .choice-btn:hover, .action-btn:not(:disabled):hover, .setting-item:hover {
-      transform: translateY(-2px);
-    }
+    .btn:hover, .choice-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn:active, .choice-btn:active { transform: scale(0.97); }
 
-    .choice-btn:active, .action-btn:active, .setting-item:active {
-      transform: scale(0.96) translateY(0);
-    }
+    .btn:disabled { opacity: 0.3; cursor: default; transform: none !important; filter: none !important; }
 
-    .action-btn { margin-top: 24px; }
-
-    .action-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .action-btn:disabled:hover { transform: none; }
-
-    /* Input */
     .input-glass {
-      position: relative;
-      width: 100%;
-      padding: 20px 24px;
-      border-radius: 999px;
-      font-size: 18px;
-      font-weight: 500;
-      text-align: center;
-      outline: none;
-      margin-bottom: 24px;
-      font-family: inherit;
-      transition: all 0.3s ease;
+      width: 100%; padding: 20px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 18px; font-weight: 500; text-align: center;
+      outline: none; margin-bottom: 24px; font-family: inherit;
+      transition: all var(--anim-speed);
     }
+    .input-glass:focus { transform: scale(1.02); }
 
-    .input-glass:focus {
-      transform: scale(1.02);
-    }
-
-    /* Top Bar */
+    /* Верхняя панель */
     .top-bar {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      display: flex;
-      gap: 10px;
-      z-index: 10;
+      position: absolute; top: 20px; right: 24px;
+      display: flex; gap: 12px; z-index: 10;
     }
 
     .daw-btn {
-      position: relative;
-      overflow: hidden;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      padding: 8px 16px; border-radius: 16px;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+      cursor: pointer; transition: all var(--anim-speed);
     }
-
-    .daw-btn:hover { transform: translateY(-2px); }
-    .daw-btn:active { transform: scale(0.96); }
 
     .profile-btn {
-      position: relative;
-      overflow: hidden;
-      width: 44px;
-      height: 44px;
-      border-radius: 22px;
-      padding: 0;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+      width: 44px; height: 44px; border-radius: 22px;
+      padding: 0; cursor: pointer; transition: all var(--anim-speed);
     }
 
-    .profile-btn:hover { transform: translateY(-2px); }
-    .profile-btn:active { transform: scale(0.96); }
-
-    /* Course Card */
-    .course-card {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      padding: 24px;
-      margin-bottom: 12px;
-      border-radius: 20px;
-      text-align: center;
-      border-width: 2px;
-      border-color: #FFD700;
+    /* Курс */
+    .course-wrapper { margin-bottom: 12px; }
+    
+    .course-desc {
+      font-size: 14px; opacity: 0.7; text-align: center;
+      margin-top: -8px; margin-bottom: 24px;
+      max-height: 0; overflow: hidden; opacity: 0;
+      transition: all 0.4s ease;
     }
+    .course-desc.visible { max-height: 60px; opacity: 1; margin-bottom: 24px; }
 
-    .course-card-text {
-      color: #FFD700;
-      font-size: 18px;
-      font-weight: 600;
-    }
-
-    /* Profile Screen */
-    .scroll-content {
-      flex: 1;
-      overflow-y: auto;
-      padding-bottom: 40px;
-    }
-
-    .header-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 32px;
-      margin-top: 10px;
-    }
-
+    /* Профиль */
+    .scroll-area { flex: 1; overflow-y: auto; padding-bottom: 40px; }
+    
+    .header-row { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; margin-top: 10px; }
+    
     .back-btn {
-      position: relative;
-      overflow: hidden;
-      width: 40px;
-      height: 40px;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all var(--anim-speed); flex-shrink: 0;
     }
+    .back-btn:hover { transform: scale(1.1); }
 
-    .back-btn:hover { transform: translateY(-2px); }
-    .back-btn:active { transform: scale(0.96); }
+    .header-title { font-size: 24px; font-weight: 700; }
 
-    .header-title {
-      font-size: 22px;
-      font-weight: 700;
+    .profile-header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
+    .avatar { 
+      width: 64px; height: 64px; border-radius: 32px; 
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; 
     }
-
-    .profile-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-
-    .avatar-large {
-      position: relative;
-      overflow: hidden;
-      width: 64px;
-      height: 64px;
-      border-radius: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
     .profile-info { flex: 1; }
+    .p-name { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .p-lang { font-size: 14px; opacity: 0.6; }
 
-    .profile-name {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 4px;
+    .stats-grid { display: flex; gap: 12px; margin-bottom: 32px; }
+    .stat-card { 
+      flex: 1; padding: 16px; border-radius: var(--radius-card); 
+      display: flex; flex-direction: column; align-items: center; gap: 6px; 
     }
+    .stat-val { font-size: 24px; font-weight: 700; }
+    .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.6; }
 
-    .profile-lang {
-      font-size: 14px;
-      opacity: 0.7;
-    }
+    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
 
-    .stats-grid {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 32px;
+    .achievements-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .achievement { 
+      width: calc(25% - 9px); padding: 16px 8px; 
+      border-radius: var(--radius-card); display: flex; 
+      flex-direction: column; align-items: center; gap: 8px; 
     }
-
-    .stat-card {
-      position: relative;
-      overflow: hidden;
-      flex: 1;
-      padding: 16px;
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .stat-value {
-      font-size: 24px;
-      font-weight: 700;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      opacity: 0.7;
-    }
-
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .achievements-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .achievement {
-      position: relative;
-      overflow: hidden;
-      width: calc(25% - 9px);
-      padding: 16px 8px;
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .achievement-icon-box {
-      width: 24px;
-      height: 24px;
-      border-radius: 12px;
-    }
-
-    .achievement-name {
-      font-size: 10px;
-      line-height: 1.3;
-      opacity: 0.7;
-      text-align: center;
-    }
+    .ach-icon { width: 24px; height: 24px; border-radius: 12px; }
+    .ach-name { font-size: 10px; line-height: 1.3; opacity: 0.6; text-align: center; }
 
     .settings-list { margin-bottom: 32px; }
-
     .setting-item {
-      justify-content: space-between;
-      padding: 16px 20px;
-      margin-bottom: 8px;
+      justify-content: space-between; padding: 16px 20px;
+      margin-bottom: 8px; text-align: left;
     }
+    .setting-text { font-size: 16px; font-weight: 500; flex: 1; }
+    .chevron { width: 18px; height: 18px; opacity: 0.5; flex-shrink: 0; }
 
-    .setting-text {
-      font-size: 15px;
-      font-weight: 500;
-      text-align: left;
-      flex: 1;
+    .danger-zone { margin-top: 40px; padding-top: 20px; border-top-width: 1px; border-top-style: solid; }
+    .danger-btn { 
+      width: 100%; padding: 16px; border-radius: var(--radius-pill); 
+      font-size: 16px; font-weight: 600; cursor: pointer; text-align: center; 
+      transition: all var(--anim-speed); border: none; background: transparent;
     }
-
-    .setting-arrow {
-      font-size: 18px;
-      opacity: 0.5;
-      flex-shrink: 0;
-      margin-left: 8px;
-    }
-
-    .divider {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top-width: 1px;
-      border-top-style: solid;
-    }
-
-    .danger-btn {
-      width: 100%;
-      padding: 16px;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-      border: none;
-    }
-
     .danger-btn:hover { transform: translateY(-2px); }
-    .danger-btn:active { transform: scale(0.96); }
 
-    /* Modal */
+    /* Модалка */
     .modal-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      animation: fadeIn 0.2s ease;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 100; animation: fadeIn 0.2s ease;
     }
-
-    .modal-box {
-      border-radius: 20px;
-      padding: 32px 40px;
-      text-align: center;
-      width: 80%;
-      max-width: 320px;
-      animation: scaleUp 0.2s ease;
+    .modal-content {
+      border-radius: 24px; padding: 32px; text-align: center;
+      width: 85%; max-width: 300px; animation: scaleIn 0.3s var(--anim-speed);
     }
-
-    .modal-text {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 20px;
-      letter-spacing: -0.3px;
+    .modal-text { font-size: 20px; font-weight: 700; margin-bottom: 24px; }
+    .modal-close { 
+      padding: 12px 32px; border-radius: var(--radius-pill); 
+      font-size: 15px; font-weight: 600; cursor: pointer; border: none; 
+      transition: all var(--anim-speed);
     }
-
-    .modal-close-btn {
-      padding: 10px 24px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-block;
-      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-      border: none;
-    }
-
-    .modal-close-btn:hover { transform: scale(1.05); }
-    .modal-close-btn:active { transform: scale(0.96); }
+    .modal-close:hover { transform: scale(1.05); }
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes scaleUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-    /* SVG Icons */
-    .icon-svg {
-      width: 24px;
-      height: 24px;
-      display: block;
-    }
-
-    .icon-svg-sm {
-      width: 18px;
-      height: 18px;
-    }
-
-    .icon-svg-lg {
-      width: 32px;
-      height: 32px;
-    }
+    /* SVG Icons iOS Style */
+    .svg-icon { width: 24px; height: 24px; display: block; }
+    .svg-sm { width: 18px; height: 18px; }
+    .svg-lg { width: 32px; height: 32px; }
   </style>
 </head>
 <body class="dark">
 
   <div class="app-container">
 
-    <!-- SCREEN: LANGUAGE -->
-    <div class="screen" id="screen-lang">
-      <div class="screen-center">
-        <div class="choice-btn glass-btn" data-lang="ru">Русский</div>
-        <div class="choice-btn glass-btn" data-lang="en">English</div>
+    <!-- ЯЗЫК -->
+    <div class="screen" id="scr-lang">
+      <div class="center-content">
+        <h1 class="title" style="text-align:center; margin-bottom:32px;">Language</h1>
+        <div class="choice-btn glass" data-lang="ru">Русский</div>
+        <div class="choice-btn glass" data-lang="en">English</div>
+        <div class="choice-btn glass" data-lang="es">Español</div>
+        <div class="choice-btn glass" data-lang="ja">日本語</div>
+        <div class="choice-btn glass" data-lang="ko">한국어</div>
       </div>
     </div>
 
-    <!-- SCREEN: NICKNAME -->
-    <div class="screen hidden" id="screen-nick">
-      <div class="screen-center">
+    <!-- НИКНЕЙМ -->
+    <div class="screen hidden" id="scr-nick">
+      <div class="center-content">
         <h1 class="title" id="t-nickTitle"></h1>
-        <p class="subtitle" id="t-nickSubtitle"></p>
-        <input type="text" class="input-glass" id="nickInput" maxlength="20" autocomplete="off">
-        <button class="action-btn glass-btn-primary" id="btn-nickNext" disabled></button>
+        <p class="subtitle" id="t-nickSub"></p>
+        <input type="text" class="input-glass" id="inp-nick" maxlength="20" autocomplete="off">
+        <button class="btn glass-btn-primary" id="btn-next" disabled></button>
       </div>
     </div>
 
-    <!-- SCREEN: HOME -->
-    <div class="screen hidden" id="screen-home">
+    <!-- ГЛАВНАЯ -->
+    <div class="screen hidden" id="scr-home">
       <div class="top-bar">
-        <div class="daw-btn glass-btn" id="btn-daw">DAW</div>
-        <div class="profile-btn glass-btn" id="btn-profile">
-          <svg class="icon-svg icon-svg-sm icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="daw-btn glass" id="btn-daw">DAW</div>
+        <div class="profile-btn glass" id="btn-prof">
+          <svg class="svg-icon svg-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="12" cy="8" r="4" class="icon-fill"/>
-            <path d="M4 20c0-4 4-7 8-7s8 3 8 7" class="icon-fill"/>
+            <path d="M4 20c0-4 3.5-7 8-7s8 3 8 7" class="icon-fill"/>
           </svg>
         </div>
       </div>
 
-      <div class="screen-center">
+      <div class="center-content" style="padding-top:40px;">
         <h1 class="title" id="t-homeTitle"></h1>
-        <p class="subtitle" id="t-homeSubtitle"></p>
-
-        <div class="course-card glass-card">
-          <span class="course-card-text" id="t-courseBtn"></span>
+        
+        <div class="course-wrapper">
+          <div class="btn glass" id="btn-course" style="border-width:2px; border-color:#FFD700;">
+            <span id="t-courseName" style="color:#FFD700;"></span>
+          </div>
+          <div class="course-desc" id="courseDesc"></div>
         </div>
 
-        <button class="action-btn glass-btn" disabled id="t-courseAction"></button>
+        <button class="btn glass" disabled id="t-courseAction"></button>
       </div>
     </div>
 
-    <!-- SCREEN: PROFILE -->
-    <div class="screen hidden" id="screen-profile">
-      <div class="scroll-content">
+    <!-- ПРОФИЛЬ -->
+    <div class="screen hidden" id="scr-prof">
+      <div class="scroll-area">
         <div class="header-row">
-          <div class="back-btn glass-btn" id="btn-back-home">
-            <svg class="icon-svg icon-svg-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <div class="back-btn glass" id="btn-back">
+            <svg class="svg-icon svg-sm" viewBox="0 0 24 24" fill="none">
               <path d="M15 18l-6-6 6-6" class="icon-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h2 class="header-title" id="t-profileTitle"></h2>
+          <h2 class="header-title" id="t-profTitle"></h2>
         </div>
 
         <div class="profile-header">
-          <div class="avatar-large glass-card">
-            <svg class="icon-svg icon-svg-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <div class="avatar glass">
+            <svg class="svg-icon svg-lg" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="8" r="4" class="icon-fill"/>
-              <path d="M4 20c0-4 4-7 8-7s8 3 8 7" class="icon-fill"/>
+              <path d="M4 20c0-4 3.5-7 8-7s8 3 8 7" class="icon-fill"/>
             </svg>
           </div>
           <div class="profile-info">
-            <div class="profile-name" id="display-nickname">User</div>
-            <div class="profile-lang" id="t-langName"></div>
+            <div class="p-name" id="disp-nick">User</div>
+            <div class="p-lang" id="t-langName"></div>
           </div>
         </div>
 
         <div class="stats-grid">
-          <div class="stat-card glass-card">
-            <div class="stat-value">0</div>
-            <div class="stat-label" id="t-statModules"></div>
-          </div>
-          <div class="stat-card glass-card">
-            <div class="stat-value">0</div>
-            <div class="stat-label" id="t-statCards"></div>
-          </div>
-          <div class="stat-card glass-card">
-            <div class="stat-value">0</div>
-            <div class="stat-label" id="t-statStreak"></div>
-          </div>
+          <div class="stat-card glass"><div class="stat-val">0</div><div class="stat-lbl" id="t-statMod"></div></div>
+          <div class="stat-card glass"><div class="stat-val">0</div><div class="stat-lbl" id="t-statCard"></div></div>
+          <div class="stat-card glass"><div class="stat-val">0</div><div class="stat-lbl" id="t-statStreak"></div></div>
         </div>
 
-        <h3 class="section-title" id="t-achievementsTitle"></h3>
+        <h3 class="section-title" id="t-achTitle"></h3>
         <div class="achievements-grid">
-          <div class="achievement glass-card">
-            <div class="achievement-icon-box"></div>
-            <div class="achievement-name" id="t-achFirst"></div>
-          </div>
-          <div class="achievement glass-card">
-            <div class="achievement-icon-box"></div>
-            <div class="achievement-name" id="t-achPerfect"></div>
-          </div>
-          <div class="achievement glass-card">
-            <div class="achievement-icon-box"></div>
-            <div class="achievement-name" id="t-achMarathon"></div>
-          </div>
-          <div class="achievement glass-card">
-            <div class="achievement-icon-box"></div>
-            <div class="achievement-name" id="t-achExplorer"></div>
-          </div>
+          <div class="achievement glass"><div class="ach-icon"></div><div class="ach-name" id="t-ach1"></div></div>
+          <div class="achievement glass"><div class="ach-icon"></div><div class="ach-name" id="t-ach2"></div></div>
+          <div class="achievement glass"><div class="ach-icon"></div><div class="ach-name" id="t-ach3"></div></div>
+          <div class="achievement glass"><div class="ach-icon"></div><div class="ach-name" id="t-ach4"></div></div>
         </div>
 
-        <h3 class="section-title" id="t-settingsTitle"></h3>
+        <h3 class="section-title" id="t-setTitle"></h3>
         <div class="settings-list">
-          <div class="setting-item glass-btn" id="btn-change-lang">
-            <span class="setting-text" id="t-settingLang"></span>
-            <svg class="icon-svg icon-svg-sm setting-arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M9 6l6 6-6 6" class="icon-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+          <div class="btn setting-item glass" id="btn-lang">
+            <span class="setting-text" id="t-setLang"></span>
+            <svg class="svg-icon svg-sm chevron" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" class="icon-stroke" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
-          <div class="setting-item glass-btn" id="btn-change-theme">
-            <span class="setting-text" id="t-settingTheme">Тема</span>
-            <svg class="icon-svg icon-svg-sm setting-arrow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M9 6l6 6-6 6" class="icon-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+          <div class="btn setting-item glass" id="btn-theme">
+            <span class="setting-text" id="t-setTheme"></span>
+            <svg class="svg-icon svg-sm chevron" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" class="icon-stroke" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
         </div>
 
-        <div class="divider">
+        <div class="danger-zone">
           <button class="danger-btn" id="btn-logout"></button>
         </div>
       </div>
@@ -775,212 +387,151 @@
 
   </div>
 
-  <!-- MODAL -->
-  <div class="modal-overlay hidden" id="modal-soon">
-    <div class="modal-box">
+  <!-- МОДАЛКА DAW -->
+  <div class="modal-overlay hidden" id="modal-daw">
+    <div class="modal-content">
       <div class="modal-text" id="t-soon"></div>
-      <button class="modal-close-btn" id="btn-close-modal">OK</button>
+      <button class="modal-close glass-btn-primary" id="btn-modal-close">OK</button>
     </div>
   </div>
 
   <script>
-    const translations = {
+    const T = {
       ru: {
-        nicknameTitle: "Как тебя зовут",
-        nicknameSubtitle: "Это имя будет отображаться в профиле",
-        nicknamePlaceholder: "Введи никнейм",
-        nicknameNext: "Продолжить",
-        homeTitle: "Выбери курс",
-        homeSubtitle: "52 модуля от физики звука до сдачи проекта",
-        courseBtn: "Сведение Вокала",
-        courseAction: "Открыть карту курса",
-        soon: "Скоро",
-        profileTitle: "Профиль",
-        statModules: "Модулей",
-        statCards: "Карточек",
-        statStreak: "Дней подряд",
-        achievementsTitle: "Достижения",
-        settingsTitle: "Настройки",
-        settingLang: "Язык",
-        settingTheme: "Тема",
-        themeDark: "Тёмная",
-        themeLight: "Светлая",
-        logout: "Сменить аккаунт",
-        achFirst: "Первый шаг",
-        achPerfect: "Без ошибок",
-        achMarathon: "Марафонец",
-        achExplorer: "Исследователь",
-        confirmLogout: "Сменить аккаунт? Все данные будут удалены.",
-        langName: "Русский",
-        ok: "OK",
-        cancel: "Отмена"
+        nickTitle: "Как тебя зовут?", nickSub: "Это имя будет в профиле", nickPh: "Никнейм", nickNext: "Продолжить",
+        homeTitle: "Выбери курс", courseName: "Сведение Вокала", courseDesc: "52 модуля от физики звука до сдачи проекта", courseAct: "Открыть карту курса",
+        soon: "Скоро", profTitle: "Профиль", langName: "Русский",
+        statMod: "Модулей", statCard: "Карточек", statStreak: "Дней подряд",
+        achTitle: "Достижения", setTitle: "Настройки", setLang: "Язык", setTheme: "Тема",
+        themeDark: "Тёмная", themeLight: "Светлая", logout: "Сменить аккаунт",
+        ach1: "Первый шаг", ach2: "Без ошибок", ach3: "Марафонец", ach4: "Исследователь",
+        confirmOut: "Сменить аккаунт? Прогресс будет удален."
       },
       en: {
-        nicknameTitle: "What's your name",
-        nicknameSubtitle: "This name will appear in your profile",
-        nicknamePlaceholder: "Enter nickname",
-        nicknameNext: "Continue",
-        homeTitle: "Choose a course",
-        homeSubtitle: "52 modules from sound physics to project delivery",
-        courseBtn: "Vocal Mixing",
-        courseAction: "Open course map",
-        soon: "Coming soon",
-        profileTitle: "Profile",
-        statModules: "Modules",
-        statCards: "Cards",
-        statStreak: "Day streak",
-        achievementsTitle: "Achievements",
-        settingsTitle: "Settings",
-        settingLang: "Language",
-        settingTheme: "Theme",
-        themeDark: "Dark",
-        themeLight: "Light",
-        logout: "Change account",
-        achFirst: "First step",
-        achPerfect: "Flawless",
-        achMarathon: "Marathoner",
-        achExplorer: "Explorer",
-        confirmLogout: "Change account? All data will be deleted.",
-        langName: "English",
-        ok: "OK",
-        cancel: "Cancel"
+        nickTitle: "What's your name?", nickSub: "This name appears in profile", nickPh: "Nickname", nickNext: "Continue",
+        homeTitle: "Choose a course", courseName: "Vocal Mixing", courseDesc: "52 modules from physics to delivery", courseAct: "Open course map",
+        soon: "Coming soon", profTitle: "Profile", langName: "English",
+        statMod: "Modules", statCard: "Cards", statStreak: "Streak",
+        achTitle: "Achievements", setTitle: "Settings", setLang: "Language", setTheme: "Theme",
+        themeDark: "Dark", themeLight: "Light", logout: "Change account",
+        ach1: "First step", ach2: "Flawless", ach3: "Marathoner", ach4: "Explorer",
+        confirmOut: "Change account? Progress will be lost."
+      },
+      es: {
+        nickTitle: "¿Tu nombre?", nickSub: "Aparecerá en el perfil", nickPh: "Apodo", nickNext: "Continuar",
+        homeTitle: "Elige un curso", courseName: "Mezcla de Voz", courseDesc: "52 módulos de física a entrega", courseAct: "Abrir mapa",
+        soon: "Próximamente", profTitle: "Perfil", langName: "Español",
+        statMod: "Módulos", statCard: "Tarjetas", statStreak: "Racha",
+        achTitle: "Logros", setTitle: "Ajustes", setLang: "Idioma", setTheme: "Tema",
+        themeDark: "Oscuro", themeLight: "Claro", logout: "Cambiar cuenta",
+        ach1: "Primer paso", ach2: "Perfecto", ach3: "Maratón", ach4: "Explorador",
+        confirmOut: "¿Cambiar cuenta? Se perderá el progreso."
+      },
+      ja: {
+        nickTitle: "お名前は？", nickSub: "プロフィールに表示されます", nickPh: "ニックネーム", nickNext: "続ける",
+        homeTitle: "コース選択", courseName: "ボーカルミキシング", courseDesc: "物理から納品まで52モジュール", courseAct: "マップを開く",
+        soon: "近日公開", profTitle: "プロフィール", langName: "日本語",
+        statMod: "モジュール", statCard: "カード", statStreak: "連続日数",
+        achTitle: "実績", setTitle: "設定", setLang: "言語", setTheme: "テーマ",
+        themeDark: "ダーク", themeLight: "ライト", logout: "アカウント変更",
+        ach1: "最初の一歩", ach2: "完璧", ach3: "マラソン", ach4: "探検家",
+        confirmOut: "アカウントを変更しますか？進捗は消えます。"
+      },
+      ko: {
+        nickTitle: "이름이 뭐예요?", nickSub: "프로필에 표시됩니다", nickPh: "닉네임", nickNext: "계속하기",
+        homeTitle: "코스 선택", courseName: "보컬 믹싱", courseDesc: "물리학부터 완료까지 52개 모듈", courseAct: "맵 열기",
+        soon: "곧 출시", profTitle: "프로필", langName: "한국어",
+        statMod: "모듈", statCard: "카드", statStreak: "연속일수",
+        achTitle: "업적", setTitle: "설정", setLang: "언어", setTheme: "테마",
+        themeDark: "다크", themeLight: "라이트", logout: "계정 변경",
+        ach1: "첫 걸음", ach2: "완벽", ach3: "마라톤", ach4: "탐험가",
+        confirmOut: "계정을 변경하시겠습니까? 진행 상황이 삭제됩니다."
       }
     };
 
-    const state = {
-      screen: 'lang',
-      lang: null,
-      nickname: '',
-      nicknameInput: '',
-      modalVisible: false,
-      theme: localStorage.getItem('theme') || 'dark'
+    const S = {
+      scr: 'lang', lang: null, nick: '', nickInp: '', modal: false,
+      theme: localStorage.getItem('theme') || 'dark', courseOpen: false
     };
 
-    const els = {
-      screens: {
-        lang: document.getElementById('screen-lang'),
-        nick: document.getElementById('screen-nick'),
-        home: document.getElementById('screen-home'),
-        profile: document.getElementById('screen-profile')
-      },
-      inputs: {
-        nick: document.getElementById('nickInput'),
-        nickNext: document.getElementById('btn-nickNext')
-      },
-      modal: {
-        soon: document.getElementById('modal-soon'),
-        close: document.getElementById('btn-close-modal')
-      }
-    };
-
-    const textMap = [
-      ['t-nickTitle', 'nicknameTitle'],
-      ['t-nickSubtitle', 'nicknameSubtitle'],
-      ['t-nickNext', 'nicknameNext'],
-      ['t-homeTitle', 'homeTitle'],
-      ['t-homeSubtitle', 'homeSubtitle'],
-      ['t-courseBtn', 'courseBtn'],
-      ['t-courseAction', 'courseAction'],
-      ['t-soon', 'soon'],
-      ['t-profileTitle', 'profileTitle'],
-      ['t-langName', 'langName'],
-      ['t-statModules', 'statModules'],
-      ['t-statCards', 'statCards'],
-      ['t-statStreak', 'statStreak'],
-      ['t-achievementsTitle', 'achievementsTitle'],
-      ['t-settingsTitle', 'settingsTitle'],
-      ['t-settingLang', 'settingLang'],
-      ['t-settingTheme', 'settingTheme'],
-      ['btn-logout', 'logout'],
-      ['t-achFirst', 'achFirst'],
-      ['t-achPerfect', 'achPerfect'],
-      ['t-achMarathon', 'achMarathon'],
-      ['t-achExplorer', 'achExplorer']
+    const $ = id => document.getElementById(id);
+    const map = [
+      ['t-nickTitle','nickTitle'],['t-nickSub','nickSub'],['t-nickNext','nickNext'],
+      ['t-homeTitle','homeTitle'],['t-courseName','courseName'],['t-courseAction','courseAct'],
+      ['t-soon','soon'],['t-profTitle','profTitle'],['t-langName','langName'],
+      ['t-statMod','statMod'],['t-statCard','statCard'],['t-statStreak','statStreak'],
+      ['t-achTitle','achTitle'],['t-setTitle','setTitle'],['t-setLang','setLang'],
+      ['t-setTheme','setTheme'],['btn-logout','logout'],['t-ach1','ach1'],
+      ['t-ach2','ach2'],['t-ach3','ach3'],['t-ach4','ach4']
     ];
 
     function render() {
-      Object.values(els.screens).forEach(el => el.classList.add('hidden'));
-      els.screens[state.screen].classList.remove('hidden');
-
-      const t = translations[state.lang] || translations.ru;
-
-      textMap.forEach(([id, key]) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = t[key];
-      });
-
-      els.inputs.nick.placeholder = t.nicknamePlaceholder;
-      els.inputs.nick.value = state.nicknameInput;
-      els.inputs.nickNext.disabled = state.nicknameInput.trim().length < 2;
-      document.getElementById('display-nickname').textContent = state.nickname || 'User';
-      els.modal.soon.classList.toggle('hidden', !state.modalVisible);
-
-      document.body.className = state.theme;
+      // Экраны
+      ['lang','nick','home','prof'].forEach(s => $('scr-'+s).classList.toggle('hidden', S.scr !== s));
+      
+      // Тексты
+      const t = T[S.lang] || T.ru;
+      map.forEach(([id,k]) => { if($(id)) $(id).textContent = t[k]; });
+      
+      // Спецполя
+      $('inp-nick').placeholder = t.nickPh;
+      $('inp-nick').value = S.nickInp;
+      $('btn-next').disabled = S.nickInp.trim().length < 2;
+      $('disp-nick').textContent = S.nick || 'User';
+      $('modal-daw').classList.toggle('hidden', !S.modal);
+      
+      // Описание курса
+      const desc = $('courseDesc');
+      desc.textContent = t.courseDesc;
+      desc.classList.toggle('visible', S.courseOpen);
+      
+      // Тема
+      document.body.className = S.theme;
+      
+      // Текст темы в настройках
+      $('t-setTheme').textContent = S.theme === 'dark' ? t.themeDark : t.themeLight;
     }
 
-    function setScreen(s) { state.screen = s; render(); }
+    function go(s) { S.scr = s; render(); }
 
-    function setLang(l) {
-      state.lang = l;
-      setScreen('nick');
-    }
+    // Язык
+    document.querySelectorAll('.choice-btn[data-lang]').forEach(b => 
+      b.onclick = () => { S.lang = b.dataset.lang; go('nick'); }
+    );
 
-    function submitNick() {
-      if (state.nicknameInput.trim().length >= 2) {
-        state.nickname = state.nicknameInput.trim();
-        setScreen('home');
+    // Никнейм
+    $('inp-nick').oninput = e => { S.nickInp = e.target.value; render(); };
+    $('inp-nick').onkeypress = e => e.key === 'Enter' && S.nickInp.trim().length >= 2 && (S.nick = S.nickInp.trim(), go('home'));
+    $('btn-next').onclick = () => { S.nick = S.nickInp.trim(); go('home'); };
+
+    // Главная
+    $('btn-course').onclick = () => { S.courseOpen = true; render(); };
+    $('btn-daw').onclick = () => { S.modal = true; render(); };
+    $('btn-prof').onclick = () => go('prof');
+    $('btn-modal-close').onclick = () => { S.modal = false; render(); };
+    $('modal-daw').onclick = e => e.target === $('modal-daw') && (S.modal = false, render());
+
+    // Профиль
+    $('btn-back').onclick = () => go('home');
+    
+    // Смена языка БЕЗ сброса прогресса
+    $('btn-lang').onclick = () => { S.lang = null; go('lang'); };
+    
+    // Тема
+    $('btn-theme').onclick = () => {
+      S.theme = S.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', S.theme);
+      render();
+    };
+
+    // Выход со сбросом
+    $('btn-logout').onclick = () => {
+      if(confirm((T[S.lang]||T.ru).confirmOut)) {
+        S.lang = null; S.nick = ''; S.nickInp = ''; S.courseOpen = false;
+        go('lang');
       }
-    }
+    };
 
-    function toggleModal() {
-      state.modalVisible = !state.modalVisible;
-      render();
-    }
-
-    function resetAccount() {
-      if (confirm(translations[state.lang]?.confirmLogout || translations.ru.confirmLogout)) {
-        state.lang = null;
-        state.nickname = '';
-        state.nicknameInput = '';
-        setScreen('lang');
-      }
-    }
-
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', state.theme);
-      render();
-    }
-
-    // Event Listeners
-    document.querySelectorAll('.choice-btn[data-lang]').forEach(btn => {
-      btn.addEventListener('click', () => setLang(btn.dataset.lang));
-    });
-
-    els.inputs.nick.addEventListener('input', (e) => {
-      state.nicknameInput = e.target.value;
-      render();
-    });
-
-    els.inputs.nick.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') submitNick();
-    });
-
-    els.inputs.nickNext.addEventListener('click', submitNick);
-
-    document.getElementById('btn-daw').addEventListener('click', toggleModal);
-    document.getElementById('btn-profile').addEventListener('click', () => setScreen('profile'));
-    document.getElementById('btn-back-home').addEventListener('click', () => setScreen('home'));
-    document.getElementById('btn-change-lang').addEventListener('click', resetAccount);
-    document.getElementById('btn-change-theme').addEventListener('click', toggleTheme);
-    document.getElementById('btn-logout').addEventListener('click', resetAccount);
-    els.modal.close.addEventListener('click', toggleModal);
-
-    els.modal.soon.addEventListener('click', (e) => {
-      if (e.target === els.modal.soon) toggleModal();
-    });
-
-    // Init
     render();
   </script>
 </body>
