@@ -68,11 +68,10 @@
       color: #FF3B30; 
     }
 
-    /* Карточка курса — золотая обводка только в тёмной теме */
     body.dark .course-card { border: 2px solid rgba(255, 215, 0, 0.6); }
     body.dark .course-card-text { color: #FFD700; }
 
-    /* ===== СВЕТЛАЯ ТЕМА (Бирюзовый градиент, БЕЗ ЖЁЛТОГО) ===== */
+    /* ===== СВЕТЛАЯ ТЕМА ===== */
     body.light { 
       background: linear-gradient(135deg, #a8dadc 0%, #c6e7f5 50%, #e8f4f8 100%);
       color: #000; 
@@ -140,7 +139,6 @@
       color: #D32F2F; 
     }
 
-    /* В светлой теме карточка курса — обычная glass, без жёлтого */
     body.light .course-card { border: 2px solid rgba(0, 0, 0, 0.15); }
     body.light .course-card-text { color: #000; font-weight: 700; }
 
@@ -149,7 +147,6 @@
     
     @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    @keyframes slideDown { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 60px; } }
 
     .app-container { min-height: 100vh; position: relative; z-index: 1; display: flex; flex-direction: column; }
     
@@ -176,7 +173,6 @@
     .title { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 0; }
     .subtitle { font-size: 16px; line-height: 1.5; margin-bottom: 24px; opacity: 0.6; font-weight: 400; }
 
-    /* Описание курса — появляется под заголовком */
     .course-desc {
       font-size: 14px; 
       opacity: 0; 
@@ -193,7 +189,6 @@
       margin: 8px 0 24px 0;
     }
 
-    /* Кнопки и инпуты */
     .btn, .choice-btn {
       position: relative; overflow: hidden;
       width: 100%; padding: 18px 24px;
@@ -218,13 +213,20 @@
     }
     .input-glass:focus { transform: scale(1.02); }
 
-    /* Верхняя панель — DAW и профиль БОЛЬШЕ */
+    /* ===== ВЕРХНЯЯ ПАНЕЛЬ — ИСПРАВЛЕНО ЦЕНТРИРОВАНИЕ ===== */
     .top-bar {
-      position: absolute; top: 20px; right: 24px;
-      display: flex; gap: 14px; z-index: 10;
+      position: absolute; 
+      top: 20px; 
+      right: 24px;
+      display: flex; 
+      gap: 14px; 
+      z-index: 10;
     }
 
     .daw-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 10px 18px; 
       border-radius: 14px;
       font-size: 14px; 
@@ -232,15 +234,24 @@
       letter-spacing: 0.5px;
       cursor: pointer; 
       transition: all var(--anim-speed);
+      line-height: 1;
     }
+    .daw-btn:hover { transform: translateY(-2px); }
+    .daw-btn:active { transform: scale(0.95); }
 
     .profile-btn {
-      width: 48px; height: 48px; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px; 
+      height: 48px; 
       border-radius: 24px;
       padding: 0; 
       cursor: pointer; 
       transition: all var(--anim-speed);
     }
+    .profile-btn:hover { transform: translateY(-2px); }
+    .profile-btn:active { transform: scale(0.95); }
 
     /* Курс */
     .course-card {
@@ -253,9 +264,7 @@
     .course-card:hover { transform: translateY(-2px); }
     .course-card:active { transform: scale(0.98); }
 
-    .course-card-text {
-      font-size: 18px; font-weight: 600;
-    }
+    .course-card-text { font-size: 18px; font-weight: 600; }
 
     /* Профиль */
     .scroll-area { flex: 1; overflow-y: auto; padding-bottom: 40px; }
@@ -263,8 +272,10 @@
     .header-row { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; margin-top: 10px; }
     
     .back-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 44px; height: 44px; border-radius: 22px;
-      display: flex; align-items: center; justify-content: center;
       cursor: pointer; transition: all var(--anim-speed); flex-shrink: 0;
     }
     .back-btn:hover { transform: scale(1.1); }
@@ -273,8 +284,11 @@
 
     .profile-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
     .avatar { 
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 64px; height: 64px; border-radius: 32px; 
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; 
+      flex-shrink: 0; 
     }
     .profile-info { flex: 1; }
     .p-name { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
@@ -338,9 +352,8 @@
 
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    /* SVG Icons iOS Style */
     .svg-icon { width: 24px; height: 24px; display: block; }
-    .svg-sm { width: 20px; height: 20px; }
+    .svg-sm { width: 22px; height: 22px; }
     .svg-lg { width: 32px; height: 32px; }
   </style>
 </head>
@@ -366,7 +379,7 @@
         <h1 class="title" id="t-nickTitle"></h1>
         <p class="subtitle" id="t-nickSub"></p>
         <input type="text" class="input-glass" id="inp-nick" maxlength="20" autocomplete="off">
-        <button class="btn glass-btn-primary" id="btn-next" disabled></button>
+        <button class="btn glass-btn-primary" id="t-nickNext" disabled></button>
       </div>
     </div>
 
@@ -550,7 +563,7 @@
     }
 
     function updateNickButton() {
-      $('btn-next').disabled = S.nickInp.trim().length < 2;
+      $('t-nickNext').disabled = S.nickInp.trim().length < 2;
     }
 
     function go(s) { S.scr = s; render(); }
@@ -566,7 +579,7 @@
         go('home');
       }
     };
-    $('btn-next').onclick = () => { S.nick = S.nickInp.trim(); go('home'); };
+    $('t-nickNext').onclick = () => { S.nick = S.nickInp.trim(); go('home'); };
 
     $('btn-course').onclick = () => { S.courseOpen = true; render(); };
     $('btn-daw').onclick = () => { S.modal = true; render(); };
