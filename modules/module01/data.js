@@ -646,26 +646,27 @@ const MODULE01_DATA = {
 };
 
 // ============================================
-// ФУНКЦИЯ ПОЛУЧЕНИЯ КАРТОЧЕК С РАНДОМИЗАЦИЕЙ
+// ФУНКЦИИ ДЛЯ УНИВЕРСАЛЬНОГО ШАБЛОНА
 // ============================================
+
+function getModule01Meta(lang) {
+  return MODULE01_DATA[lang] || MODULE01_DATA.ru;
+}
 
 function getModule01Cards(lang) {
   const data = MODULE01_DATA[lang] || MODULE01_DATA.ru;
   
   return data.cards.map(card => {
-    // Создаём копию массива ответов с индексами
     const indexedOptions = card.options.map((opt, idx) => ({
       text: opt,
       isCorrect: idx === card.correct
     }));
     
-    // Перемешиваем ответы (алгоритм Фишера-Йетса)
     for (let i = indexedOptions.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
     }
     
-    // Находим новый индекс правильного ответа
     const newCorrectIndex = indexedOptions.findIndex(opt => opt.isCorrect);
     
     return {
@@ -678,8 +679,4 @@ function getModule01Cards(lang) {
       solution: card.solution
     };
   });
-}
-
-function getModule01Meta(lang) {
-  return MODULE01_DATA[lang] || MODULE01_DATA.ru;
 }
