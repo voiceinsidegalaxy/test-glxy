@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceInsideGalaxy - Course Map</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; display: flex; justify-content: center; padding: 20px; transition: background 0.5s ease, color 0.5s ease; }
+        body.dark { background: #000; color: #fff; }
+        body.light { background: linear-gradient(135deg, #a8dadc 0%, #c6e7f5 50%, #e8f4f8 100%); color: #000; }
+        body.light::before { content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.5) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.4) 0%, transparent 50%); animation: float 15s ease-in-out infinite; pointer-events: none; z-index: 0; }
+        @keyframes float { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 33% { transform: translate(30px, -30px) rotate(5deg); } 66% { transform: translate(-20px, 20px) rotate(-5deg); } }
+        body.light .app-container { position: relative; z-index: 1; }
+
+        .app-container { width: 100%; max-width: 400px; }
+        .header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+        .back-btn { width: 40px; height: 40px; border-radius: 50%; border: none; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; flex-shrink: 0; }
+        body.dark .back-btn { background: #1C1C1E; color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+        body.light .back-btn { background: rgba(255,255,255,0.6); backdrop-filter: blur(20px); border: 1px solid rgba(0,0,0,0.1); color: #000; }
+        .back-btn:hover { transform: scale(1.1); }
+        .back-btn:active { transform: scale(0.95); }
+        .header-title { font-size: 20px; font-weight: 700; flex: 1; }
+
+        .modules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .module-card { padding: 16px; border-radius: 20px; cursor: pointer; transition: all 0.3s; text-align: center; min-height: 100px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+        body.dark .module-card { background: #1C1C1E; border: 1px solid rgba(255,255,255,0.1); }
+        body.light .module-card { background: rgba(255,255,255,0.55); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .module-card:hover { transform: translateY(-2px); }
+        .module-card:active { transform: scale(0.97); }
+        .module-card.active { border-width: 2px; }
+        body.dark .module-card.active { border-color: #FFD700; background: rgba(255,215,0,0.08); }
+        body.light .module-card.active { border-color: #000; background: rgba(0,0,0,0.05); }
+        .module-card.locked { opacity: 0.4; cursor: not-allowed; }
+        .module-card.locked:hover { transform: none; }
+        .module-card.completed { }
+        body.dark .module-card.completed { border-color: #34C759; background: rgba(52,199,89,0.08); }
+        body.light .module-card.completed { border-color: #34C759; background: rgba(52,199,89,0.1); }
+
+        .module-number { font-size: 11px; font-weight: 600; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.5px; }
+        .module-title { font-size: 14px; font-weight: 600; line-height: 1.3; }
+        .module-status { font-size: 10px; font-weight: 600; margin-top: 4px; }
+        body.dark .module-status.soon { color: #8E8E93; }
+        body.light .module-status.soon { color: #666; }
+        body.dark .module-status.ready { color: #FFD700; }
+        body.light .module-status.ready { color: #B8860B; }
+        body.dark .module-status.done { color: #34C759; }
+        body.light .module-status.done { color: #1a7a2e; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <button class="back-btn" onclick="history.back()">←</button>
+        <div class="header-title" id="map-title">Карта курса</div>
+    </div>
+    <div class="modules-grid" id="modules-grid"></div>
+</div>
+
+<script>
+var lang = localStorage.getItem('appLang') || 'ru';
+var savedTheme = localStorage.getItem('theme') || 'dark';
+document.body.className = savedTheme;
+
+var mapTitles = {
+    ru: 'Карта курса',
+    en: 'Course Map',
+    es: 'Mapa del curso',
+    ja: 'コースマップ',
+    ko: '코스 맵'
+};
+
+var moduleNames = {
+    ru: {
+        1: 'Физика звука', 2: 'Подготовка проекта', 3: 'Референс-треки',
+        4: 'Планирование микса', 5: 'Gain Staging', 6: 'Top-Down Mixing',
+        7: 'Типы микрофонов', 8: 'Процесс записи', 9: 'Работа с исполнителем',
+        10: 'Vocal Health', 11: 'Компинг', 12: 'Восстановление', 13: 'Диагностика',
+        14: 'Шумоподавление', 15: 'Основы EQ', 16: 'Спектральный EQ',
+        17: 'Аналоговые EQ', 18: 'Де-эссинг', 19: 'Multing',
+        20: 'Основы компрессии', 21: 'Типы компрессоров', 22: 'Мультибенд',
+        23: 'Тюнинг', 24: 'Сатурация', 25: 'Vocal Riding',
+        26: 'Реверберация', 27: 'Дилеи', 28: 'Модуляция',
+        29: 'Стерео-расширение', 30: '3D-позиционирование', 31: 'Сайдчейн-дакинг',
+        32: 'Планы в миксе', 33: 'Питч-шифтинг', 34: 'Вокодеры',
+        35: 'Вокальная аранжировка', 36: 'Лейеринг', 37: 'Фаза и моно',
+        38: 'Групповая обработка', 39: 'Проблемный вокал', 40: 'Inside-Out',
+        41: 'Автоматизация', 42: 'Тайминг и грув', 43: 'Сборка цепи',
+        44: 'Жанровые пресеты', 45: 'Жанровая специфика', 46: 'Reference Matching',
+        47: 'Обоснование решений', 48: 'Слепые тесты', 49: 'Ограничения',
+        50: 'Психология и финал', 51: 'Финальный практикум', 52: 'Чек-лист и сдача'
+    },
+    en: {
+        1: 'Sound Physics', 2: 'Project Setup', 3: 'Reference Tracks',
+        4: 'Mix Planning', 5: 'Gain Staging', 6: 'Top-Down Mixing',
+        7: 'Microphone Types', 8: 'Recording Process', 9: 'Working with Artist',
+        10: 'Vocal Health', 11: 'Comping', 12: 'Restoration', 13: 'Diagnostics',
+        14: 'Noise Reduction', 15: 'EQ Basics', 16: 'Spectral EQ',
+        17: 'Analog EQ', 18: 'De-essing', 19: 'Multing',
+        20: 'Compression Basics', 21: 'Compressor Types', 22: 'Multiband',
+        23: 'Pitch Correction', 24: 'Saturation', 25: 'Vocal Riding',
+        26: 'Reverb', 27: 'Delays', 28: 'Modulation',
+        29: 'Stereo Imaging', 30: '3D Positioning', 31: 'Sidechain Ducking',
+        32: 'Mix Planes', 33: 'Pitch Shifting', 34: 'Vocoders',
+        35: 'Vocal Arrangement', 36: 'Layering', 37: 'Phase & Mono',
+        38: 'Bus Processing', 39: 'Problem Vocals', 40: 'Inside-Out',
+        41: 'Automation', 42: 'Timing & Groove', 43: 'Chain Building',
+        44: 'Genre Presets', 45: 'Genre Specifics', 46: 'Reference Matching',
+        47: 'Decision Making', 48: 'Blind Tests', 49: 'Limitations',
+        50: 'Psychology & Final', 51: 'Final Practice', 52: 'Checklist & Delivery'
+    },
+    es: {
+        1: 'Física del sonido', 2: 'Preparación', 3: 'Referencias',
+        4: 'Planificación', 5: 'Gain Staging', 6: 'Top-Down',
+        7: 'Micrófonos', 8: 'Grabación', 9: 'Artista',
+        10: 'Salud vocal', 11: 'Comping', 12: 'Restauración', 13: 'Diagnóstico',
+        14: 'Reducción ruido', 15: 'EQ básico', 16: 'EQ espectral',
+        17: 'EQ analógico', 18: 'De-essing', 19: 'Multing',
+        20: 'Compresión', 21: 'Tipos compresor', 22: 'Multibanda',
+        23: 'Afinación', 24: 'Saturación', 25: 'Vocal Riding',
+        26: 'Reverb', 27: 'Delays', 28: 'Modulación',
+        29: 'Imagen estéreo', 30: 'Posicionamiento 3D', 31: 'Sidechain',
+        32: 'Planos del mix', 33: 'Pitch shifting', 34: 'Vocoders',
+        35: 'Arreglo vocal', 36: 'Layering', 37: 'Fase y mono',
+        38: 'Bus processing', 39: 'Vocales difíciles', 40: 'Inside-Out',
+        41: 'Automatización', 42: 'Timing y groove', 43: 'Cadena',
+        44: 'Presets género', 45: 'Específico género', 46: 'Reference Match',
+        47: 'Decisiones', 48: 'Test ciegos', 49: 'Limitaciones',
+        50: 'Psicología', 51: 'Práctica final', 52: 'Checklist'
+    },
+    ja: {
+        1: '音の物理', 2: 'プロジェクト準備', 3: 'リファレンス',
+        4: 'ミックス計画', 5: 'ゲインステージング', 6: 'Top-Down',
+        7: 'マイクタイプ', 8: '録音プロセス', 9: 'アーティスト',
+        10: 'ボーカル健康', 11: 'コンピング', 12: '復元', 13: '診断',
+        14: 'ノイズ除去', 15: 'EQ基礎', 16: 'スペクトラルEQ',
+        17: 'アナログEQ', 18: 'ディエッシング', 19: 'マルティング',
+        20: 'コンプレッション', 21: 'コンプタイプ', 22: 'マルチバンド',
+        23: 'ピッチ補正', 24: 'サチュレーション', 25: 'ボーカルライディング',
+        26: 'リバーブ', 27: 'ディレイ', 28: 'モジュレーション',
+        29: 'ステレオイメージ', 30: '3Dポジショニング', 31: 'サイドチェイン',
+        32: 'ミックスプレーン', 33: 'ピッチシフト', 34: 'ボコーダー',
+        35: 'ボーカルアレンジ', 36: 'レイヤリング', 37: '位相とモノ',
+        38: 'バス処理', 39: '問題ボーカル', 40: 'Inside-Out',
+        41: 'オートメーション', 42: 'タイミング', 43: 'チェーン構築',
+        44: 'ジャンルプリセット', 45: 'ジャンル特性', 46: 'リファレンス',
+        47: '意思決定', 48: 'ブラインドテスト', 49: '制限',
+        50: '心理学', 51: '最終実践', 52: 'チェックリスト'
+    },
+    ko: {
+        1: '소리의 물리', 2: '프로젝트 준비', 3: '레퍼런스',
+        4: '믹스 계획', 5: '게인 스테이징', 6: 'Top-Down',
+        7: '마이크 타입', 8: '녹음 과정', 9: '아티스트',
+        10: '보컬 건강', 11: '컴핑', 12: '복원', 13: '진단',
+        14: '노이즈 제거', 15: 'EQ 기초', 16: '스펙트럴 EQ',
+        17: '아날로그 EQ', 18: '디에싱', 19: '멀팅',
+        20: '컴프레션', 21: '컴프 타입', 22: '멀티밴드',
+        23: '피치 보정', 24: '새추레이션', 25: '보컬 라이딩',
+        26: '리버브', 27: '딜레이', 28: '모듈레이션',
+        29: '스테레오 이미지', 30: '3D 포지셔닝', 31: '사이드체인',
+        32: '믹스 플레인', 33: '피치 시프트', 34: '보코더',
+        35: '보컬 어레인지', 36: '레이어링', 37: '위상과 모노',
+        38: '버스 처리', 39: '문제 보컬', 40: 'Inside-Out',
+        41: '오토메이션', 42: '타이밍', 43: '체인 구축',
+        44: '장르 프리셋', 45: '장르 특성', 46: '레퍼런스 매칭',
+        47: '의사결정', 48: '블라인드 테스트', 49: '제한사항',
+        50: '심리학', 51: '최종 실습', 52: '체크리스트'
+    }
+};
+
+var soonLabels = { ru: 'Скоро', en: 'Soon', es: 'Pronto', ja: '近日', ko: '곧' };
+var startLabels = { ru: 'Начать', en: 'Start', es: 'Empezar', ja: '開始', ko: '시작' };
+var continueLabels = { ru: 'Продолжить', en: 'Continue', es: 'Continuar', ja: '続ける', ko: '계속' };
+var completedLabels = { ru: 'Пройден', en: 'Done', es: 'Completado', ja: '完了', ko: '완료' };
+
+document.getElementById('map-title').textContent = mapTitles[lang] || mapTitles.ru;
+
+// ПРОГРЕСС ОБЩИЙ ДЛЯ ВСЕХ ЯЗЫКОВ
+var PROGRESS_KEY = 'module01_progress';
+var savedProgress = parseInt(localStorage.getItem(PROGRESS_KEY)) || 0;
+var totalCards = 13; // всего карточек в модуле 01
+
+var grid = document.getElementById('modules-grid');
+
+for (var i = 1; i <= 52; i++) {
+    var card = document.createElement('div');
+    card.className = 'module-card';
+    
+    var numEl = document.createElement('div');
+    numEl.className = 'module-number';
+    numEl.textContent = '0' + (i < 10 ? '0' : '') + i;
+    
+    var titleEl = document.createElement('div');
+    titleEl.className = 'module-title';
+    var names = moduleNames[lang] || moduleNames.ru;
+    titleEl.textContent = names[i] || 'Module ' + i;
+    
+    var statusEl = document.createElement('div');
+    statusEl.className = 'module-status';
+    
+    if (i === 1) {
+        card.classList.add('active');
+        if (savedProgress >= totalCards) {
+            card.classList.add('completed');
+            statusEl.textContent = completedLabels[lang] || completedLabels.ru;
+            statusEl.classList.add('done');
+        } else if (savedProgress > 0) {
+            statusEl.textContent = continueLabels[lang] || continueLabels.ru;
+            statusEl.classList.add('ready');
+        } else {
+            statusEl.textContent = startLabels[lang] || startLabels.ru;
+            statusEl.classList.add('ready');
+        }
+        card.onclick = function() {
+            window.location.href = 'module.html?id=01';
+        };
+    } else {
+        card.classList.add('locked');
+        statusEl.textContent = soonLabels[lang] || soonLabels.ru;
+        statusEl.classList.add('soon');
+    }
+    
+    card.appendChild(numEl);
+    card.appendChild(titleEl);
+    card.appendChild(statusEl);
+    grid.appendChild(card);
+}
+</script>
+</body>
+</html>
