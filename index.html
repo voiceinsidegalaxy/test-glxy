@@ -228,7 +228,7 @@
 
   </div>
 
-  <!-- УНИВЕРСАЛЬНАЯ МОДАЛКА -->
+  <!-- МОДАЛКА -->
   <div class="modal-overlay hidden" id="modal-overlay">
     <div class="modal-content">
       <div class="modal-title" id="modal-title"></div>
@@ -238,7 +238,7 @@
   </div>
 
   <script>
-    const T = {
+    var T = {
       ru: {
         nickTitle: "Как тебя зовут?", nickSub: "Это имя будет в профиле", nickPh: "Никнейм", nickNext: "Продолжить",
         homeTitle: "Выбери курс", courseName: "Сведение Вокала", courseDesc: "52 модуля от физики звука до сдачи проекта", courseAct: "Открыть карту курса",
@@ -316,7 +316,7 @@
       }
     };
 
-    const S = {
+    var S = {
       scr: 'lang',
       lang: null,
       nick: '',
@@ -325,9 +325,9 @@
       courseOpen: false
     };
 
-    const $ = id => document.getElementById(id);
+    var $ = function(id) { return document.getElementById(id); };
 
-    const textMap = [
+    var textMap = [
       ['t-nickTitle','nickTitle'],['t-nickSub','nickSub'],['t-nickNext','nickNext'],
       ['t-homeTitle','homeTitle'],['t-courseName','courseName'],['btn-open-course','courseAct'],
       ['t-profTitle','profTitle'],['t-langName','langName'],
@@ -338,11 +338,11 @@
     ];
 
     function showModal(type) {
-      const t = T[S.lang] || T.ru;
-      const overlay = $('modal-overlay');
-      const title = $('modal-title');
-      const subtitle = $('modal-subtitle');
-      const buttons = $('modal-buttons');
+      var t = T[S.lang] || T.ru;
+      var overlay = $('modal-overlay');
+      var title = $('modal-title');
+      var subtitle = $('modal-subtitle');
+      var buttons = $('modal-buttons');
 
       overlay.classList.remove('hidden');
       buttons.innerHTML = '';
@@ -350,7 +350,7 @@
       if (type === 'daw') {
         title.textContent = t.soon;
         subtitle.classList.add('hidden');
-        const btn = document.createElement('button');
+        var btn = document.createElement('button');
         btn.className = 'modal-btn modal-btn-primary';
         btn.textContent = t.ok;
         btn.onclick = closeModal;
@@ -360,20 +360,20 @@
         subtitle.textContent = t.langChangeSub;
         subtitle.classList.remove('hidden');
 
-        const btnCancel = document.createElement('button');
+        var btnCancel = document.createElement('button');
         btnCancel.className = 'modal-btn modal-btn-secondary';
         btnCancel.textContent = t.cancel;
         btnCancel.onclick = closeModal;
 
-        const btnContinue = document.createElement('button');
+        var btnContinue = document.createElement('button');
         btnContinue.className = 'modal-btn modal-btn-primary';
         btnContinue.textContent = t.langChangeContinue;
-        btnContinue.onclick = () => confirmLangChange(false);
+        btnContinue.onclick = function() { confirmLangChange(false); };
 
-        const btnReset = document.createElement('button');
+        var btnReset = document.createElement('button');
         btnReset.className = 'modal-btn modal-btn-danger';
         btnReset.textContent = t.langChangeReset;
-        btnReset.onclick = () => confirmLangChange(true);
+        btnReset.onclick = function() { confirmLangChange(true); };
 
         buttons.appendChild(btnCancel);
         buttons.appendChild(btnContinue);
@@ -382,12 +382,12 @@
         title.textContent = t.confirmOut;
         subtitle.classList.add('hidden');
 
-        const btnCancel = document.createElement('button');
+        var btnCancel = document.createElement('button');
         btnCancel.className = 'modal-btn modal-btn-secondary';
         btnCancel.textContent = t.cancel;
         btnCancel.onclick = closeModal;
 
-        const btnOk = document.createElement('button');
+        var btnOk = document.createElement('button');
         btnOk.className = 'modal-btn modal-btn-primary';
         btnOk.textContent = t.ok;
         btnOk.onclick = confirmLogout;
@@ -432,20 +432,32 @@
     }
 
     function render() {
-      ['lang','nick','home','prof'].forEach(s => $('scr-'+s).classList.toggle('hidden', S.scr !== s));
+      var screens = ['lang','nick','home','prof'];
+      for (var i = 0; i < screens.length; i++) {
+        var el = $('scr-' + screens[i]);
+        if (S.scr === screens[i]) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      }
 
-      const t = T[S.lang] || T.ru;
-      textMap.forEach(([id, key]) => {
-        const el = $(id);
-        if (el) el.textContent = t[key];
-      });
+      var t = T[S.lang] || T.ru;
+      for (var i = 0; i < textMap.length; i++) {
+        var el = $(textMap[i][0]);
+        if (el) el.textContent = t[textMap[i][1]];
+      }
 
       $('inp-nick').placeholder = t.nickPh;
       $('disp-nick').textContent = S.nick || 'User';
 
-      const desc = $('courseDesc');
+      var desc = $('courseDesc');
       desc.textContent = t.courseDesc;
-      desc.classList.toggle('visible', S.courseOpen);
+      if (S.courseOpen) {
+        desc.classList.add('visible');
+      } else {
+        desc.classList.remove('visible');
+      }
 
       document.body.className = S.theme;
       $('t-setTheme').textContent = S.theme === 'dark' ? t.themeDark : t.themeLight;
@@ -457,54 +469,49 @@
 
     function go(s) { S.scr = s; render(); }
 
-    // Выбор языка на стартовом экране
-    document.querySelectorAll('.choice-btn[data-lang]').forEach(btn => {
-      btn.onclick = () => {
-        S.lang = btn.dataset.lang;
+    var langBtns = document.querySelectorAll('.choice-btn[data-lang]');
+    for (var i = 0; i < langBtns.length; i++) {
+      langBtns[i].onclick = function() {
+        S.lang = this.dataset.lang;
         localStorage.setItem('appLang', S.lang);
         go('nick');
       };
-    });
+    }
 
-    // Никнейм
-    $('inp-nick').oninput = e => { S.nickInp = e.target.value; updateNickButton(); };
-    $('inp-nick').onkeypress = e => {
+    $('inp-nick').oninput = function(e) { S.nickInp = e.target.value; updateNickButton(); };
+    $('inp-nick').onkeypress = function(e) {
       if (e.key === 'Enter' && S.nickInp.trim().length >= 2) {
         S.nick = S.nickInp.trim();
         localStorage.setItem('appNick', S.nick);
         go('home');
       }
     };
-    $('t-nickNext').onclick = () => {
+    $('t-nickNext').onclick = function() {
       S.nick = S.nickInp.trim();
       localStorage.setItem('appNick', S.nick);
       go('home');
     };
 
-    // Главная
-    $('btn-course').onclick = () => { S.courseOpen = true; render(); };
-    $('btn-open-course').onclick = () => { window.location.href = 'modules/module.html?id=01'; };
-    $('btn-daw').onclick = () => showModal('daw');
-    $('btn-prof').onclick = () => go('prof');
+    $('btn-course').onclick = function() { S.courseOpen = true; render(); };
+    $('btn-open-course').onclick = function() { window.location.href = 'modules/module.html?id=01'; };
+    $('btn-daw').onclick = function() { showModal('daw'); };
+    $('btn-prof').onclick = function() { go('prof'); };
 
-    // Профиль
-    $('btn-back').onclick = () => go('home');
-    $('btn-lang').onclick = () => showModal('lang');
-    $('btn-theme').onclick = () => {
+    $('btn-back').onclick = function() { go('home'); };
+    $('btn-lang').onclick = function() { showModal('lang'); };
+    $('btn-theme').onclick = function() {
       S.theme = S.theme === 'dark' ? 'light' : 'dark';
       localStorage.setItem('theme', S.theme);
       render();
     };
-    $('btn-logout').onclick = () => showModal('logout');
+    $('btn-logout').onclick = function() { showModal('logout'); };
 
-    // Закрытие модалки по клику на фон
-    $('modal-overlay').onclick = e => {
+    $('modal-overlay').onclick = function(e) {
       if (e.target === $('modal-overlay')) closeModal();
     };
 
-    // Восстановление сохранённых данных
-    const savedLang = localStorage.getItem('appLang');
-    const savedNick = localStorage.getItem('appNick');
+    var savedLang = localStorage.getItem('appLang');
+    var savedNick = localStorage.getItem('appNick');
     if (savedLang) S.lang = savedLang;
     if (savedNick) { S.nick = savedNick; S.nickInp = savedNick; }
 
