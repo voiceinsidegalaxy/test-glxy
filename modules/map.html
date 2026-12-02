@@ -34,7 +34,6 @@
         body.light .module-card.active { border-color: #000; background: rgba(0,0,0,0.05); }
         .module-card.locked { opacity: 0.4; cursor: not-allowed; }
         .module-card.locked:hover { transform: none; }
-        .module-card.completed { }
         body.dark .module-card.completed { border-color: #34C759; background: rgba(52,199,89,0.08); }
         body.light .module-card.completed { border-color: #34C759; background: rgba(52,199,89,0.1); }
 
@@ -176,10 +175,9 @@ var completedLabels = { ru: 'Пройден', en: 'Done', es: 'Completado', ja: 
 
 document.getElementById('map-title').textContent = mapTitles[lang] || mapTitles.ru;
 
-// ПРОГРЕСС ОБЩИЙ ДЛЯ ВСЕХ ЯЗЫКОВ
 var PROGRESS_KEY = 'module01_progress';
 var savedProgress = parseInt(localStorage.getItem(PROGRESS_KEY)) || 0;
-var totalCards = 13; // всего карточек в модуле 01
+var totalCards = 13;
 
 var grid = document.getElementById('modules-grid');
 
@@ -189,7 +187,7 @@ for (var i = 1; i <= 52; i++) {
     
     var numEl = document.createElement('div');
     numEl.className = 'module-number';
-    numEl.textContent = '0' + (i < 10 ? '0' : '') + i;
+    numEl.textContent = String(i).padStart(2, '0');
     
     var titleEl = document.createElement('div');
     titleEl.className = 'module-title';
