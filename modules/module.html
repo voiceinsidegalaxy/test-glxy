@@ -17,55 +17,31 @@
             transition: background 0.5s ease, color 0.5s ease;
         }
 
-        /* ===== ТЁМНАЯ ТЕМА ===== */
         body.dark { background: #000; color: #fff; }
-
-        body.dark .card {
-            background: #1C1C1E;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-        }
-        body.dark .back-btn {
-            background: #1C1C1E;
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        body.dark .option {
-            background: #2C2C2E;
-            color: #8E8E93;
-            border: 1px solid transparent;
-        }
+        body.dark .card { background: #1C1C1E; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        body.dark .back-btn { background: #1C1C1E; color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+        body.dark .option { background: #2C2C2E; color: #8E8E93; border: 1px solid transparent; }
         body.dark .option:hover { background: #3A3A3C; }
         body.dark .option.correct { background: rgba(52,199,89,0.15); border-color: #34C759; color: #34C759; }
         body.dark .option.wrong { background: rgba(255,59,48,0.15); border-color: #FF3B30; color: #FF3B30; }
-        body.dark .next-btn {
-            color: #000;
-            background: rgba(255,255,255,0.85);
-            backdrop-filter: blur(25px);
-        }
-        body.dark .solution-box {
-            background: rgba(255,215,0,0.06);
-            border-left: 3px solid #FFD700;
-            color: #8E8E93;
-        }
+        body.dark .next-btn { color: #000; background: rgba(255,255,255,0.85); backdrop-filter: blur(25px); }
+        body.dark .restart-btn { color: #fff; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+        body.dark .restart-btn:hover { background: rgba(255,255,255,0.2); }
+        body.dark .solution-box { background: rgba(255,215,0,0.06); border-left: 3px solid #FFD700; color: #8E8E93; }
         body.dark .solution-label { color: #FFD700; }
         body.dark .card-label { color: #FFD700; }
         body.dark .card-body { color: #8E8E93; }
         body.dark .quiz-q { color: #fff; }
         body.dark .progress-container { background: #2C2C2E; }
         body.dark .progress-fill { background: #FFD700; }
-        body.dark .complete-badge {
-            background: rgba(52,199,89,0.15);
-            border: 1px solid #34C759;
-        }
+        body.dark .complete-badge { background: rgba(52,199,89,0.15); border: 1px solid #34C759; }
         body.dark .complete-badge h2 { color: #34C759; }
         body.dark .complete-badge p { color: #8E8E93; }
 
-        /* ===== СВЕТЛАЯ ТЕМА ===== */
         body.light {
             background: linear-gradient(135deg, #a8dadc 0%, #c6e7f5 50%, #e8f4f8 100%);
             color: #000;
         }
-
         body.light::before {
             content: '';
             position: fixed;
@@ -78,15 +54,12 @@
             pointer-events: none;
             z-index: 0;
         }
-
         @keyframes float {
             0%, 100% { transform: translate(0, 0) rotate(0deg); }
             33% { transform: translate(30px, -30px) rotate(5deg); }
             66% { transform: translate(-20px, 20px) rotate(-5deg); }
         }
-
         body.light .app-container { position: relative; z-index: 1; }
-
         body.light .card {
             background: rgba(255, 255, 255, 0.55);
             backdrop-filter: blur(30px) saturate(180%);
@@ -94,7 +67,6 @@
             border: 1px solid rgba(255, 255, 255, 0.7);
             box-shadow: 0 8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
         }
-
         body.light .back-btn {
             background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(20px);
@@ -103,7 +75,6 @@
             color: #000;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
         }
-
         body.light .option {
             background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(20px);
@@ -112,30 +83,12 @@
             color: #000;
             box-shadow: 0 4px 15px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.8);
         }
-        body.light .option:hover {
-            background: rgba(255, 255, 255, 0.75);
-            transform: translateY(-2px);
-        }
-        body.light .option.correct {
-            background: rgba(52,199,89,0.2);
-            border-color: #34C759;
-            color: #1a7a2e;
-            font-weight: 600;
-        }
-        body.light .option.wrong {
-            background: rgba(255,59,48,0.15);
-            border-color: #FF3B30;
-            color: #c0392b;
-            font-weight: 600;
-        }
-
-        body.light .next-btn {
-            color: #fff;
-            background: #000;
-            border: 1px solid #000;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-        }
-
+        body.light .option:hover { background: rgba(255, 255, 255, 0.75); transform: translateY(-2px); }
+        body.light .option.correct { background: rgba(52,199,89,0.2); border-color: #34C759; color: #1a7a2e; font-weight: 600; }
+        body.light .option.wrong { background: rgba(255,59,48,0.15); border-color: #FF3B30; color: #c0392b; font-weight: 600; }
+        body.light .next-btn { color: #fff; background: #000; border: 1px solid #000; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+        body.light .restart-btn { color: #000; background: rgba(255,255,255,0.6); border: 1px solid rgba(0,0,0,0.1); }
+        body.light .restart-btn:hover { background: rgba(255,255,255,0.8); }
         body.light .solution-box {
             background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(20px);
@@ -151,7 +104,6 @@
         body.light .progress-container { background: rgba(0,0,0,0.1); }
         body.light .progress-fill { background: #B8860B; }
         body.light .card-title-top { color: #000; }
-
         body.light .complete-badge {
             background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(20px);
@@ -161,160 +113,58 @@
         body.light .complete-badge h2 { color: #1a7a2e; }
         body.light .complete-badge p { color: #333; }
 
-        /* ===== ОБЩИЕ СТИЛИ ===== */
         .app-container { width: 100%; max-width: 380px; }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
+        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
         .back-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: none;
-            font-size: 18px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 40px; height: 40px; border-radius: 50%; border: none;
+            font-size: 18px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
             transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
             flex-shrink: 0;
         }
         .back-btn:hover { transform: scale(1.1); }
         .back-btn:active { transform: scale(0.95); }
-
-        .card-title-top {
-            font-size: 18px;
-            font-weight: 600;
-            flex: 1;
-        }
-
-        .progress-container {
-            width: 100%;
-            height: 4px;
-            border-radius: 2px;
-            margin-bottom: 24px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 2px;
-            transition: width 0.4s ease;
-        }
-
-        .card {
-            border-radius: 24px;
-            padding: 28px;
-            transition: opacity 0.4s ease, transform 0.4s ease, background 0.5s ease;
-        }
+        .card-title-top { font-size: 18px; font-weight: 600; flex: 1; }
+        .progress-container { width: 100%; height: 4px; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; border-radius: 2px; transition: width 0.4s ease; }
+        .card { border-radius: 24px; padding: 28px; transition: opacity 0.4s ease, transform 0.4s ease, background 0.5s ease; }
         .card.fade-out { opacity: 0; transform: translateY(-20px); }
         .card.fade-in { animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes slideIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-
-        .card-label {
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .card-title {
-            font-size: 26px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            line-height: 1.2;
-            margin-bottom: 16px;
-        }
-
-        .card-body {
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 24px;
-        }
-
+        .card-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+        .card-title { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 16px; }
+        .card-body { font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
         .visual {
-            background: #000;
-            border-radius: 20px;
-            padding: 24px;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(255,255,255,0.05);
-            min-height: 140px;
-            overflow: hidden;
+            background: #000; border-radius: 20px; padding: 24px; margin-bottom: 24px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(255,255,255,0.05); min-height: 140px; overflow: hidden;
         }
-
         .divider { height: 1px; background: rgba(128,128,128,0.2); margin-bottom: 20px; }
-
-        .quiz-q {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 14px;
-        }
-
+        .quiz-q { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
         .option {
-            padding: 16px;
-            border-radius: 16px;
-            margin-bottom: 10px;
-            font-size: 15px;
-            cursor: pointer;
+            padding: 16px; border-radius: 16px; margin-bottom: 10px;
+            font-size: 15px; cursor: pointer;
             transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
             border: 1px solid transparent;
         }
-
         .solution-box {
-            margin-top: 16px;
-            padding: 16px;
-            font-size: 14px;
-            line-height: 1.5;
-            opacity: 0;
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.4s ease;
+            margin-top: 16px; padding: 16px; font-size: 14px; line-height: 1.5;
+            opacity: 0; max-height: 0; overflow: hidden; transition: all 0.4s ease;
         }
         .solution-box.visible { opacity: 1; max-height: 500px; padding: 16px; }
-
-        .solution-label {
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 6px;
+        .solution-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+        .next-btn, .restart-btn {
+            width: 100%; padding: 18px; margin-top: 16px;
+            border: none; border-radius: 20px; font-size: 17px; font-weight: 600;
+            cursor: pointer; transition: transform 0.1s, opacity 0.3s;
         }
-
-        .next-btn {
-            width: 100%;
-            padding: 18px;
-            margin-top: 30px;
-            border: none;
-            border-radius: 20px;
-            font-size: 17px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.1s, opacity 0.3s;
-            opacity: 0;
-            pointer-events: none;
-        }
+        .next-btn { opacity: 0; pointer-events: none; }
         .next-btn.visible { opacity: 1; pointer-events: auto; }
-        .next-btn:active { transform: scale(0.96); }
-        .next-btn:hover { transform: translateY(-2px); }
-
-        .complete-badge {
-            border-radius: 16px;
-            padding: 20px;
-            text-align: center;
-            margin-top: 20px;
-        }
+        .next-btn:active, .restart-btn:active { transform: scale(0.96); }
+        .next-btn:hover, .restart-btn:hover { transform: translateY(-2px); }
+        .complete-badge { border-radius: 16px; padding: 20px; text-align: center; margin-top: 20px; }
         .complete-badge h2 { font-size: 20px; margin-bottom: 8px; }
-        .complete-badge p { font-size: 14px; }
+        .complete-badge p { font-size: 14px; margin-bottom: 8px; }
 
         /* Визуалы */
         .meter-wrap { display: flex; align-items: center; gap: 16px; }
@@ -397,6 +247,7 @@
         <div class="complete-badge">
             <h2 id="comp-title">Модуль пройден</h2>
             <p id="comp-text">Отличная работа!</p>
+            <button class="restart-btn" id="restart-btn">Пройти заново</button>
         </div>
     </div>
 </div>
@@ -404,7 +255,7 @@
 <script src="module01/data.js"></script>
 
 <script>
-    // ===== ЧИТАЕМ ТЕМУ ИЗ localStorage (установлена в профиле index.html) =====
+    // ===== ЧИТАЕМ ТЕМУ И ЯЗЫК =====
     const savedTheme = localStorage.getItem('theme') || 'dark';
     document.body.className = savedTheme;
 
@@ -414,6 +265,7 @@
     let cards = [];
     let meta = {};
 
+    // ===== ЗАГРУЗКА ДАННЫХ =====
     if (typeof getModule01Meta === 'function' && typeof getModule01Cards === 'function') {
         meta = getModule01Meta(lang);
         cards = getModule01Cards(lang);
@@ -421,18 +273,46 @@
         document.body.innerHTML = '<div style="color:#fff;text-align:center;padding:40px;font-family:Inter,sans-serif;">Ошибка загрузки модуля.<br>Проверьте файл module01/data.js</div>';
     }
 
+    // ===== ВОССТАНОВЛЕНИЕ ПРОГРЕССА =====
+    const PROGRESS_KEY = 'module01_progress';
+    const PROGRESS_LANG_KEY = 'module01_lang';
+    
+    const savedProgress = parseInt(localStorage.getItem(PROGRESS_KEY)) || 0;
+    const savedLang = localStorage.getItem(PROGRESS_LANG_KEY);
+    
+    // Если язык изменился — сбрасываем прогресс
+    if (savedLang === lang && savedProgress > 0 && savedProgress < cards.length) {
+        currentCard = savedProgress;
+    } else {
+        currentCard = 0;
+    }
+
+    // ===== ИНИЦИАЛИЗАЦИЯ UI =====
     document.getElementById('module-id-display').innerText = meta.moduleName;
     document.getElementById('next-btn').innerText = meta.nextBtn;
     document.getElementById('sol-label').innerText = meta.solutionLabel;
     document.getElementById('comp-title').innerText = meta.completeTitle;
     document.getElementById('comp-text').innerText = meta.completeText;
 
+    // ===== СОХРАНЕНИЕ ПРОГРЕССА =====
+    function saveProgress() {
+        localStorage.setItem(PROGRESS_KEY, currentCard.toString());
+        localStorage.setItem(PROGRESS_LANG_KEY, lang);
+    }
+
+    function clearProgress() {
+        localStorage.removeItem(PROGRESS_KEY);
+        localStorage.removeItem(PROGRESS_LANG_KEY);
+    }
+
+    // ===== РЕНДЕР КАРТОЧКИ =====
     function renderCard() {
         if (currentCard >= cards.length) {
             document.getElementById('card').style.display = 'none';
             document.getElementById('next-btn').style.display = 'none';
             document.getElementById('progress').parentElement.style.display = 'none';
             document.getElementById('complete-screen').style.display = 'block';
+            clearProgress(); // Модуль пройден — сбрасываем прогресс
             return;
         }
         
@@ -460,8 +340,11 @@
         document.getElementById('next-btn').classList.remove('visible');
         
         document.getElementById('progress').style.width = ((currentCard + 1) / cards.length * 100) + '%';
+        
+        saveProgress(); // Сохраняем после каждого рендера
     }
 
+    // ===== ВЫБОР ОТВЕТА =====
     function selectOption(idx) {
         if (answered) return;
         answered = true;
@@ -478,6 +361,7 @@
         }, 500);
     }
 
+    // ===== КНОПКА "ДАЛЕЕ" =====
     document.getElementById('next-btn').onclick = () => {
         const cardEl = document.getElementById('card');
         cardEl.classList.add('fade-out');
@@ -495,6 +379,18 @@
         }, 400);
     };
 
+    // ===== КНОПКА "ПРОЙТИ ЗАНОВО" =====
+    document.getElementById('restart-btn').onclick = () => {
+        currentCard = 0;
+        clearProgress();
+        document.getElementById('complete-screen').style.display = 'none';
+        document.getElementById('card').style.display = 'block';
+        document.getElementById('next-btn').style.display = 'block';
+        document.getElementById('progress').parentElement.style.display = 'block';
+        renderCard();
+    };
+
+    // ===== СТАРТ =====
     renderCard();
 </script>
 </body>
