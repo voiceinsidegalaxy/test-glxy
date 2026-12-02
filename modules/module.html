@@ -1,0 +1,34 @@
+// Функция получения метаданных модуля
+function getModule01Meta(lang) {
+    return MODULE01_DATA[lang] || MODULE01_DATA.ru;
+}
+
+// Функция получения карточек с рандомизацией
+function getModule01Cards(lang) {
+    const data = MODULE01_DATA[lang] || MODULE01_DATA.ru;
+    
+    return data.cards.map(card => {
+        const indexedOptions = card.options.map((opt, idx) => ({
+            text: opt,
+            isCorrect: idx === card.correct
+        }));
+        
+        // Алгоритм Фишера-Йетса для перемешивания
+        for (let i = indexedOptions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
+        }
+        
+        const newCorrectIndex = indexedOptions.findIndex(opt => opt.isCorrect);
+        
+        return {
+            title: card.title,
+            body: card.body,
+            visual: card.visual,
+            question: card.question,
+            options: indexedOptions.map(opt => opt.text),
+            correct: newCorrectIndex,
+            solution: card.solution
+        };
+    });
+}
