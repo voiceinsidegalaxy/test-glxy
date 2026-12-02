@@ -120,8 +120,8 @@
     .modal-content { border-radius: 24px; padding: 32px; text-align: center; width: 85%; max-width: 320px; animation: scaleIn 0.3s var(--anim-speed); }
     .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.3px; }
     .modal-subtitle { font-size: 14px; opacity: 0.7; margin-bottom: 24px; line-height: 1.4; }
-    .modal-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .modal-btn { padding: 12px 20px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all var(--anim-speed); font-family: inherit; }
+    .modal-buttons { display: flex; flex-direction: column; gap: 10px; }
+    .modal-btn { padding: 16px 20px; border-radius: var(--radius-pill); font-size: 16px; font-weight: 600; cursor: pointer; border: none; transition: all var(--anim-speed); font-family: inherit; width: 100%; }
     .modal-btn:hover { transform: translateY(-2px); }
     .modal-btn:active { transform: scale(0.96); }
 
@@ -135,6 +135,7 @@
 
   <div class="app-container">
 
+    <!-- ЭКРАН ЯЗЫКА (только для первого входа) -->
     <div class="screen" id="scr-lang">
       <div class="center-content">
         <h1 class="title" style="text-align:center; margin-bottom:32px;">Language</h1>
@@ -146,6 +147,7 @@
       </div>
     </div>
 
+    <!-- НИКНЕЙМ (только для первого входа) -->
     <div class="screen hidden" id="scr-nick">
       <div class="center-content">
         <h1 class="title" id="t-nickTitle"></h1>
@@ -155,6 +157,7 @@
       </div>
     </div>
 
+    <!-- ГЛАВНАЯ -->
     <div class="screen hidden" id="scr-home">
       <div class="top-bar">
         <div class="daw-btn glass" id="btn-daw">DAW</div>
@@ -175,6 +178,7 @@
       </div>
     </div>
 
+    <!-- ПРОФИЛЬ -->
     <div class="screen hidden" id="scr-prof">
       <div class="scroll-area">
         <div class="header-row">
@@ -228,12 +232,27 @@
 
   </div>
 
-  <!-- МОДАЛКА -->
-  <div class="modal-overlay hidden" id="modal-overlay">
+  <!-- МОДАЛКА СМЕНЫ ЯЗЫКА -->
+  <div class="modal-overlay hidden" id="modal-lang">
     <div class="modal-content">
-      <div class="modal-title" id="modal-title"></div>
-      <div class="modal-subtitle hidden" id="modal-subtitle"></div>
-      <div class="modal-buttons" id="modal-buttons"></div>
+      <div class="modal-title" id="modal-lang-title"></div>
+      <div class="modal-buttons" id="modal-lang-buttons"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА DAW -->
+  <div class="modal-overlay hidden" id="modal-daw">
+    <div class="modal-content">
+      <div class="modal-title" id="modal-daw-title"></div>
+      <div class="modal-buttons" id="modal-daw-buttons"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ВЫХОДА -->
+  <div class="modal-overlay hidden" id="modal-logout">
+    <div class="modal-content">
+      <div class="modal-title" id="modal-logout-title"></div>
+      <div class="modal-buttons" id="modal-logout-buttons"></div>
     </div>
   </div>
 
@@ -248,10 +267,7 @@
         themeDark: "Тёмная", themeLight: "Светлая", logout: "Сменить аккаунт",
         ach1: "Первый шаг", ach2: "Без ошибок", ach3: "Марафонец", ach4: "Исследователь",
         confirmOut: "Сменить аккаунт? Прогресс будет удален.",
-        langChangeTitle: "Сменить язык?",
-        langChangeSub: "Прогресс по модулям сохранится для каждого языка отдельно.",
-        langChangeContinue: "Продолжить",
-        langChangeReset: "Начать с нуля",
+        langModalTitle: "Выберите язык",
         cancel: "Отмена", ok: "OK"
       },
       en: {
@@ -263,10 +279,7 @@
         themeDark: "Dark", themeLight: "Light", logout: "Change account",
         ach1: "First step", ach2: "Flawless", ach3: "Marathoner", ach4: "Explorer",
         confirmOut: "Change account? Progress will be lost.",
-        langChangeTitle: "Change language?",
-        langChangeSub: "Module progress is saved separately for each language.",
-        langChangeContinue: "Continue",
-        langChangeReset: "Start over",
+        langModalTitle: "Select language",
         cancel: "Cancel", ok: "OK"
       },
       es: {
@@ -278,10 +291,7 @@
         themeDark: "Oscuro", themeLight: "Claro", logout: "Cambiar cuenta",
         ach1: "Primer paso", ach2: "Perfecto", ach3: "Maratón", ach4: "Explorador",
         confirmOut: "¿Cambiar cuenta? Se perderá el progreso.",
-        langChangeTitle: "¿Cambiar idioma?",
-        langChangeSub: "El progreso se guarda por separado para cada idioma.",
-        langChangeContinue: "Continuar",
-        langChangeReset: "Empezar de cero",
+        langModalTitle: "Seleccionar idioma",
         cancel: "Cancelar", ok: "OK"
       },
       ja: {
@@ -293,10 +303,7 @@
         themeDark: "ダーク", themeLight: "ライト", logout: "アカウント変更",
         ach1: "最初の一歩", ach2: "完璧", ach3: "マラソン", ach4: "探検家",
         confirmOut: "アカウントを変更しますか？進捗は消えます。",
-        langChangeTitle: "言語を変更しますか？",
-        langChangeSub: "モジュールの進捗は言語ごとに保存されます。",
-        langChangeContinue: "続ける",
-        langChangeReset: "最初から",
+        langModalTitle: "言語を選択",
         cancel: "キャンセル", ok: "OK"
       },
       ko: {
@@ -308,10 +315,7 @@
         themeDark: "다크", themeLight: "라이트", logout: "계정 변경",
         ach1: "첫 걸음", ach2: "완벽", ach3: "마라톤", ach4: "탐험가",
         confirmOut: "계정을 변경하시겠습니까? 진행 상황이 삭제됩니다.",
-        langChangeTitle: "언어를 변경하시겠습니까?",
-        langChangeSub: "모듈 진행 상황은 언어별로 저장됩니다.",
-        langChangeContinue: "계속하기",
-        langChangeReset: "처음부터",
+        langModalTitle: "언어 선택",
         cancel: "취소", ok: "확인"
       }
     };
@@ -337,100 +341,101 @@
       ['t-ach2','ach2'],['t-ach3','ach3'],['t-ach4','ach4']
     ];
 
-    function showModal(type) {
+    // ===== МОДАЛКИ =====
+    function showLangModal() {
       var t = T[S.lang] || T.ru;
-      var overlay = $('modal-overlay');
-      var title = $('modal-title');
-      var subtitle = $('modal-subtitle');
-      var buttons = $('modal-buttons');
-
-      overlay.classList.remove('hidden');
+      $('modal-lang-title').textContent = t.langModalTitle;
+      var buttons = $('modal-lang-buttons');
       buttons.innerHTML = '';
 
-      if (type === 'daw') {
-        title.textContent = t.soon;
-        subtitle.classList.add('hidden');
-        var btn = document.createElement('button');
-        btn.className = 'modal-btn modal-btn-primary';
-        btn.textContent = t.ok;
-        btn.onclick = closeModal;
-        buttons.appendChild(btn);
-      } else if (type === 'lang') {
-        title.textContent = t.langChangeTitle;
-        subtitle.textContent = t.langChangeSub;
-        subtitle.classList.remove('hidden');
+      var langs = [
+        { code: 'ru', label: 'Русский' },
+        { code: 'en', label: 'English' },
+        { code: 'es', label: 'Español' },
+        { code: 'ja', label: '日本語' },
+        { code: 'ko', label: '한국어' }
+      ];
 
-        var btnCancel = document.createElement('button');
-        btnCancel.className = 'modal-btn modal-btn-secondary';
-        btnCancel.textContent = t.cancel;
-        btnCancel.onclick = closeModal;
-
-        var btnContinue = document.createElement('button');
-        btnContinue.className = 'modal-btn modal-btn-primary';
-        btnContinue.textContent = t.langChangeContinue;
-        btnContinue.onclick = function() { confirmLangChange(false); };
-
-        var btnReset = document.createElement('button');
-        btnReset.className = 'modal-btn modal-btn-danger';
-        btnReset.textContent = t.langChangeReset;
-        btnReset.onclick = function() { confirmLangChange(true); };
-
-        buttons.appendChild(btnCancel);
-        buttons.appendChild(btnContinue);
-        buttons.appendChild(btnReset);
-      } else if (type === 'logout') {
-        title.textContent = t.confirmOut;
-        subtitle.classList.add('hidden');
-
-        var btnCancel = document.createElement('button');
-        btnCancel.className = 'modal-btn modal-btn-secondary';
-        btnCancel.textContent = t.cancel;
-        btnCancel.onclick = closeModal;
-
-        var btnOk = document.createElement('button');
-        btnOk.className = 'modal-btn modal-btn-primary';
-        btnOk.textContent = t.ok;
-        btnOk.onclick = confirmLogout;
-
-        buttons.appendChild(btnCancel);
-        buttons.appendChild(btnOk);
+      for (var i = 0; i < langs.length; i++) {
+        (function(langCode, langLabel) {
+          var btn = document.createElement('button');
+          btn.className = 'modal-btn modal-btn-primary';
+          btn.textContent = langLabel;
+          if (S.lang === langCode) {
+            btn.style.opacity = '0.5';
+            btn.style.pointerEvents = 'none';
+          }
+          btn.onclick = function() {
+            S.lang = langCode;
+            localStorage.setItem('appLang', S.lang);
+            hideAllModals();
+            render();
+          };
+          buttons.appendChild(btn);
+        })(langs[i].code, langs[i].label);
       }
+
+      var btnCancel = document.createElement('button');
+      btnCancel.className = 'modal-btn modal-btn-secondary';
+      btnCancel.textContent = t.cancel;
+      btnCancel.onclick = hideAllModals;
+      buttons.appendChild(btnCancel);
+
+      $('modal-lang').classList.remove('hidden');
     }
 
-    function closeModal() {
-      $('modal-overlay').classList.add('hidden');
+    function showDawModal() {
+      var t = T[S.lang] || T.ru;
+      $('modal-daw-title').textContent = t.soon;
+      var buttons = $('modal-daw-buttons');
+      buttons.innerHTML = '';
+
+      var btn = document.createElement('button');
+      btn.className = 'modal-btn modal-btn-primary';
+      btn.textContent = t.ok;
+      btn.onclick = hideAllModals;
+      buttons.appendChild(btn);
+
+      $('modal-daw').classList.remove('hidden');
     }
 
-    function confirmLangChange(resetAll) {
-      if (resetAll) {
+    function showLogoutModal() {
+      var t = T[S.lang] || T.ru;
+      $('modal-logout-title').textContent = t.confirmOut;
+      var buttons = $('modal-logout-buttons');
+      buttons.innerHTML = '';
+
+      var btnCancel = document.createElement('button');
+      btnCancel.className = 'modal-btn modal-btn-secondary';
+      btnCancel.textContent = t.cancel;
+      btnCancel.onclick = hideAllModals;
+
+      var btnOk = document.createElement('button');
+      btnOk.className = 'modal-btn modal-btn-danger';
+      btnOk.textContent = t.ok;
+      btnOk.onclick = function() {
         S.lang = null;
         S.nick = '';
         S.nickInp = '';
         S.courseOpen = false;
         localStorage.removeItem('appLang');
         localStorage.removeItem('appNick');
-        closeModal();
+        hideAllModals();
         go('lang');
-      } else {
-        S.lang = null;
-        S.courseOpen = false;
-        localStorage.removeItem('appLang');
-        closeModal();
-        go('lang');
-      }
+      };
+
+      buttons.appendChild(btnCancel);
+      buttons.appendChild(btnOk);
+      $('modal-logout').classList.remove('hidden');
     }
 
-    function confirmLogout() {
-      S.lang = null;
-      S.nick = '';
-      S.nickInp = '';
-      S.courseOpen = false;
-      localStorage.removeItem('appLang');
-      localStorage.removeItem('appNick');
-      closeModal();
-      go('lang');
+    function hideAllModals() {
+      $('modal-lang').classList.add('hidden');
+      $('modal-daw').classList.add('hidden');
+      $('modal-logout').classList.add('hidden');
     }
 
+    // ===== РЕНДЕР =====
     function render() {
       var screens = ['lang','nick','home','prof'];
       for (var i = 0; i < screens.length; i++) {
@@ -469,6 +474,7 @@
 
     function go(s) { S.scr = s; render(); }
 
+    // ===== ОБРАБОТЧИКИ =====
     var langBtns = document.querySelectorAll('.choice-btn[data-lang]');
     for (var i = 0; i < langBtns.length; i++) {
       langBtns[i].onclick = function() {
@@ -494,26 +500,33 @@
 
     $('btn-course').onclick = function() { S.courseOpen = true; render(); };
     $('btn-open-course').onclick = function() { window.location.href = 'modules/module.html?id=01'; };
-    $('btn-daw').onclick = function() { showModal('daw'); };
+    $('btn-daw').onclick = function() { showDawModal(); };
     $('btn-prof').onclick = function() { go('prof'); };
 
     $('btn-back').onclick = function() { go('home'); };
-    $('btn-lang').onclick = function() { showModal('lang'); };
+    $('btn-lang').onclick = function() { showLangModal(); };
     $('btn-theme').onclick = function() {
       S.theme = S.theme === 'dark' ? 'light' : 'dark';
       localStorage.setItem('theme', S.theme);
       render();
     };
-    $('btn-logout').onclick = function() { showModal('logout'); };
+    $('btn-logout').onclick = function() { showLogoutModal(); };
 
-    $('modal-overlay').onclick = function(e) {
-      if (e.target === $('modal-overlay')) closeModal();
-    };
+    // Закрытие модалок по клику на фон
+    $('modal-lang').onclick = function(e) { if (e.target === $('modal-lang')) hideAllModals(); };
+    $('modal-daw').onclick = function(e) { if (e.target === $('modal-daw')) hideAllModals(); };
+    $('modal-logout').onclick = function(e) { if (e.target === $('modal-logout')) hideAllModals(); };
 
+    // Восстановление сохранённых данных
     var savedLang = localStorage.getItem('appLang');
     var savedNick = localStorage.getItem('appNick');
     if (savedLang) S.lang = savedLang;
     if (savedNick) { S.nick = savedNick; S.nickInp = savedNick; }
+
+    // Если уже есть язык и никнейм — сразу на главную
+    if (S.lang && S.nick) {
+      S.scr = 'home';
+    }
 
     render();
   </script>
