@@ -6,339 +6,73 @@
   <title>VoiceInsideGalaxy</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    /* ===== RESET & BASE ===== */
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    /* ===== ТЁМНАЯ ТЕМА ===== */
-    body.dark {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #000;
-      color: #fff;
+    
+    body {
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 20px 0;
+      width: 100%;
       overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
-    body.dark .app-window {
-      width: 100%;
-      max-width: 420px;
-      min-height: calc(100vh - 40px);
-      border-radius: 24px;
-      background: rgba(30, 30, 30, 0.4);
-      backdrop-filter: blur(40px) saturate(150%);
-      -webkit-backdrop-filter: blur(40px) saturate(150%);
-      border: 1.5px solid rgba(255, 255, 255, 0.15);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), 0 30px 60px rgba(0,0,0,0.5);
+    /* ===== DARK THEME (Glassmorphism) ===== */
+    body.dark {
+      background-color: #000000;
+      color: #FFFFFF;
+    }
+
+    body.dark .app-container {
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      position: relative;
     }
 
     body.dark .screen {
-      flex-grow: 1;
-      padding: 60px 24px 40px 24px;
+      flex: 1;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      animation: fadeUp 0.4s ease;
+      animation: fadeUp 0.3s ease;
     }
 
-    body.dark .screen-title {
-      font-size: 28px;
-      font-weight: 800;
-      color: #fff;
-      text-align: center;
-      margin-bottom: 8px;
-      letter-spacing: -0.5px;
+    body.dark .card {
+      background-color: #1C1C1E;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 20px;
     }
 
-    body.dark .screen-subtitle {
-      font-size: 15px;
-      color: rgba(255,255,255,0.6);
-      text-align: center;
-      margin-bottom: 24px;
-      line-height: 1.4;
-    }
-
-    body.dark .lang-btn,
-    body.dark .action-btn {
-      width: 100%;
-      padding: 18px 24px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 16px;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      text-align: center;
-    }
-
-    body.dark .lang-btn:hover,
-    body.dark .action-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: rgba(255, 255, 255, 0.3);
-      transform: scale(1.02);
-    }
-
-    body.dark .lang-btn:active,
-    body.dark .action-btn:active {
-      transform: scale(0.98);
-      background: rgba(255, 255, 255, 0.25);
-    }
-
-    body.dark .lang-btn.selected {
-      background: rgba(255, 215, 0, 0.2);
-      border-color: rgba(255, 215, 0, 0.5);
-      color: #FFD700;
+    body.dark .btn-primary {
+      background: rgba(255,255,255,0.85);
+      color: #000;
     }
 
     body.dark .input-field {
-      width: 100%;
-      padding: 18px 24px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 16px;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 500;
-      text-align: center;
-      outline: none;
-      transition: all 0.3s ease;
-      font-family: 'Inter', sans-serif;
-    }
-
-    body.dark .input-field::placeholder {
-      color: rgba(255,255,255,0.4);
-    }
-
-    body.dark .input-field:focus {
-      border-color: rgba(255, 215, 0, 0.5);
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    body.dark .action-btn.primary {
-      background: rgba(255, 215, 0, 0.9);
-      color: #000;
-      border-color: rgba(255, 215, 0, 1);
-    }
-
-    body.dark .action-btn.primary:hover {
-      background: rgba(255, 215, 0, 1);
-    }
-
-    body.dark .action-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    body.dark .action-btn:disabled:hover {
-      transform: none;
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    body.dark .course-card {
-      width: 100%;
-      padding: 24px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border: 2px solid rgba(255, 215, 0, 0.5);
-      border-radius: 20px;
-      text-align: center;
-    }
-
-    body.dark .course-card-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #FFD700;
-      margin-bottom: 8px;
-    }
-
-    body.dark .course-card-sub {
-      font-size: 14px;
-      color: rgba(255,255,255,0.6);
-    }
-
-    body.dark .top-bar {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      display: flex;
-      gap: 12px;
-      z-index: 10;
-    }
-
-    body.dark .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-    }
-
-    body.dark .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      transform: scale(1.1);
-    }
-
-    body.dark .back-btn {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-      z-index: 10;
-    }
-
-    body.dark .back-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      transform: scale(1.1);
-    }
-
-    body.dark .profile-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    body.dark .avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
-      border: 2px solid rgba(255, 215, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-    }
-
-    body.dark .profile-name {
-      font-size: 22px;
-      font-weight: 700;
+      background-color: #1C1C1E;
+      border: 1px solid rgba(255,255,255,0.05);
       color: #fff;
     }
 
-    body.dark .profile-lang {
-      font-size: 14px;
-      color: rgba(255,255,255,0.6);
-    }
-
-    body.dark .stats {
-      display: flex;
-      gap: 12px;
-      width: 100%;
-      margin-bottom: 24px;
-    }
-
-    body.dark .stat-card {
-      flex: 1;
-      padding: 16px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 16px;
-      text-align: center;
-    }
-
-    body.dark .stat-value {
-      font-size: 24px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    body.dark .stat-label {
-      font-size: 11px;
-      color: rgba(255,255,255,0.6);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    body.dark .setting-item {
-      width: 100%;
-      padding: 16px 20px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    body.dark .setting-item:hover {
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    body.dark .setting-text {
-      font-size: 15px;
-      font-weight: 500;
+    body.dark .top-bar-btn {
+      background-color: #1C1C1E;
+      border: 1px solid rgba(255,255,255,0.1);
       color: #fff;
     }
 
-    body.dark .setting-arrow {
-      font-size: 18px;
-      color: rgba(255,255,255,0.4);
+    body.dark .modal-overlay {
+      background-color: rgba(0,0,0,0.7);
     }
 
-    body.dark .danger-btn {
-      width: 100%;
-      padding: 16px;
-      background: rgba(255, 59, 48, 0.1);
-      border: 1px solid rgba(255, 59, 48, 0.3);
-      border-radius: 16px;
-      color: #FF3B30;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      margin-top: 16px;
+    body.dark .modal-box {
+      background-color: #1C1C1E;
+      border: 1px solid rgba(255,255,255,0.1);
     }
 
-    body.dark .danger-btn:hover {
-      background: rgba(255, 59, 48, 0.2);
-    }
-
-    /* ===== СВЕТЛАЯ ТЕМА ===== */
+    /* ===== LIGHT THEME (Soft Gradient) ===== */
     body.light {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background: linear-gradient(135deg, #a8dadc 0%, #c6e7f5 50%, #e8f4f8 100%);
       color: #1d1d1f;
-      min-height: 100vh;
-      overflow-x: hidden;
     }
 
     body.light::before {
@@ -360,652 +94,583 @@
       66% { transform: translate(-20px, 20px) rotate(-5deg); }
     }
 
-    body.light .app-window {
-      width: 100%;
-      max-width: 420px;
+    body.light .app-container {
       min-height: 100vh;
-      margin: 0 auto;
-      position: relative;
-      z-index: 1;
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(30px) saturate(180%);
-      -webkit-backdrop-filter: blur(30px) saturate(180%);
-      padding: 60px 24px 40px 24px;
-      box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.08),
-        0 2px 8px rgba(0, 0, 0, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.6),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.2);
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
+      position: relative;
+      z-index: 1;
     }
 
     body.light .screen {
-      flex-grow: 1;
+      flex: 1;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      animation: fadeUp 0.4s ease;
+      animation: fadeUp 0.3s ease;
     }
 
-    body.light .screen-title {
-      font-size: 28px;
-      font-weight: 700;
-      color: #000;
-      text-align: center;
-      margin-bottom: 8px;
-      letter-spacing: -0.5px;
-    }
-
-    body.light .screen-subtitle {
-      font-size: 15px;
-      color: #555;
-      text-align: center;
-      margin-bottom: 24px;
-      line-height: 1.4;
-      font-weight: 500;
-    }
-
-    body.light .lang-btn,
-    body.light .action-btn {
-      width: 100%;
-      padding: 18px 24px;
+    body.light .card {
       background: rgba(255, 255, 255, 0.4);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 999px;
-      color: #0077FF;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-      text-align: center;
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+      border-radius: 999px; /* Pill shape for light theme buttons */
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
-    body.light .lang-btn::before,
-    body.light .action-btn::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 100%);
-      border-radius: 999px 999px 0 0;
-      pointer-events: none;
+    body.light .card.rect {
+      border-radius: 20px; /* Keep cards rectangular where needed */
     }
 
-    body.light .lang-btn,
-    body.light .action-btn {
-      position: relative;
-      overflow: hidden;
-    }
-
-    body.light .lang-btn:hover,
-    body.light .action-btn:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.5);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    body.light .lang-btn:active,
-    body.light .action-btn:active {
-      transform: scale(0.96) translateY(0);
-      background: rgba(255, 255, 255, 0.3);
-    }
-
-    body.light .lang-btn.selected {
-      background: rgba(0, 119, 255, 0.15);
-      border-color: rgba(0, 119, 255, 0.4);
-      color: #0077FF;
+    body.light .btn-primary {
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     body.light .input-field {
-      width: 100%;
-      padding: 18px 24px;
       background: rgba(255, 255, 255, 0.4);
       backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 999px;
       color: #1d1d1f;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    body.light .top-bar-btn {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #0077FF;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    body.light .modal-overlay {
+      background-color: rgba(0,0,0,0.3);
+      backdrop-filter: blur(5px);
+    }
+
+    body.light .modal-box {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    /* ===== COMMON STYLES ===== */
+    .hidden { display: none !important; }
+    
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    .title { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .subtitle { font-size: 15px; line-height: 22px; margin-bottom: 32px; opacity: 0.7; }
+    
+    /* Buttons & Inputs */
+    .choice-btn, .action-btn, .setting-item, .stat-card, .achievement {
+      width: 100%;
+      padding: 18px 24px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       font-size: 16px;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .choice-btn:hover, .action-btn:not(:disabled):hover, .setting-item:hover {
+      transform: scale(1.02);
+      filter: brightness(1.1);
+    }
+
+    .choice-btn:active, .action-btn:active { transform: scale(0.98); }
+
+    .action-btn { margin-top: 24px; }
+    .action-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+    .input-field {
+      width: 100%;
+      padding: 20px;
+      border-radius: 20px;
+      font-size: 18px;
       font-weight: 500;
       text-align: center;
       outline: none;
-      transition: all 0.3s ease;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      margin-bottom: 24px;
+      font-family: inherit;
     }
+    .input-field::placeholder { opacity: 0.5; }
 
-    body.light .input-field::placeholder {
-      color: rgba(0,0,0,0.4);
-    }
-
-    body.light .input-field:focus {
-      border-color: rgba(0, 119, 255, 0.4);
-      background: rgba(255, 255, 255, 0.5);
-    }
-
-    body.light .action-btn.primary {
-      background: rgba(0, 0, 0, 0.85);
-      color: #fff;
-      border-color: rgba(0, 0, 0, 0.9);
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-
-    body.light .action-btn.primary:hover {
-      background: rgba(0, 0, 0, 0.9);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    }
-
-    body.light .action-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    body.light .action-btn:disabled:hover {
-      transform: none;
-      background: rgba(255, 255, 255, 0.4);
-    }
-
-    body.light .course-card {
-      width: 100%;
-      padding: 24px;
-      background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(20px);
-      border: 2px solid rgba(0, 119, 255, 0.4);
-      border-radius: 24px;
-      text-align: center;
-      box-shadow:
-        0 4px 15px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
-
-    body.light .course-card-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #0077FF;
-      margin-bottom: 8px;
-    }
-
-    body.light .course-card-sub {
-      font-size: 14px;
-      color: #555;
-    }
-
-    body.light .top-bar {
+    /* Top Bar (Home Screen) */
+    .top-bar {
       position: absolute;
       top: 20px;
       right: 20px;
       display: flex;
-      gap: 12px;
+      gap: 10px;
       z-index: 10;
     }
 
-    body.light .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      color: #0077FF;
-      font-size: 16px;
+    .top-bar-btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s;
+    }
+    .top-bar-btn:hover { transform: scale(1.05); }
+
+    .profile-icon-btn {
+      width: 44px; height: 44px;
+      border-radius: 22px;
+      padding: 0;
+      font-size: 18px;
     }
 
-    body.light .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.5);
-      transform: scale(1.1);
+    /* Profile Screen */
+    .scroll-content {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 40px;
     }
 
-    body.light .back-btn {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      color: #0077FF;
+    .header-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      margin-top: 10px;
+    }
+
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 18px;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-      z-index: 10;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s;
     }
+    .back-btn:hover { transform: scale(1.1); }
 
-    body.light .back-btn:hover {
-      background: rgba(255, 255, 255, 0.5);
-      transform: scale(1.1);
-    }
+    .header-title { font-size: 22px; font-weight: 700; }
 
-    body.light .profile-header {
+    .profile-header {
       display: flex;
       align-items: center;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 32px;
     }
 
-    body.light .avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.4);
-      border: 2px solid rgba(0, 119, 255, 0.4);
+    .avatar-large {
+      width: 64px; height: 64px;
+      border-radius: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    }
-
-    body.light .profile-name {
-      font-size: 22px;
-      font-weight: 700;
-      color: #000;
-    }
-
-    body.light .profile-lang {
-      font-size: 14px;
-      color: #555;
-    }
-
-    body.light .stats {
-      display: flex;
-      gap: 12px;
-      width: 100%;
-      margin-bottom: 24px;
-    }
-
-    body.light .stat-card {
-      flex: 1;
-      padding: 16px;
-      background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    }
-
-    body.light .stat-value {
       font-size: 24px;
       font-weight: 700;
-      color: #000;
-      margin-bottom: 4px;
     }
 
-    body.light .stat-label {
-      font-size: 11px;
-      color: #555;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
+    .profile-info { flex: 1; }
+    .profile-name { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .profile-lang { font-size: 14px; opacity: 0.7; }
 
-    body.light .setting-item {
-      width: 100%;
-      padding: 16px 20px;
-      background: rgba(255, 255, 255, 0.4);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 16px;
+    .stats-grid {
       display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      flex: 1;
+      padding: 16px;
+      margin-bottom: 0;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-value { font-size: 24px; font-weight: 700; }
+    .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.7; }
+
+    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+
+    .achievements-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .achievement {
+      width: calc(25% - 9px);
+      padding: 16px 8px;
+      margin-bottom: 0;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .achievement-icon {
+      width: 24px; height: 24px;
+      border-radius: 12px;
+      background: #555;
+    }
+    body.light .achievement-icon { background: rgba(0,0,0,0.2); }
+
+    .achievement-name { font-size: 10px; line-height: 1.3; opacity: 0.7; }
+
+    .settings-list { margin-bottom: 32px; }
+    .setting-item {
       justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      padding: 16px 20px;
+      margin-bottom: 8px;
+    }
+    .setting-text { font-size: 15px; font-weight: 500; text-align: left; }
+    .setting-arrow { font-size: 18px; opacity: 0.5; }
+
+    .danger-zone {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(128,128,128,0.2);
     }
 
-    body.light .setting-item:hover {
-      background: rgba(255, 255, 255, 0.5);
-    }
-
-    body.light .setting-text {
-      font-size: 15px;
-      font-weight: 500;
-      color: #1d1d1f;
-    }
-
-    body.light .setting-arrow {
-      font-size: 18px;
-      color: rgba(0,0,0,0.4);
-    }
-
-    body.light .danger-btn {
+    .danger-btn {
       width: 100%;
       padding: 16px;
-      background: rgba(255, 59, 48, 0.1);
-      border: 1px solid rgba(255, 59, 48, 0.3);
       border-radius: 16px;
+      border: 1px solid rgba(255,59,48,0.3);
+      background: rgba(255,59,48,0.1);
       color: #FF3B30;
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.3s ease;
-      margin-top: 16px;
+      text-align: center;
+      transition: all 0.2s;
     }
+    .danger-btn:hover { background: rgba(255,59,48,0.2); }
 
-    body.light .danger-btn:hover {
-      background: rgba(255, 59, 48, 0.2);
-    }
-
-    /* ===== ОБЩЕЕ ===== */
-    .theme-toggle {
+    /* Modal */
+    .modal-overlay {
       position: fixed;
-      top: 20px;
-      right: 20px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
-      font-size: 18px;
-      cursor: pointer;
-      z-index: 1000;
+      top: 0; left: 0; right: 0; bottom: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 100;
+      animation: fadeIn 0.2s ease;
     }
 
-    body.light .theme-toggle {
-      background: rgba(0, 0, 0, 0.1);
-      border: 1px solid rgba(0, 0, 0, 0.15);
-      color: #000;
+    .modal-box {
+      border-radius: 20px;
+      padding: 32px 40px;
+      text-align: center;
+      width: 80%;
+      max-width: 320px;
+      animation: scaleUp 0.2s ease;
     }
 
-    .theme-toggle:hover {
-      transform: scale(1.1);
+    .modal-text { font-size: 20px; font-weight: 700; margin-bottom: 20px; letter-spacing: -0.3px; }
+    
+    .modal-close {
+      padding: 10px 24px;
+      border-radius: 12px;
+      background: rgba(128,128,128,0.2);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.2s;
     }
+    .modal-close:hover { transform: scale(1.05); }
 
-    .theme-toggle:active {
-      transform: scale(0.95);
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scaleUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 1000;
+      font-size: 18px;
+      transition: all 0.3s;
+      border: 1px solid rgba(128,128,128,0.3);
     }
+    body.dark .theme-toggle { background: rgba(255,255,255,0.1); color: #fff; }
+    body.light .theme-toggle { background: rgba(255,255,255,0.4); color: #000; backdrop-filter: blur(10px); }
+    .theme-toggle:hover { transform: scale(1.1); }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hidden { display: none !important; }
   </style>
 </head>
 <body class="dark">
 
-  <button class="theme-toggle" id="themeToggle">🌙</button>
+  <div class="theme-toggle" id="themeToggle">☀️</div>
 
-  <div class="app-window">
-
-    <!-- ЭКРАН 1: ВЫБОР ЯЗЫКА -->
+  <div class="app-container">
+    
+    <!-- SCREEN: LANGUAGE -->
     <div class="screen" id="screen-lang">
-      <h1 class="screen-title">Выбери язык</h1>
-      <div class="lang-btn" data-lang="ru">Русский</div>
-      <div class="lang-btn" data-lang="en">English</div>
-      <div class="lang-btn" data-lang="es">Español</div>
-      <div class="lang-btn" data-lang="ja">日本語</div>
-      <div class="lang-btn" data-lang="ko">한국어</div>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <div class="choice-btn card" data-lang="ru">Русский</div>
+        <div class="choice-btn card" data-lang="en">English</div>
+      </div>
     </div>
 
-    <!-- ЭКРАН 2: НИКНЕЙМ -->
+    <!-- SCREEN: NICKNAME -->
     <div class="screen hidden" id="screen-nick">
-      <button class="back-btn" id="backToLang">←</button>
-      <h1 class="screen-title" id="nickTitle">Как тебя зовут?</h1>
-      <p class="screen-subtitle" id="nickSubtitle">Это имя будет в профиле</p>
-      <input type="text" class="input-field" id="nickInput" placeholder="Введи никнейм" maxlength="20">
-      <button class="action-btn primary" id="nickNext" disabled>Продолжить</button>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <h1 class="title" id="t-nickTitle"></h1>
+        <p class="subtitle" id="t-nickSubtitle"></p>
+        <input type="text" class="input-field" id="nickInput" maxlength="20">
+        <button class="action-btn btn-primary card" id="btn-nickNext" disabled></button>
+      </div>
     </div>
 
-    <!-- ЭКРАН 3: ГЛАВНЫЙ (КУРС) -->
+    <!-- SCREEN: HOME -->
     <div class="screen hidden" id="screen-home">
       <div class="top-bar">
-        <button class="icon-btn" id="themeBtnHome">🌙</button>
-        <button class="icon-btn" id="profileBtn">👤</button>
+        <div class="top-bar-btn" id="btn-daw">DAW</div>
+        <div class="top-bar-btn profile-icon-btn" id="btn-profile">👤</div>
       </div>
-      <h1 class="screen-title" id="homeTitle">Выбери курс</h1>
-      <p class="screen-subtitle" id="homeSubtitle">52 модуля от физики звука до сдачи проекта</p>
-      <div class="course-card">
-        <div class="course-card-title" id="courseTitle">Сведение Вокала</div>
-        <div class="course-card-sub" id="courseSub">Открыть карту курса</div>
+      
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-top: 60px;">
+        <h1 class="title" id="t-homeTitle"></h1>
+        <p class="subtitle" id="t-homeSubtitle"></p>
+        
+        <div class="choice-btn card" style="border-color: #FFD700; border-width: 2px;">
+          <span id="t-courseBtn" style="color: #FFD700;"></span>
+        </div>
+        
+        <button class="action-btn btn-primary card" disabled id="t-courseAction"></button>
       </div>
-      <button class="action-btn" disabled id="openCourseBtn">Открыть карту курса</button>
     </div>
 
-    <!-- ЭКРАН 4: ПРОФИЛЬ -->
+    <!-- SCREEN: PROFILE -->
     <div class="screen hidden" id="screen-profile">
-      <button class="back-btn" id="backToHome">←</button>
-      <div class="profile-header">
-        <div class="avatar">👤</div>
-        <div>
-          <div class="profile-name" id="profileName">User</div>
-          <div class="profile-lang" id="profileLang">Русский</div>
+      <div class="scroll-content">
+        <div class="header-row">
+          <div class="back-btn card" id="btn-back-home">←</div>
+          <h2 class="header-title" id="t-profileTitle"></h2>
+        </div>
+
+        <div class="profile-header">
+          <div class="avatar-large card">👤</div>
+          <div class="profile-info">
+            <div class="profile-name" id="display-nickname">User</div>
+            <div class="profile-lang" id="t-langName"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card card">
+            <div class="stat-value">0</div>
+            <div class="stat-label" id="t-statModules"></div>
+          </div>
+          <div class="stat-card card">
+            <div class="stat-value">0</div>
+            <div class="stat-label" id="t-statCards"></div>
+          </div>
+          <div class="stat-card card">
+            <div class="stat-value">0</div>
+            <div class="stat-label" id="t-statStreak"></div>
+          </div>
+        </div>
+
+        <h3 class="section-title" id="t-achievementsTitle"></h3>
+        <div class="achievements-grid">
+          <div class="achievement card"><div class="achievement-icon"></div><div class="achievement-name" id="t-achFirst"></div></div>
+          <div class="achievement card"><div class="achievement-icon"></div><div class="achievement-name" id="t-achPerfect"></div></div>
+          <div class="achievement card"><div class="achievement-icon"></div><div class="achievement-name" id="t-achMarathon"></div></div>
+          <div class="achievement card"><div class="achievement-icon"></div><div class="achievement-name" id="t-achExplorer"></div></div>
+        </div>
+
+        <h3 class="section-title" id="t-settingsTitle"></h3>
+        <div class="settings-list">
+          <div class="setting-item card" id="btn-change-lang">
+            <span class="setting-text" id="t-settingLang"></span>
+            <span class="setting-arrow">›</span>
+          </div>
+        </div>
+
+        <div class="danger-zone">
+          <div class="danger-btn" id="btn-logout"></div>
         </div>
       </div>
-
-      <div class="stats">
-        <div class="stat-card">
-          <div class="stat-value">0</div>
-          <div class="stat-label" id="statModules">Модулей</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">0</div>
-          <div class="stat-label" id="statCards">Карточек</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-value">0</div>
-          <div class="stat-label" id="statStreak">Дней подряд</div>
-        </div>
-      </div>
-
-      <div class="setting-item" id="changeLangBtn">
-        <span class="setting-text" id="settingLang">Язык</span>
-        <span class="setting-arrow">›</span>
-      </div>
-
-      <button class="danger-btn" id="logoutBtn">Сменить аккаунт</button>
     </div>
 
   </div>
 
+  <!-- MODAL -->
+  <div class="modal-overlay hidden" id="modal-soon">
+    <div class="modal-box">
+      <div class="modal-text" id="t-soon"></div>
+      <div class="modal-close" id="btn-close-modal">OK</div>
+    </div>
+  </div>
+
   <script>
+    // Translations from App.js
     const translations = {
       ru: {
-        nickTitle: "Как тебя зовут?", nickSubtitle: "Это имя будет в профиле",
-        nickPlaceholder: "Введи никнейм", nickNext: "Продолжить",
+        nicknameTitle: "Как тебя зовут", nicknameSubtitle: "Это имя будет отображаться в профиле",
+        nicknamePlaceholder: "Введи никнейм", nicknameNext: "Продолжить",
         homeTitle: "Выбери курс", homeSubtitle: "52 модуля от физики звука до сдачи проекта",
-        courseTitle: "Сведение Вокала", courseSub: "Открыть карту курса",
-        profileTitle: "Профиль", statModules: "Модулей", statCards: "Карточек", statStreak: "Дней подряд",
+        courseBtn: "Сведение Вокала", courseAction: "Открыть карту курса",
+        soon: "Скоро", profileTitle: "Профиль",
+        statModules: "Модулей", statCards: "Карточек", statStreak: "Дней подряд",
+        achievementsTitle: "Достижения", settingsTitle: "Настройки",
         settingLang: "Язык", logout: "Сменить аккаунт",
-        langName: "Русский"
+        achFirst: "Первый шаг", achPerfect: "Без ошибок", achMarathon: "Марафонец", achExplorer: "Исследователь",
+        confirmLogout: "Сменить аккаунт? Все данные будут удалены.",
+        langName: "Русский", ok: "OK", cancel: "Отмена"
       },
       en: {
-        nickTitle: "What's your name?", nickSubtitle: "This name will be in your profile",
-        nickPlaceholder: "Enter nickname", nickNext: "Continue",
+        nicknameTitle: "What's your name", nicknameSubtitle: "This name will appear in your profile",
+        nicknamePlaceholder: "Enter nickname", nicknameNext: "Continue",
         homeTitle: "Choose a course", homeSubtitle: "52 modules from sound physics to project delivery",
-        courseTitle: "Vocal Mixing", courseSub: "Open course map",
-        profileTitle: "Profile", statModules: "Modules", statCards: "Cards", statStreak: "Day streak",
+        courseBtn: "Vocal Mixing", courseAction: "Open course map",
+        soon: "Coming soon", profileTitle: "Profile",
+        statModules: "Modules", statCards: "Cards", statStreak: "Day streak",
+        achievementsTitle: "Achievements", settingsTitle: "Settings",
         settingLang: "Language", logout: "Change account",
-        langName: "English"
-      },
-      es: {
-        nickTitle: "¿Cómo te llamas?", nickSubtitle: "Este nombre estará en tu perfil",
-        nickPlaceholder: "Introduce apodo", nickNext: "Continuar",
-        homeTitle: "Elige un curso", homeSubtitle: "52 módulos desde la física del sonido hasta la entrega",
-        courseTitle: "Mezcla de Voz", courseSub: "Abrir mapa del curso",
-        profileTitle: "Perfil", statModules: "Módulos", statCards: "Tarjetas", statStreak: "Días seguidos",
-        settingLang: "Idioma", logout: "Cambiar cuenta",
-        langName: "Español"
-      },
-      ja: {
-        nickTitle: "あなたの名前", nickSubtitle: "この名前がプロフィールに表示されます",
-        nickPlaceholder: "ニックネームを入力", nickNext: "続ける",
-        homeTitle: "コースを選択", homeSubtitle: "音の物理からプロジェクト納品まで52モジュール",
-        courseTitle: "ボーカルミキシング", courseSub: "コースマップを開く",
-        profileTitle: "プロフィール", statModules: "モジュール", statCards: "カード", statStreak: "連続日数",
-        settingLang: "言語", logout: "アカウント変更",
-        langName: "日本語"
-      },
-      ko: {
-        nickTitle: "이름이 뭐예요?", nickSubtitle: "이 이름이 프로필에 표시됩니다",
-        nickPlaceholder: "닉네임을 입력하세요", nickNext: "계속하기",
-        homeTitle: "코스 선택", homeSubtitle: "소리 물리학부터 프로젝트 완료까지 52개 모듈",
-        courseTitle: "보컬 믹싱", courseSub: "코스 맵 열기",
-        profileTitle: "프로필", statModules: "모듈", statCards: "카드", statStreak: "연속 일수",
-        settingLang: "언어", logout: "계정 변경",
-        langName: "한국어"
+        achFirst: "First step", achPerfect: "Flawless", achMarathon: "Marathoner", achExplorer: "Explorer",
+        confirmLogout: "Change account? All data will be deleted.",
+        langName: "English", ok: "OK", cancel: "Cancel"
       }
     };
 
-    let currentLang = null;
-    let currentNick = '';
+    // State
+    let state = {
+      screen: 'lang',
+      lang: null,
+      nickname: '',
+      nicknameInput: '',
+      modalVisible: false,
+      theme: localStorage.getItem('theme') || 'dark'
+    };
 
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
-      document.getElementById(id).classList.remove('hidden');
-    }
+    // DOM Elements
+    const els = {
+      screens: {
+        lang: document.getElementById('screen-lang'),
+        nick: document.getElementById('screen-nick'),
+        home: document.getElementById('screen-home'),
+        profile: document.getElementById('screen-profile')
+      },
+      inputs: {
+        nick: document.getElementById('nickInput'),
+        nickNext: document.getElementById('btn-nickNext')
+      },
+      texts: {},
+      modals: {
+        soon: document.getElementById('modal-soon'),
+        close: document.getElementById('btn-close-modal')
+      },
+      themeToggle: document.getElementById('themeToggle')
+    };
 
-    function updateTexts() {
-      const t = translations[currentLang] || translations.ru;
-      document.getElementById('nickTitle').textContent = t.nickTitle;
-      document.getElementById('nickSubtitle').textContent = t.nickSubtitle;
-      document.getElementById('nickInput').placeholder = t.nickPlaceholder;
-      document.getElementById('nickNext').textContent = t.nickNext;
-      document.getElementById('homeTitle').textContent = t.homeTitle;
-      document.getElementById('homeSubtitle').textContent = t.homeSubtitle;
-      document.getElementById('courseTitle').textContent = t.courseTitle;
-      document.getElementById('courseSub').textContent = t.courseSub;
-      document.getElementById('openCourseBtn').textContent = t.courseSub;
-      document.getElementById('profileName').textContent = currentNick || 'User';
-      document.getElementById('profileLang').textContent = t.langName;
-      document.getElementById('statModules').textContent = t.statModules;
-      document.getElementById('statCards').textContent = t.statCards;
-      document.getElementById('statStreak').textContent = t.statStreak;
-      document.getElementById('settingLang').textContent = t.settingLang;
-      document.getElementById('logoutBtn').textContent = t.logout;
-    }
+    // Init Text Elements Mapping
+    const textMap = [
+      ['t-nickTitle', 'nicknameTitle'], ['t-nickSubtitle', 'nicknameSubtitle'],
+      ['t-nickNext', 'nicknameNext'], ['t-homeTitle', 'homeTitle'],
+      ['t-homeSubtitle', 'homeSubtitle'], ['t-courseBtn', 'courseBtn'],
+      ['t-courseAction', 'courseAction'], ['t-soon', 'soon'],
+      ['t-profileTitle', 'profileTitle'], ['t-langName', 'langName'],
+      ['t-statModules', 'statModules'], ['t-statCards', 'statCards'],
+      ['t-statStreak', 'statStreak'], ['t-achievementsTitle', 'achievementsTitle'],
+      ['t-settingsTitle', 'settingsTitle'], ['t-settingLang', 'settingLang'],
+      ['btn-logout', 'logout'], ['t-achFirst', 'achFirst'],
+      ['t-achPerfect', 'achPerfect'], ['t-achMarathon', 'achMarathon'],
+      ['t-achExplorer', 'achExplorer']
+    ];
+    textMap.forEach(([id, key]) => els.texts[id] = document.getElementById(id));
 
-    // Выбор языка
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentLang = btn.dataset.lang;
-        updateTexts();
-        showScreen('screen-nick');
+    // Render Functions
+    function render() {
+      // Show/Hide Screens
+      Object.values(els.screens).forEach(el => el.classList.add('hidden'));
+      els.screens[state.screen].classList.remove('hidden');
+
+      // Update Texts
+      const t = translations[state.lang] || translations.ru;
+      Object.entries(els.texts).forEach(([id, el]) => {
+        if(el) el.textContent = t[textMap.find(m => m[0] === id)[1]];
       });
-    });
 
-    // Назад к языку
-    document.getElementById('backToLang').addEventListener('click', () => {
-      currentLang = null;
-      showScreen('screen-lang');
-    });
+      // Specific Updates
+      els.inputs.nick.placeholder = t.nicknamePlaceholder;
+      els.inputs.nick.value = state.nicknameInput;
+      els.inputs.nickNext.disabled = state.nicknameInput.trim().length < 2;
+      document.getElementById('display-nickname').textContent = state.nickname || 'User';
+      els.modals.soon.classList.toggle('hidden', !state.modalVisible);
+      
+      // Theme
+      document.body.className = state.theme;
+      els.themeToggle.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    }
 
-    // Ввод никнейма
-    const nickInput = document.getElementById('nickInput');
-    const nickNext = document.getElementById('nickNext');
-
-    nickInput.addEventListener('input', () => {
-      currentNick = nickInput.value.trim();
-      nickNext.disabled = currentNick.length < 2;
-    });
-
-    nickNext.addEventListener('click', () => {
-      if (currentNick.length >= 2) {
-        updateTexts();
-        showScreen('screen-home');
+    // Actions
+    function setScreen(s) { state.screen = s; render(); }
+    function setLang(l) { state.lang = l; setScreen('nick'); }
+    function setNicknameInput(v) { state.nicknameInput = v; render(); }
+    function submitNick() {
+      if (state.nicknameInput.trim().length >= 2) {
+        state.nickname = state.nicknameInput.trim();
+        setScreen('home');
       }
-    });
-
-    nickInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter' && currentNick.length >= 2) {
-        updateTexts();
-        showScreen('screen-home');
-      }
-    });
-
-    // Профиль
-    document.getElementById('profileBtn').addEventListener('click', () => {
-      updateTexts();
-      showScreen('screen-profile');
-    });
-
-    document.getElementById('backToHome').addEventListener('click', () => {
-      showScreen('screen-home');
-    });
-
-    // Смена языка из профиля
-    document.getElementById('changeLangBtn').addEventListener('click', () => {
-      currentLang = null;
-      currentNick = '';
-      nickInput.value = '';
-      showScreen('screen-lang');
-    });
-
-    // Выход
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      currentLang = null;
-      currentNick = '';
-      nickInput.value = '';
-      showScreen('screen-lang');
-    });
-
-    // Переключатель темы
-    const themeToggle = document.getElementById('themeToggle');
-    const themeBtnHome = document.getElementById('themeBtnHome');
-
+    }
+    function toggleModal() { state.modalVisible = !state.modalVisible; render(); }
+    function resetAccount() {
+      state.lang = null;
+      state.nickname = '';
+      state.nicknameInput = '';
+      setScreen('lang');
+    }
     function toggleTheme() {
-      const body = document.body;
-      if (body.classList.contains('dark')) {
-        body.classList.remove('dark');
-        body.classList.add('light');
-        themeToggle.textContent = '☀️';
-        themeBtnHome.textContent = '☀️';
-        localStorage.setItem('theme', 'light');
-      } else {
-        body.classList.remove('light');
-        body.classList.add('dark');
-        themeToggle.textContent = '🌙';
-        themeBtnHome.textContent = '🌙';
-        localStorage.setItem('theme', 'dark');
-      }
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', state.theme);
+      render();
     }
 
-    themeToggle.addEventListener('click', toggleTheme);
-    themeBtnHome.addEventListener('click', toggleTheme);
+    // Event Listeners
+    document.querySelectorAll('.choice-btn[data-lang]').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
 
-    // Сохранение темы
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-      document.body.classList.remove('dark');
-      document.body.classList.add('light');
-      themeToggle.textContent = '☀️';
-      themeBtnHome.textContent = '☀️';
-    }
+    els.inputs.nick.addEventListener('input', (e) => setNicknameInput(e.target.value));
+    els.inputs.nick.addEventListener('keypress', (e) => e.key === 'Enter' && submitNick());
+    els.inputs.nickNext.addEventListener('click', submitNick);
+
+    document.getElementById('btn-daw').addEventListener('click', toggleModal);
+    document.getElementById('btn-profile').addEventListener('click', () => setScreen('profile'));
+    document.getElementById('btn-back-home').addEventListener('click', () => setScreen('home'));
+    document.getElementById('btn-change-lang').addEventListener('click', resetAccount);
+    document.getElementById('btn-logout').addEventListener('click', resetAccount);
+    els.modals.close.addEventListener('click', toggleModal);
+    els.themeToggle.addEventListener('click', toggleTheme);
+
+    // Initial Render
+    render();
   </script>
 </body>
 </html>
