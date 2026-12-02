@@ -197,6 +197,8 @@
       cursor: pointer; transition: all var(--anim-speed);
       display: flex; align-items: center; justify-content: center; gap: 10px;
       user-select: none;
+      border: none;
+      font-family: inherit;
     }
 
     .btn:hover, .choice-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
@@ -210,10 +212,11 @@
       font-size: 18px; font-weight: 500; text-align: center;
       outline: none; margin-bottom: 24px; font-family: inherit;
       transition: all var(--anim-speed);
+      border: none;
     }
     .input-glass:focus { transform: scale(1.02); }
 
-    /* ===== ВЕРХНЯЯ ПАНЕЛЬ — ИСПРАВЛЕНО ЦЕНТРИРОВАНИЕ ===== */
+    /* Верхняя панель */
     .top-bar {
       position: absolute; 
       top: 20px; 
@@ -403,7 +406,7 @@
           <span class="course-card-text" id="t-courseName"></span>
         </div>
 
-        <button class="btn glass-btn" disabled id="t-courseAction"></button>
+        <button class="btn glass-btn" id="btn-open-course"></button>
       </div>
     </div>
 
@@ -536,7 +539,7 @@
     const $ = id => document.getElementById(id);
     const map = [
       ['t-nickTitle','nickTitle'],['t-nickSub','nickSub'],['t-nickNext','nickNext'],
-      ['t-homeTitle','homeTitle'],['t-courseName','courseName'],['t-courseAction','courseAct'],
+      ['t-homeTitle','homeTitle'],['t-courseName','courseName'],['btn-open-course','courseAct'],
       ['t-soon','soon'],['t-profTitle','profTitle'],['t-langName','langName'],
       ['t-statMod','statMod'],['t-statCard','statCard'],['t-statStreak','statStreak'],
       ['t-achTitle','achTitle'],['t-setTitle','setTitle'],['t-setLang','setLang'],
@@ -568,10 +571,16 @@
 
     function go(s) { S.scr = s; render(); }
 
+    // Язык — сохраняем в localStorage
     document.querySelectorAll('.choice-btn[data-lang]').forEach(b => 
-      b.onclick = () => { S.lang = b.dataset.lang; go('nick'); }
+      b.onclick = () => { 
+        S.lang = b.dataset.lang; 
+        localStorage.setItem('appLang', S.lang);
+        go('nick'); 
+      }
     );
 
+    // Никнейм
     $('inp-nick').oninput = e => { S.nickInp = e.target.value; updateNickButton(); };
     $('inp-nick').onkeypress = e => {
       if (e.key === 'Enter' && S.nickInp.trim().length >= 2) {
@@ -581,7 +590,14 @@
     };
     $('t-nickNext').onclick = () => { S.nick = S.nickInp.trim(); go('home'); };
 
+    // Курс — карточка показывает описание
     $('btn-course').onclick = () => { S.courseOpen = true; render(); };
+    
+    // Курс — кнопка открывает модуль
+    $('btn-open-course').onclick = () => {
+      window.location.href = `modules/module.html?id=01`;
+    };
+
     $('btn-daw').onclick = () => { S.modal = true; render(); };
     $('btn-prof').onclick = () => go('prof');
     $('btn-modal-close').onclick = () => { S.modal = false; render(); };
@@ -599,6 +615,7 @@
     $('btn-logout').onclick = () => {
       if(confirm((T[S.lang]||T.ru).confirmOut)) {
         S.lang = null; S.nick = ''; S.nickInp = ''; S.courseOpen = false;
+        localStorage.removeItem('appLang');
         go('lang');
       }
     };
