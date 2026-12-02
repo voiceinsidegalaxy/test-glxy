@@ -228,7 +228,6 @@
 
   </div>
 
-  <!-- МОДАЛКА СМЕНЫ ЯЗЫКА -->
   <div class="modal-overlay hidden" id="modal-lang">
     <div class="modal-content">
       <div class="modal-title" id="modal-lang-title"></div>
@@ -236,7 +235,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА DAW -->
   <div class="modal-overlay hidden" id="modal-daw">
     <div class="modal-content">
       <div class="modal-title" id="modal-daw-title"></div>
@@ -244,7 +242,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ВЫХОДА -->
   <div class="modal-overlay hidden" id="modal-logout">
     <div class="modal-content">
       <div class="modal-title" id="modal-logout-title"></div>
@@ -337,21 +334,6 @@
       ['t-ach2','ach2'],['t-ach3','ach3'],['t-ach4','ach4']
     ];
 
-    // ===== КОПИРОВАНИЕ ПРОГРЕССА ПРИ СМЕНЕ ЯЗЫКА =====
-    function copyProgress(oldLang, newLang) {
-      if (oldLang === newLang) return;
-      
-      // Копируем прогресс модуля 01
-      var oldKey = 'module01_progress_' + oldLang;
-      var newKey = 'module01_progress_' + newLang;
-      var oldProgress = localStorage.getItem(oldKey);
-      
-      if (oldProgress !== null) {
-        localStorage.setItem(newKey, oldProgress);
-      }
-    }
-
-    // ===== МОДАЛКИ =====
     function showLangModal() {
       var t = T[S.lang] || T.ru;
       $('modal-lang-title').textContent = t.langModalTitle;
@@ -376,13 +358,8 @@
             btn.style.pointerEvents = 'none';
           }
           btn.onclick = function() {
-            var oldLang = S.lang;
             S.lang = langCode;
             localStorage.setItem('appLang', S.lang);
-            
-            // Копируем прогресс со старого языка на новый
-            copyProgress(oldLang, S.lang);
-            
             hideAllModals();
             render();
           };
@@ -404,13 +381,11 @@
       $('modal-daw-title').textContent = t.soon;
       var buttons = $('modal-daw-buttons');
       buttons.innerHTML = '';
-
       var btn = document.createElement('button');
       btn.className = 'modal-btn modal-btn-primary';
       btn.textContent = t.ok;
       btn.onclick = hideAllModals;
       buttons.appendChild(btn);
-
       $('modal-daw').classList.remove('hidden');
     }
 
@@ -450,16 +425,12 @@
       $('modal-logout').classList.add('hidden');
     }
 
-    // ===== РЕНДЕР =====
     function render() {
       var screens = ['lang','nick','home','prof'];
       for (var i = 0; i < screens.length; i++) {
         var el = $('scr-' + screens[i]);
-        if (S.scr === screens[i]) {
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
-        }
+        if (S.scr === screens[i]) el.classList.remove('hidden');
+        else el.classList.add('hidden');
       }
 
       var t = T[S.lang] || T.ru;
@@ -473,11 +444,8 @@
 
       var desc = $('courseDesc');
       desc.textContent = t.courseDesc;
-      if (S.courseOpen) {
-        desc.classList.add('visible');
-      } else {
-        desc.classList.remove('visible');
-      }
+      if (S.courseOpen) desc.classList.add('visible');
+      else desc.classList.remove('visible');
 
       document.body.className = S.theme;
       $('t-setTheme').textContent = S.theme === 'dark' ? t.themeDark : t.themeLight;
@@ -489,7 +457,6 @@
 
     function go(s) { S.scr = s; render(); }
 
-    // ===== ОБРАБОТЧИКИ =====
     var langBtns = document.querySelectorAll('.choice-btn[data-lang]');
     for (var i = 0; i < langBtns.length; i++) {
       langBtns[i].onclick = function() {
@@ -514,7 +481,7 @@
     };
 
     $('btn-course').onclick = function() { S.courseOpen = true; render(); };
-    $('btn-open-course').onclick = function() { window.location.href = 'modules/module.html?id=01'; };
+    $('btn-open-course').onclick = function() { window.location.href = 'modules/map.html'; };
     $('btn-daw').onclick = function() { showDawModal(); };
     $('btn-prof').onclick = function() { go('prof'); };
 
@@ -527,21 +494,15 @@
     };
     $('btn-logout').onclick = function() { showLogoutModal(); };
 
-    // Закрытие модалок по клику на фон
     $('modal-lang').onclick = function(e) { if (e.target === $('modal-lang')) hideAllModals(); };
     $('modal-daw').onclick = function(e) { if (e.target === $('modal-daw')) hideAllModals(); };
     $('modal-logout').onclick = function(e) { if (e.target === $('modal-logout')) hideAllModals(); };
 
-    // Восстановление сохранённых данных
     var savedLang = localStorage.getItem('appLang');
     var savedNick = localStorage.getItem('appNick');
     if (savedLang) S.lang = savedLang;
     if (savedNick) { S.nick = savedNick; S.nickInp = savedNick; }
-
-    // Если уже есть язык и никнейм — сразу на главную
-    if (S.lang && S.nick) {
-      S.scr = 'home';
-    }
+    if (S.lang && S.nick) S.scr = 'home';
 
     render();
   </script>
