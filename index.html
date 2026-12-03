@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   
-  <link rel="apple-touch-icon" href="Lab.png">
-  <link rel="icon" type="image/png" href="Lab.png">
+  <link rel="apple-touch-icon" id="faviconApple" href="Lab.png">
+  <link rel="icon" type="image/png" id="faviconIcon" href="Lab.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
@@ -165,46 +165,6 @@
       height: 100%;
       object-fit: cover;
     }
-    .logo-preview.glass-on {
-      background: linear-gradient(135deg,
-                  rgba(255,255,255,.14) 0%,
-                  rgba(255,255,255,.05) 45%,
-                  rgba(255,255,255,.10) 100%);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
-      border: 1.5px solid rgba(255,255,255,.22);
-      box-shadow:
-        inset 0 1px 1px rgba(255,255,255,.5),
-        inset 0 -14px 28px rgba(0,0,0,.35),
-        0 8px 20px rgba(0,0,0,.45);
-    }
-    .logo-preview.glass-on::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg,
-        rgba(255,255,255,.35) 0%,
-        rgba(255,255,255,0) 30%,
-        rgba(255,255,255,0) 70%,
-        rgba(255,255,255,.12) 100%);
-      pointer-events: none;
-      z-index: 3;
-    }
-    .logo-preview.glass-on img {
-      mix-blend-mode: lighten;
-      z-index: 2;
-    }
-    html.light .logo-preview.glass-on {
-      background: linear-gradient(135deg,
-                  rgba(255,255,255,.7) 0%,
-                  rgba(255,255,255,.3) 45%,
-                  rgba(255,255,255,.5) 100%);
-      border: 1.5px solid rgba(0,0,0,.08);
-      box-shadow:
-        inset 0 1px 1px rgba(255,255,255,.9),
-        inset 0 -14px 28px rgba(0,0,0,.06),
-        0 8px 20px rgba(0,0,0,.1);
-    }
   </style>
 </head>
 <body>
@@ -296,11 +256,11 @@
             <svg class="svg-icon svg-sm chevron" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" class="icon-stroke" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
 
-          <!-- ===== НОВЫЙ ПУНКТ: ЛОГОТИП ===== -->
+          <!-- ===== ЛОГОТИП ===== -->
           <div class="btn setting-item glass" id="btn-logo">
             <span class="setting-text" id="t-setLogo">Логотип</span>
             <div class="logo-preview" id="logoPreview">
-              <img src="Lab.png" alt="Logo">
+              <img src="Lab.png" alt="Logo" id="logoPreviewImg">
             </div>
             <svg class="svg-icon svg-sm chevron" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" class="icon-stroke" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
@@ -328,7 +288,6 @@
     </div>
   </div>
 
-  <!-- ===== НОВАЯ МОДАЛКА: ЛОГОТИП ===== -->
   <div class="modal-overlay hidden" id="modal-logo">
     <div class="modal-content">
       <div class="modal-title" id="modal-logo-title"></div>
@@ -616,14 +575,19 @@
       document.documentElement.className = S.theme;
       $('t-setTheme').textContent = S.theme === 'dark' ? t.themeDark : t.themeLight;
 
-      // ===== ЛОГОТИП =====
-      var lp = $('logoPreview');
-      if (lp) {
-        if (S.logoGlass) {
-          lp.classList.add('glass-on');
-        } else {
-          lp.classList.remove('glass-on');
-        }
+      // ===== ЛОГОТИП: превью =====
+      var img = $('logoPreviewImg');
+      if (img) {
+        img.src = S.logoGlass ? 'labglass.png' : 'Lab.png';
+      }
+
+      // ===== ЛОГОТИП: favicon =====
+      var favIcon = $('faviconIcon');
+      var favApple = $('faviconApple');
+      if (favIcon && favApple) {
+        var favFile = S.logoGlass ? 'labglass.png' : 'Lab.png';
+        favIcon.href = favFile;
+        favApple.href = favFile;
       }
     }
 
