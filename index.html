@@ -4,62 +4,76 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>VoiceInsideGalaxy</title>
+  
+  <!-- БЛОКИРОВКА МЕРЦАНИЯ ТЕМЫ: Выполняется ДО загрузки стилей -->
+  <script>
+    (function() {
+      var theme = localStorage.getItem('theme');
+      if (theme) document.documentElement.className = theme;
+      else document.documentElement.className = 'dark';
+    })();
+  </script>
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root { --radius-pill: 999px; --radius-card: 24px; --anim-speed: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); }
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    
+    /* Тема применяется к html и body */
+    html.dark, html.light { transition: background 0.5s ease, color 0.5s ease; }
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; width: 100%; overflow-x: hidden; }
 
-    body.dark { background-color: #000; color: #fff; }
-    body.dark .glass { background: rgba(28,28,30,0.65); backdrop-filter: blur(25px) saturate(150%); -webkit-backdrop-filter: blur(25px) saturate(150%); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1); }
-    body.dark .glass-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff; }
-    body.dark .glass-btn-primary { background: rgba(255,255,255,0.9); color: #000; border: 1px solid rgba(255,255,255,1); box-shadow: 0 4px 20px rgba(255,255,255,0.15); }
-    body.dark .input-glass { background: rgba(28,28,30,0.65); border: 1px solid rgba(255,255,255,0.12); color: #fff; }
-    body.dark .input-glass::placeholder { color: rgba(255,255,255,0.4); }
-    body.dark .icon-stroke { stroke: #fff; }
-    body.dark .icon-fill { fill: #fff; }
-    body.dark .achievement-icon { background: rgba(255,255,255,0.15); }
-    body.dark .danger-zone { border-top-color: rgba(255,255,255,0.1); }
-    body.dark .danger-btn { background: rgba(255,59,48,0.1); border: 1px solid rgba(255,59,48,0.3); color: #FF3B30; }
-    body.dark .course-card { border: 2px solid rgba(255,215,0,0.6); }
-    body.dark .course-card-text { color: #FFD700; }
-    body.dark .modal-overlay { background: rgba(0,0,0,0.7); }
-    body.dark .modal-content { background: rgba(28,28,30,0.95); border: 1px solid rgba(255,255,255,0.15); }
-    body.dark .modal-btn-primary { background: rgba(255,255,255,0.9); color: #000; }
-    body.dark .modal-btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
-    body.dark .modal-btn-danger { background: rgba(255,59,48,0.8); color: #fff; }
+    html.dark { background-color: #000; color: #fff; }
+    html.dark .glass { background: rgba(28,28,30,0.65); backdrop-filter: blur(25px) saturate(150%); -webkit-backdrop-filter: blur(25px) saturate(150%); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1); }
+    html.dark .glass-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff; }
+    html.dark .glass-btn-primary { background: rgba(255,255,255,0.9); color: #000; border: 1px solid rgba(255,255,255,1); box-shadow: 0 4px 20px rgba(255,255,255,0.15); }
+    html.dark .input-glass { background: rgba(28,28,30,0.65); border: 1px solid rgba(255,255,255,0.12); color: #fff; }
+    html.dark .input-glass::placeholder { color: rgba(255,255,255,0.4); }
+    html.dark .icon-stroke { stroke: #fff; }
+    html.dark .icon-fill { fill: #fff; }
+    html.dark .achievement-icon { background: rgba(255,255,255,0.15); }
+    html.dark .danger-zone { border-top-color: rgba(255,255,255,0.1); }
+    html.dark .danger-btn { background: rgba(255,59,48,0.1); border: 1px solid rgba(255,59,48,0.3); color: #FF3B30; }
+    html.dark .course-card { border: 2px solid rgba(255,215,0,0.6); }
+    html.dark .course-card-text { color: #FFD700; }
+    html.dark .modal-overlay { background: rgba(0,0,0,0.7); }
+    html.dark .modal-content { background: rgba(28,28,30,0.95); border: 1px solid rgba(255,255,255,0.15); }
+    html.dark .modal-btn-primary { background: rgba(255,255,255,0.9); color: #000; }
+    html.dark .modal-btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
+    html.dark .modal-btn-danger { background: rgba(255,59,48,0.8); color: #fff; }
 
-    body.light { background: linear-gradient(135deg, #a8dadc 0%, #c6e7f5 50%, #e8f4f8 100%); color: #000; }
-    body.light::before { content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.5) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.4) 0%, transparent 50%); animation: float 15s ease-in-out infinite; pointer-events: none; z-index: 0; }
+    html.light { background: linear-gradient(135deg, #a8dadc 0%, #c6e7f5 50%, #e8f4f8 100%); color: #000; }
+    html.light::before { content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.5) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.4) 0%, transparent 50%); animation: float 15s ease-in-out infinite; pointer-events: none; z-index: 0; }
     @keyframes float { 0%,100% { transform: translate(0,0) rotate(0deg); } 33% { transform: translate(30px,-30px) rotate(5deg); } 66% { transform: translate(-20px,20px) rotate(-5deg); } }
-    body.light .glass { background: rgba(255,255,255,0.55); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 8px 32px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.8); }
-    body.light .glass-btn { background: rgba(255,255,255,0.6); border: 1px solid rgba(0,0,0,0.1); color: #000; }
-    body.light .glass-btn-primary { background: #000; color: #fff; border: 1px solid #000; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
-    body.light .input-glass { background: rgba(255,255,255,0.6); border: 1px solid rgba(0,0,0,0.1); color: #000; }
-    body.light .input-glass::placeholder { color: rgba(0,0,0,0.4); }
-    body.light .icon-stroke { stroke: #000; }
-    body.light .icon-fill { fill: #000; }
-    body.light .achievement-icon { background: rgba(0,0,0,0.1); }
-    body.light .danger-zone { border-top-color: rgba(0,0,0,0.1); }
-    body.light .danger-btn { background: rgba(255,59,48,0.08); border: 1px solid rgba(255,59,48,0.2); color: #D32F2F; }
-    body.light .course-card { border: 2px solid rgba(0,0,0,0.15); }
-    body.light .course-card-text { color: #000; font-weight: 700; }
-    body.light .modal-overlay { background: rgba(0,0,0,0.3); backdrop-filter: blur(5px); }
-    body.light .modal-content { background: rgba(255,255,255,0.95); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
-    body.light .modal-btn-primary { background: #000; color: #fff; }
-    body.light .modal-btn-secondary { background: rgba(0,0,0,0.1); color: #000; }
-    body.light .modal-btn-danger { background: rgba(255,59,48,0.8); color: #fff; }
+    html.light .glass { background: rgba(255,255,255,0.55); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 8px 32px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.8); }
+    html.light .glass-btn { background: rgba(255,255,255,0.6); border: 1px solid rgba(0,0,0,0.1); color: #000; }
+    html.light .glass-btn-primary { background: #000; color: #fff; border: 1px solid #000; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    html.light .input-glass { background: rgba(255,255,255,0.6); border: 1px solid rgba(0,0,0,0.1); color: #000; }
+    html.light .input-glass::placeholder { color: rgba(0,0,0,0.4); }
+    html.light .icon-stroke { stroke: #000; }
+    html.light .icon-fill { fill: #000; }
+    html.light .achievement-icon { background: rgba(0,0,0,0.1); }
+    html.light .danger-zone { border-top-color: rgba(0,0,0,0.1); }
+    html.light .danger-btn { background: rgba(255,59,48,0.08); border: 1px solid rgba(255,59,48,0.2); color: #D32F2F; }
+    html.light .course-card { border: 2px solid rgba(0,0,0,0.15); }
+    html.light .course-card-text { color: #000; font-weight: 700; }
+    html.light .modal-overlay { background: rgba(0,0,0,0.3); backdrop-filter: blur(5px); }
+    html.light .modal-content { background: rgba(255,255,255,0.95); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+    html.light .modal-btn-primary { background: #000; color: #fff; }
+    html.light .modal-btn-secondary { background: rgba(0,0,0,0.1); color: #000; }
+    html.light .modal-btn-danger { background: rgba(255,59,48,0.8); color: #fff; }
 
     .hidden { display: none !important; }
 
-    /* Анимация только при ПЕРВОМ появлении */
+    /* Анимация ТОЛЬКО через класс .animate-in */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
     .app-container { min-height: 100vh; position: relative; z-index: 1; display: flex; flex-direction: column; }
     .screen { flex: 1; padding: 24px; display: flex; flex-direction: column; position: relative; }
-    /* Анимация применяется только к экранам с классом animate-in */
+    /* Нет анимации по умолчанию! */
     .screen.animate-in { animation: fadeUp 0.4s var(--anim-speed); }
+    
     .center-content { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 80px; max-width: 400px; margin: 0 auto; width: 100%; }
     .title { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 0; }
     .subtitle { font-size: 16px; line-height: 1.5; margin-bottom: 24px; opacity: 0.6; font-weight: 400; }
@@ -122,6 +136,7 @@
 
     .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; z-index: 100; }
     .modal-content { border-radius: 24px; padding: 32px; text-align: center; width: 85%; max-width: 320px; }
+    /* Анимация модалки только при наличии класса animate-in у родителя */
     .modal-overlay.animate-in .modal-content { animation: scaleIn 0.3s var(--anim-speed); }
     .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.3px; }
     .modal-buttons { display: flex; flex-direction: column; gap: 10px; }
@@ -134,11 +149,11 @@
     .svg-lg { width: 32px; height: 32px; }
   </style>
 </head>
-<body class="dark">
+<body>
 
   <div class="app-container">
 
-    <div class="screen animate-in" id="scr-lang">
+    <div class="screen" id="scr-lang">
       <div class="center-content">
         <h1 class="title" style="text-align:center; margin-bottom:32px;">Language</h1>
         <div class="choice-btn glass" data-lang="ru">Русский</div>
@@ -378,7 +393,8 @@
       buttons.appendChild(btnCancel);
 
       $('modal-lang').classList.remove('hidden');
-      // Анимация только при открытии
+      // Триггерим reflow для перезапуска анимации
+      void $('modal-lang').offsetWidth; 
       $('modal-lang').classList.add('animate-in');
     }
 
@@ -393,6 +409,7 @@
       btn.onclick = hideAllModals;
       buttons.appendChild(btn);
       $('modal-daw').classList.remove('hidden');
+      void $('modal-daw').offsetWidth;
       $('modal-daw').classList.add('animate-in');
     }
 
@@ -424,6 +441,7 @@
       buttons.appendChild(btnCancel);
       buttons.appendChild(btnOk);
       $('modal-logout').classList.remove('hidden');
+      void $('modal-logout').offsetWidth;
       $('modal-logout').classList.add('animate-in');
     }
 
@@ -441,13 +459,13 @@
     var lastTheme = null;
 
     function render() {
-      // Переключаем экраны БЕЗ анимации (кроме первого появления)
+      // Переключаем экраны БЕЗ постоянной анимации
       var screens = ['lang','nick','home','prof'];
       for (var i = 0; i < screens.length; i++) {
         var el = $('scr-' + screens[i]);
         if (S.scr === screens[i]) {
           el.classList.remove('hidden');
-          // Анимация только при смене экрана
+          // Анимация ТОЛЬКО если это новый экран
           if (lastScreen !== screens[i]) {
             el.classList.add('animate-in');
             lastScreen = screens[i];
@@ -458,7 +476,7 @@
         }
       }
 
-      // Обновляем тексты только если язык изменился
+      // Обновляем тексты только если язык изменился (оптимизация)
       var t = T[S.lang] || T.ru;
       for (var i = 0; i < textMap.length; i++) {
         var el = $(textMap[i][0]);
@@ -475,9 +493,9 @@
       if (S.courseOpen) desc.classList.add('visible');
       else desc.classList.remove('visible');
 
-      // Меняем тему только если она изменилась (избегаем мигания)
+      // Меняем тему только если она реально изменилась
       if (lastTheme !== S.theme) {
-        document.body.className = S.theme;
+        document.documentElement.className = S.theme;
         lastTheme = S.theme;
       }
       $('t-setTheme').textContent = S.theme === 'dark' ? t.themeDark : t.themeLight;
@@ -538,7 +556,7 @@
     if (savedNick) { S.nick = savedNick; S.nickInp = savedNick; }
     if (S.lang && S.nick) S.scr = 'home';
 
-    // Первый рендер — анимация только для начального экрана
+    // Инициализация состояния для предотвращения первой анимации
     lastScreen = S.scr;
     lastTheme = S.theme;
     render();
