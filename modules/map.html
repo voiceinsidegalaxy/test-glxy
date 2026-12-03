@@ -47,10 +47,10 @@
 </head>
 <body>
 
-<!-- РЕЕСТР + ДАННЫЕ МОДУЛЕЙ -->
-<script src="modules/registry.js"></script>
-<script src="modules/module01/data.js"></script>
-<script src="modules/module02/data.js"></script>
+<!-- ПУТИ ОТНОСИТЕЛЬНО modules/map.html -->
+<script src="registry.js"></script>
+<script src="module01/data.js"></script>
+<script src="module02/data.js"></script>
 
 <div class="app-container">
     <div class="header">
@@ -175,53 +175,45 @@ var completedLabels = { ru: 'Пройден', en: 'Done', es: 'Completado', ja: 
 
 document.getElementById('map-title').textContent = mapTitles[lang] || mapTitles.ru;
 
-// ============================================
-// ДИАГНОСТИКА (можно удалить после настройки)
-// ============================================
-console.log('map.html: MODULE_REGISTRY =', typeof MODULE_REGISTRY !== 'undefined' ? MODULE_REGISTRY : 'НЕ ЗАГРУЖЕН');
-console.log('map.html: getModuleMeta =', typeof getModuleMeta);
-
-// ============================================
-// ПРОГРЕСС: новый ключ с языком + миграция
-// ============================================
 function progressKey(moduleId) {
     return 'progress_' + lang + '_' + moduleId;
 }
 
-// Миграция старого ключа (module01_progress) -> новый
 function migrateProgress(moduleId) {
     var newKey = progressKey(moduleId);
     if (localStorage.getItem(newKey) !== null) return;
-    var oldKey = 'module' + moduleId + '_progress';   // старый формат
-    var old = localStorage.getItem(oldKey);
-    if (old !== null) localStorage.setItem(newKey, old);
+    var oldKeys = [
+        'module' + moduleId + '_progress',
+        'module' + moduleId + '_progress_' + lang
+    ];
+    for (var k = 0; k < oldKeys.length; k++) {
+        var v = localStorage.getItem(oldKeys[k]);
+        if (v !== null) { localStorage.setItem(newKey, v); return; }
+    }
 }
 
-function getModuleProgress(moduleId) {
+function getModuleProgress(moduleId, totalCards) {
     migrateProgress(moduleId);
     var raw = localStorage.getItem(progressKey(moduleId));
     if (raw === null) return 0;
     var n = parseInt(raw, 10);
-    return isNaN(n) ? 0 : Math.max(0, Math.min(13, n)); // 13 карточек
+    if (isNaN(n)) return 0;
+    return Math.max(0, Math.min(totalCards, n));
 }
 
-// ============================================
-// РЕНДЕР 52 БЛОКОВ
-// ============================================
 var grid = document.getElementById('modules-grid');
 var names = moduleNames[lang] || moduleNames.ru;
 
-// Если registry.js не загрузился — показываем всё как locked, но 52 блока рисуем
 var registryAvailable = (typeof MODULE_REGISTRY !== 'undefined' && typeof getModuleMeta === 'function');
 if (!registryAvailable) {
-    console.warn('map.html: registry.js не загружен — все модули будут locked');
+    console.warn('map.html: registry.js не загружен — активным будет только модуль 01');
 }
 
 for (var i = 1; i <= 52; i++) {
     var card = document.createElement('div');
     card.className = 'module-card';
 
-    var id = String(i).padStart(2, '0');   // '01', '02', ..., '52'
+    var id = String(i).padStart(2, '0');
 
     var numEl = document.createElement('div');
     numEl.className = 'module-number';
@@ -234,14 +226,20 @@ for (var i = 1; i <= 52; i++) {
     var statusEl = document.createElement('div');
     statusEl.className = 'module-status';
 
-    // Доступность: из реестра (если загружен), иначе только 01
     var available = registryAvailable ? isModuleAvailable(id) : (i === 1);
 
     if (available) {
         card.classList.add('active');
-        var savedProgress = getModuleProgress(id); // 0..13
 
-        if (savedProgress >= 13) {
+        var totalCards = 13;
+        try {
+            var cardsData = getModuleCards(id, lang);
+            if (cardsData && cardsData.length) totalCards = cardsData.length;
+        } catch (e) {}
+
+        var savedProgress = getModuleProgress(id, totalCards);
+
+        if (savedProgress >= totalCards) {
             card.classList.add('completed');
             statusEl.textContent = completedLabels[lang] || completedLabels.ru;
             statusEl.classList.add('done');
@@ -253,10 +251,9 @@ for (var i = 1; i <= 52; i++) {
             statusEl.classList.add('ready');
         }
 
-        // Клик: ?id=01&lang=ru (совместимо с твоим module.html)
         (function(modId) {
             card.onclick = function() {
-                window.location.href = 'modules/module.html?id=' + modId + '&lang=' + lang;
+                window.location.href = 'module.html?id=' + modId + '&module=' + modId + '&lang=' + lang;
             };
         })(id);
     } else {
