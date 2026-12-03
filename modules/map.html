@@ -4,102 +4,89 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Карта курса</title>
+
+<!-- ВАЖНО: пути должны совпадать с реальной структурой -->
 <script src="modules/registry.js"></script>
 <script src="modules/module01/data.js"></script>
 <script src="modules/module02/data.js"></script>
+
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background:#000; color:#fff; margin:0; padding:24px; }
+  body { font-family:-apple-system,BlinkMacSystemFont,sans-serif; background:#000; color:#fff; margin:0; padding:24px; }
   h1 { font-size:22px; margin-bottom:20px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:16px; }
-  .card { background:#1c1c1e; border-radius:16px; padding:20px; text-decoration:none; color:#fff; border:1px solid #2c2c2e; transition:.2s; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+  .card { background:#1c1c1e; border-radius:16px; padding:20px; text-decoration:none; color:#fff; border:1px solid #2c2c2e; transition:.2s; display:block; }
   .card:hover { border-color:#FFD700; transform:translateY(-2px); }
   .card.locked { opacity:.4; pointer-events:none; }
   .card h2 { margin:0 0 8px; font-size:18px; }
   .card p { margin:0; font-size:14px; color:#8E8E93; }
   .progress { margin-top:14px; height:6px; background:#2c2c2e; border-radius:3px; overflow:hidden; }
   .progress-fill { height:100%; background:#34C759; width:0%; transition:.3s; }
-  .lang-switch { margin-bottom:16px; }
-  .lang-switch button { background:#1c1c1e; color:#fff; border:1px solid #2c2c2e; padding:6px 12px; border-radius:8px; margin-right:6px; cursor:pointer; }
-  .lang-switch button.active { border-color:#FFD700; color:#FFD700; }
+  .error { color:#FF3B30; padding:20px; border:1px solid #FF3B30; border-radius:12px; }
 </style>
 </head>
 <body>
 
-<div class="lang-switch" id="langSwitch"></div>
-<h1 id="pageTitle">Карта курса</h1>
+<h1>Карта курса</h1>
 <div class="grid" id="modulesGrid"></div>
 
 <script>
-// ============================================
-// ЯЗЫК
-// ============================================
+// Язык берём из localStorage (выбран в модуле), по умолчанию ru
 const LANGS = ['ru','en','es','ja','ko'];
 let currentLang = localStorage.getItem('lang') || 'ru';
 if (!LANGS.includes(currentLang)) currentLang = 'ru';
 
-// ============================================
-// ПРОГРЕСС: новый ключ с языком + миграция старого
-// ============================================
-function progressKey(moduleId) {
-  return `progress_${currentLang}_${moduleId}`;
-}
+// ---- ДИАГНОСТИКА: проверяем, что скрипты загрузились ----
+console.log('map.html: MODULE_REGISTRY =', typeof MODULE_REGISTRY !== 'undefined' ? MODULE_REGISTRY : 'НЕ ЗАГРУЖЕН');
+console.log('map.html: MODULE01_DATA =', typeof MODULE01_DATA !== 'undefined' ? 'ok' : 'НЕ ЗАГРУЖЕН');
+console.log('map.html: MODULE02_DATA =', typeof MODULE02_DATA !== 'undefined' ? 'ok' : 'НЕ ЗАГРУЖЕН');
+console.log('map.html: getModuleMeta =', typeof getModuleMeta);
+console.log('map.html: getModuleCards =', typeof getModuleCards);
 
-// Миграция старого ключа (без языка) -> новый
+function progressKey(moduleId) { return `progress_${currentLang}_${moduleId}`; }
+
 function migrateProgress(moduleId) {
-  const oldKey = `progress_${moduleId}`;           // старый формат
-  const oldKeyAlt = `progress_module${moduleId}`;   // возможный вариант
   const newKey = progressKey(moduleId);
   if (localStorage.getItem(newKey) !== null) return;
-  const old = localStorage.getItem(oldKey) ?? localStorage.getItem(oldKeyAlt);
+  const old = localStorage.getItem(`progress_${moduleId}`) ?? localStorage.getItem(`progress_module${moduleId}`);
   if (old !== null) localStorage.setItem(newKey, old);
 }
 
-// Прогресс модуля: 0..100
 function getModuleProgress(moduleId) {
   migrateProgress(moduleId);
   const raw = localStorage.getItem(progressKey(moduleId));
   if (raw === null) return 0;
-  const num = Number(raw);
-  return isNaN(num) ? 0 : Math.max(0, Math.min(100, num));
+  const n = Number(raw);
+  return isNaN(n) ? 0 : Math.max(0, Math.min(100, n));
 }
 
-// ============================================
-// ЛОКАЛИЗАЦИЯ UI
-// ============================================
 const UI = {
-  ru: { title:'Карта курса', locked:'Скоро' },
-  en: { title:'Course Map', locked:'Coming soon' },
-  es: { title:'Mapa del curso', locked:'Próximamente' },
-  ja: { title:'コースマップ', locked:'近日公開' },
-  ko: { title:'코스 맵', locked:'곧 공개' },
+  ru:{ title:'Карта курса', locked:'Скоро' },
+  en:{ title:'Course Map', locked:'Coming soon' },
+  es:{ title:'Mapa del curso', locked:'Próximamente' },
+  ja:{ title:'コースマップ', locked:'近日公開' },
+  ko:{ title:'코스 맵', locked:'곧 공개' },
 };
-function t(key) { return (UI[currentLang] && UI[currentLang][key]) || UI.ru[key]; }
+function t(k){ return (UI[currentLang]&&UI[currentLang][k])||UI.ru[k]; }
 
-// ============================================
-// РЕНДЕР
-// ============================================
-function renderLangSwitch() {
-  const el = document.getElementById('langSwitch');
-  el.innerHTML = '';
-  LANGS.forEach(l => {
-    const b = document.createElement('button');
-    b.textContent = l.toUpperCase();
-    if (l === currentLang) b.classList.add('active');
-    b.onclick = () => {
-      currentLang = l;
-      localStorage.setItem('lang', l);
-      render();
-    };
-    el.appendChild(b);
-  });
+function showError(msg) {
+  document.getElementById('modulesGrid').innerHTML =
+    `<div class="error">Ошибка: ${msg}<br><br>Проверь F12 → Console и пути к скриптам.</div>`;
 }
 
 function render() {
-  document.getElementById('pageTitle').textContent = t('title');
-  renderLangSwitch();
-
+  document.querySelector('h1').textContent = t('title');
   const grid = document.getElementById('modulesGrid');
   grid.innerHTML = '';
+
+  // ---- ЗАЩИТА: если registry.js не загрузился ----
+  if (typeof MODULE_REGISTRY === 'undefined') {
+    showError('MODULE_REGISTRY не найден. Проверь, что <code>modules/registry.js</code> существует и путь правильный.');
+    return;
+  }
+  if (typeof getModuleMeta !== 'function' || typeof getModuleCards !== 'function') {
+    showError('Функции реестра не найдены. Проверь, что <code>modules/registry.js</code> загружен.');
+    return;
+  }
 
   MODULE_REGISTRY.forEach(mod => {
     const meta = getModuleMeta(mod.id, currentLang);
@@ -107,21 +94,16 @@ function render() {
 
     const card = document.createElement(mod.available ? 'a' : 'div');
     card.className = 'card' + (mod.available ? '' : ' locked');
-
-    if (mod.available) {
-      card.href = `modules/module.html?module=${mod.id}&lang=${currentLang}`;
-    }
+    if (mod.available) card.href = `modules/module.html?module=${mod.id}&lang=${currentLang}`;
 
     const name = meta ? meta.moduleName : `Module ${mod.id}`;
-    const title = meta ? meta.moduleTitle : '';
-    const subtitle = mod.available ? title : t('locked');
+    const subtitle = mod.available ? (meta ? meta.moduleTitle : '') : t('locked');
 
     card.innerHTML = `
       <h2>${name}</h2>
       <p>${subtitle}</p>
       ${mod.available ? `<div class="progress"><div class="progress-fill" style="width:${progress}%"></div></div>` : ''}
     `;
-
     grid.appendChild(card);
   });
 }
