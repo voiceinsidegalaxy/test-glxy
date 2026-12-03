@@ -54,6 +54,13 @@
     <div class="modules-grid" id="modules-grid"></div>
 </div>
 
+<!-- Реестр модулей + данные всех модулей -->
+<script src="registry.js"></script>
+<script src="module01/data.js"></script>
+<script src="module02/data.js"></script>
+<!-- При добавлении модуля 03 раскомментируй: -->
+<!-- <script src="module03/data.js"></script> -->
+
 <script>
 var lang = localStorage.getItem('appLang') || 'ru';
 var savedTheme = localStorage.getItem('theme') || 'dark';
@@ -65,6 +72,20 @@ var mapTitles = {
     es: 'Mapa del curso',
     ja: 'コースマップ',
     ko: '코스 맵'
+};
+
+// Функции получения метаданных по ID модуля
+var metaGetters = {
+  '01': (typeof getModule01Meta === 'function') ? getModule01Meta : null,
+  '02': (typeof getModule02Meta === 'function') ? getModule02Meta : null
+  // '03': (typeof getModule03Meta === 'function') ? getModule03Meta : null,
+};
+
+// Функции получения количества карточек (для определения "пройден")
+var cardsGetters = {
+  '01': (typeof getModule01Cards === 'function') ? getModule01Cards : null,
+  '02': (typeof getModule02Cards === 'function') ? getModule02Cards : null
+  // '03': (typeof getModule03Cards === 'function') ? getModule03Cards : null,
 };
 
 var moduleNames = {
@@ -172,31 +193,44 @@ var completedLabels = { ru: 'Пройден', en: 'Done', es: 'Completado', ja: 
 
 document.getElementById('map-title').textContent = mapTitles[lang] || mapTitles.ru;
 
-var PROGRESS_KEY = 'module01_progress';
-var savedProgress = parseInt(localStorage.getItem(PROGRESS_KEY)) || 0;
-var totalCards = 13;
-
+// Строим сетку модулей на основе РЕЕСТРА
 var grid = document.getElementById('modules-grid');
 
-for (var i = 1; i <= 52; i++) {
+MODULE_REGISTRY.forEach(function(entry) {
+    var idNum = parseInt(entry.id);
     var card = document.createElement('div');
     card.className = 'module-card';
     
     var numEl = document.createElement('div');
     numEl.className = 'module-number';
-    numEl.textContent = String(i).padStart(2, '0');
+    numEl.textContent = entry.id;
     
     var titleEl = document.createElement('div');
     titleEl.className = 'module-title';
     var names = moduleNames[lang] || moduleNames.ru;
-    titleEl.textContent = names[i] || 'Module ' + i;
+    titleEl.textContent = names[idNum] || 'Module ' + idNum;
     
     var statusEl = document.createElement('div');
     statusEl.className = 'module-status';
     
-    if (i === 1) {
+    if (entry.available) {
         card.classList.add('active');
-        if (savedProgress >= totalCards) {
+        
+        // Читаем прогресс (синхронно с module.html)
+        var progressKey = 'module' + entry.id + '_progress_' + lang;
+        var savedProgress = parseInt(localStorage.getItem(progressKey)) || 0;
+        
+        // Узнаём количество карточек
+        var totalCards = 0;
+        if (cardsGetters[entry.id]) {
+            try {
+                totalCards = cardsGetters[entry.id](lang).length;
+            } catch(e) { totalCards = 13; }
+        } else {
+            totalCards = 13; // fallback
+        }
+        
+        if (savedProgress >= totalCards && totalCards > 0) {
             card.classList.add('completed');
             statusEl.textContent = completedLabels[lang] || completedLabels.ru;
             statusEl.classList.add('done');
@@ -207,9 +241,12 @@ for (var i = 1; i <= 52; i++) {
             statusEl.textContent = startLabels[lang] || startLabels.ru;
             statusEl.classList.add('ready');
         }
-        card.onclick = function() {
-            window.location.href = 'module.html?id=01';
-        };
+        
+        card.onclick = function(modId) {
+            return function() {
+                window.location.href = 'module.html?id=' + modId;
+            };
+        }(entry.id);
     } else {
         card.classList.add('locked');
         statusEl.textContent = soonLabels[lang] || soonLabels.ru;
@@ -220,7 +257,7 @@ for (var i = 1; i <= 52; i++) {
     card.appendChild(titleEl);
     card.appendChild(statusEl);
     grid.appendChild(card);
-}
+});
 </script>
 </body>
 </html>
