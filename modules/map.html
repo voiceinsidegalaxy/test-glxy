@@ -7,18 +7,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-tap-highlight-color: transparent; }
-        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; display: flex; justify-content: center; padding: 20px; transition: background 0.5s ease, color 0.5s ease; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; display: flex; justify-content: center; padding: 20px; transition: background-color 0.4s ease, color 0.4s ease; }
         body.dark { background: #000; color: #fff; }
-        body.light { background: linear-gradient(135deg, #a8dadc 0%, #c6e7f5 50%, #e8f4f8 100%); color: #000; }
-        body.light::before { content: ''; position: fixed; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.5) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(255,255,255,0.4) 0%, transparent 50%); animation: float 15s ease-in-out infinite; pointer-events: none; z-index: 0; }
-        @keyframes float { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 33% { transform: translate(30px, -30px) rotate(5deg); } 66% { transform: translate(-20px, 20px) rotate(-5deg); } }
-        body.light .app-container { position: relative; z-index: 1; }
+        body.light { background: #fff; color: #000; }
 
         .app-container { width: 100%; max-width: 400px; }
         .header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
         .back-btn { width: 40px; height: 40px; border-radius: 50%; border: none; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; flex-shrink: 0; }
         body.dark .back-btn { background: #1C1C1E; color: #fff; border: 1px solid rgba(255,255,255,0.1); }
-        body.light .back-btn { background: rgba(255,255,255,0.6); backdrop-filter: blur(20px); border: 1px solid rgba(0,0,0,0.1); color: #000; }
+        body.light .back-btn { background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.1); color: #000; }
         .back-btn:hover { transform: scale(1.1); }
         .back-btn:active { transform: scale(0.95); }
         .header-title { font-size: 20px; font-weight: 700; flex: 1; }
@@ -26,26 +23,26 @@
         .modules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .module-card { padding: 16px; border-radius: 20px; cursor: pointer; transition: all 0.3s; text-align: center; min-height: 100px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
         body.dark .module-card { background: #1C1C1E; border: 1px solid rgba(255,255,255,0.1); }
-        body.light .module-card { background: rgba(255,255,255,0.55); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.7); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        body.light .module-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
         .module-card:hover { transform: translateY(-2px); }
         .module-card:active { transform: scale(0.97); }
         .module-card.active { border-width: 2px; }
         body.dark .module-card.active { border-color: #FFD700; background: rgba(255,215,0,0.08); }
-        body.light .module-card.active { border-color: #000; background: rgba(0,0,0,0.05); }
+        body.light .module-card.active { border-color: #FFD700; background: rgba(255,215,0,0.08); }
         .module-card.locked { opacity: 0.4; cursor: not-allowed; }
         .module-card.locked:hover { transform: none; }
         body.dark .module-card.completed { border-color: #34C759; background: rgba(52,199,89,0.08); }
-        body.light .module-card.completed { border-color: #34C759; background: rgba(52,199,89,0.1); }
+        body.light .module-card.completed { border-color: #34C759; background: rgba(52,199,89,0.08); }
 
         .module-number { font-size: 11px; font-weight: 600; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.5px; }
         .module-title { font-size: 14px; font-weight: 600; line-height: 1.3; }
         .module-status { font-size: 10px; font-weight: 600; margin-top: 4px; }
         body.dark .module-status.soon { color: #8E8E93; }
-        body.light .module-status.soon { color: #666; }
+        body.light .module-status.soon { color: #8E8E93; }
         body.dark .module-status.ready { color: #FFD700; }
         body.light .module-status.ready { color: #B8860B; }
         body.dark .module-status.done { color: #34C759; }
-        body.light .module-status.done { color: #1a7a2e; }
+        body.light .module-status.done { color: #34C759; }
     </style>
 </head>
 <body>
