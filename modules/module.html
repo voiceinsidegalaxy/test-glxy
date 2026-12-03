@@ -139,7 +139,7 @@
 <div class="app-container">
     <div class="card-header">
         <button class="back-btn" onclick="history.back()">←</button>
-        <div class="card-title-top" id="module-id-display">Модуль 01</div>
+        <div class="card-title-top" id="module-id-display">Модуль</div>
     </div>
     <div class="progress-container"><div class="progress-fill" id="progress"></div></div>
     <div class="card" id="card">
@@ -165,9 +165,18 @@
     </div>
 </div>
 
+<!-- ===== ПОДКЛЮЧЕНИЕ ДАННЫХ МОДУЛЕЙ ===== -->
+<!-- При добавлении нового модуля просто добавь строку ниже -->
 <script src="module01/data.js"></script>
+<script src="module02/data.js"></script>
+<!-- Пример для будущего модуля 03: -->
+<!-- <script src="module03/data.js"></script> -->
 
 <script>
+// ===== УНИВЕРСАЛЬНЫЙ LOADER МОДУЛЕЙ =====
+// При добавлении нового модуля просто добавь строку в loaderMap
+
+var moduleId = new URLSearchParams(window.location.search).get('id') || '01';
 var savedTheme = localStorage.getItem('theme') || 'dark';
 document.body.className = savedTheme;
 
@@ -177,18 +186,30 @@ var answered = false;
 var cards = [];
 var meta = {};
 
-if (typeof getModule01Meta === 'function' && typeof getModule01Cards === 'function') {
-    meta = getModule01Meta(lang);
-    cards = getModule01Cards(lang);
+// ===== РЕЕСТР МОДУЛЕЙ =====
+// Добавляй сюда новые модули по мере создания
+var loaderMap = {
+  '01': { meta: getModule01Meta, cards: getModule01Cards },
+  '02': { meta: getModule02Meta, cards: getModule02Cards }
+  // '03': { meta: getModule03Meta, cards: getModule03Cards },
+  // '04': { meta: getModule04Meta, cards: getModule04Cards },
+  // ... и так далее
+};
+
+var loader = loaderMap[moduleId];
+
+if (loader && typeof loader.meta === 'function' && typeof loader.cards === 'function') {
+  meta = loader.meta(lang);
+  cards = loader.cards(lang);
 } else {
-    document.body.innerHTML = '<div style="color:#fff;text-align:center;padding:40px;font-family:Inter,sans-serif;">Ошибка загрузки модуля.<br>Проверьте файл module01/data.js</div>';
+  document.body.innerHTML = '<div style="color:#fff;text-align:center;padding:40px;font-family:Inter,sans-serif;">Модуль ' + moduleId + ' не найден.<br>Проверьте файл module' + moduleId + '/data.js</div>';
 }
 
-var PROGRESS_KEY = 'module01_progress_' + lang;
+var PROGRESS_KEY = 'module' + moduleId + '_progress_' + lang;
 var savedProgress = parseInt(localStorage.getItem(PROGRESS_KEY)) || 0;
 
 if (savedProgress > 0 && savedProgress < cards.length) {
-    currentCard = savedProgress;
+  currentCard = savedProgress;
 }
 
 document.getElementById('module-id-display').innerText = meta.moduleName;
@@ -198,91 +219,91 @@ document.getElementById('comp-title').innerText = meta.completeTitle;
 document.getElementById('comp-text').innerText = meta.completeText;
 
 function saveProgress() {
-    localStorage.setItem(PROGRESS_KEY, currentCard.toString());
+  localStorage.setItem(PROGRESS_KEY, currentCard.toString());
 }
 
 function clearProgress() {
-    localStorage.removeItem(PROGRESS_KEY);
+  localStorage.removeItem(PROGRESS_KEY);
 }
 
 function renderCard() {
-    if (currentCard >= cards.length) {
-        document.getElementById('card').style.display = 'none';
-        document.getElementById('next-btn').style.display = 'none';
-        document.getElementById('progress').parentElement.style.display = 'none';
-        document.getElementById('complete-screen').style.display = 'block';
-        clearProgress();
-        return;
-    }
+  if (currentCard >= cards.length) {
+    document.getElementById('card').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+    document.getElementById('progress').parentElement.style.display = 'none';
+    document.getElementById('complete-screen').style.display = 'block';
+    clearProgress();
+    return;
+  }
 
-    var c = cards[currentCard];
-    answered = false;
+  var c = cards[currentCard];
+  answered = false;
 
-    document.getElementById('card-label').innerText = meta.moduleName + ' · ' + String(currentCard + 1).padStart(2, '0');
-    document.getElementById('card-title').innerText = c.title;
-    document.getElementById('card-body').innerHTML = c.body;
-    document.getElementById('visual').innerHTML = c.visual;
-    document.getElementById('quiz-q').innerText = c.question;
+  document.getElementById('card-label').innerText = meta.moduleName + ' · ' + String(currentCard + 1).padStart(2, '0');
+  document.getElementById('card-title').innerText = c.title;
+  document.getElementById('card-body').innerHTML = c.body;
+  document.getElementById('visual').innerHTML = c.visual;
+  document.getElementById('quiz-q').innerText = c.question;
 
-    var optContainer = document.getElementById('options');
-    optContainer.innerHTML = '';
-    c.options.forEach(function(o, i) {
-        var d = document.createElement('div');
-        d.className = 'option';
-        d.innerText = o;
-        d.onclick = function() { selectOption(i); };
-        optContainer.appendChild(d);
-    });
+  var optContainer = document.getElementById('options');
+  optContainer.innerHTML = '';
+  c.options.forEach(function(o, i) {
+    var d = document.createElement('div');
+    d.className = 'option';
+    d.innerText = o;
+    d.onclick = function() { selectOption(i); };
+    optContainer.appendChild(d);
+  });
 
-    document.getElementById('solution-text').innerHTML = c.solution;
-    document.getElementById('solution').classList.remove('visible');
-    document.getElementById('next-btn').classList.remove('visible');
-    document.getElementById('progress').style.width = ((currentCard + 1) / cards.length * 100) + '%';
+  document.getElementById('solution-text').innerHTML = c.solution;
+  document.getElementById('solution').classList.remove('visible');
+  document.getElementById('next-btn').classList.remove('visible');
+  document.getElementById('progress').style.width = ((currentCard + 1) / cards.length * 100) + '%';
 
-    saveProgress();
+  saveProgress();
 }
 
 function selectOption(idx) {
-    if (answered) return;
-    answered = true;
-    var c = cards[currentCard];
+  if (answered) return;
+  answered = true;
+  var c = cards[currentCard];
 
-    document.querySelectorAll('.option').forEach(function(el, i) {
-        if (i === c.correct) el.classList.add('correct');
-        else if (i === idx) el.classList.add('wrong');
-    });
+  document.querySelectorAll('.option').forEach(function(el, i) {
+    if (i === c.correct) el.classList.add('correct');
+    else if (i === idx) el.classList.add('wrong');
+  });
 
-    setTimeout(function() {
-        document.getElementById('solution').classList.add('visible');
-        document.getElementById('next-btn').classList.add('visible');
-    }, 500);
+  setTimeout(function() {
+    document.getElementById('solution').classList.add('visible');
+    document.getElementById('next-btn').classList.add('visible');
+  }, 500);
 }
 
 document.getElementById('next-btn').onclick = function() {
-    var cardEl = document.getElementById('card');
-    cardEl.classList.add('fade-out');
+  var cardEl = document.getElementById('card');
+  cardEl.classList.add('fade-out');
 
-    setTimeout(function() {
-        currentCard++;
-        renderCard();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(function() {
+    currentCard++;
+    renderCard();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        if (currentCard < cards.length) {
-            cardEl.classList.remove('fade-out');
-            cardEl.classList.add('fade-in');
-            setTimeout(function() { cardEl.classList.remove('fade-in'); }, 500);
-        }
-    }, 400);
+    if (currentCard < cards.length) {
+      cardEl.classList.remove('fade-out');
+      cardEl.classList.add('fade-in');
+      setTimeout(function() { cardEl.classList.remove('fade-in'); }, 500);
+    }
+  }, 400);
 };
 
 document.getElementById('restart-btn').onclick = function() {
-    currentCard = 0;
-    clearProgress();
-    document.getElementById('complete-screen').style.display = 'none';
-    document.getElementById('card').style.display = 'block';
-    document.getElementById('next-btn').style.display = 'block';
-    document.getElementById('progress').parentElement.style.display = 'block';
-    renderCard();
+  currentCard = 0;
+  clearProgress();
+  document.getElementById('complete-screen').style.display = 'none';
+  document.getElementById('card').style.display = 'block';
+  document.getElementById('next-btn').style.display = 'block';
+  document.getElementById('progress').parentElement.style.display = 'block';
+  renderCard();
 };
 
 renderCard();
