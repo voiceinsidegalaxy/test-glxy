@@ -8,7 +8,7 @@
   <style>
     :root { --radius-pill: 999px; --radius-card: 24px; --anim-speed: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); }
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; width: 100%; overflow-x: hidden; transition: background 0.5s ease, color 0.5s ease; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; width: 100%; overflow-x: hidden; }
 
     body.dark { background-color: #000; color: #fff; }
     body.dark .glass { background: rgba(28,28,30,0.65); backdrop-filter: blur(25px) saturate(150%); -webkit-backdrop-filter: blur(25px) saturate(150%); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1); }
@@ -51,11 +51,15 @@
     body.light .modal-btn-danger { background: rgba(255,59,48,0.8); color: #fff; }
 
     .hidden { display: none !important; }
+
+    /* Анимация только при ПЕРВОМ появлении */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
     .app-container { min-height: 100vh; position: relative; z-index: 1; display: flex; flex-direction: column; }
-    .screen { flex: 1; padding: 24px; display: flex; flex-direction: column; animation: fadeUp 0.4s var(--anim-speed); position: relative; }
+    .screen { flex: 1; padding: 24px; display: flex; flex-direction: column; position: relative; }
+    /* Анимация применяется только к экранам с классом animate-in */
+    .screen.animate-in { animation: fadeUp 0.4s var(--anim-speed); }
     .center-content { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 80px; max-width: 400px; margin: 0 auto; width: 100%; }
     .title { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 0; }
     .subtitle { font-size: 16px; line-height: 1.5; margin-bottom: 24px; opacity: 0.6; font-weight: 400; }
@@ -116,16 +120,15 @@
     .danger-btn { width: 100%; padding: 16px; border-radius: var(--radius-pill); font-size: 16px; font-weight: 600; cursor: pointer; text-align: center; transition: all var(--anim-speed); border: none; background: transparent; }
     .danger-btn:hover { transform: translateY(-2px); }
 
-    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; z-index: 100; animation: fadeIn 0.2s ease; }
-    .modal-content { border-radius: 24px; padding: 32px; text-align: center; width: 85%; max-width: 320px; animation: scaleIn 0.3s var(--anim-speed); }
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; z-index: 100; }
+    .modal-content { border-radius: 24px; padding: 32px; text-align: center; width: 85%; max-width: 320px; }
+    .modal-overlay.animate-in .modal-content { animation: scaleIn 0.3s var(--anim-speed); }
     .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.3px; }
-    .modal-subtitle { font-size: 14px; opacity: 0.7; margin-bottom: 24px; line-height: 1.4; }
     .modal-buttons { display: flex; flex-direction: column; gap: 10px; }
     .modal-btn { padding: 16px 20px; border-radius: var(--radius-pill); font-size: 16px; font-weight: 600; cursor: pointer; border: none; transition: all var(--anim-speed); font-family: inherit; width: 100%; }
     .modal-btn:hover { transform: translateY(-2px); }
     .modal-btn:active { transform: scale(0.96); }
 
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .svg-icon { width: 24px; height: 24px; display: block; }
     .svg-sm { width: 22px; height: 22px; }
     .svg-lg { width: 32px; height: 32px; }
@@ -135,7 +138,7 @@
 
   <div class="app-container">
 
-    <div class="screen" id="scr-lang">
+    <div class="screen animate-in" id="scr-lang">
       <div class="center-content">
         <h1 class="title" style="text-align:center; margin-bottom:32px;">Language</h1>
         <div class="choice-btn glass" data-lang="ru">Русский</div>
@@ -334,6 +337,7 @@
       ['t-ach2','ach2'],['t-ach3','ach3'],['t-ach4','ach4']
     ];
 
+    // ===== МОДАЛКИ =====
     function showLangModal() {
       var t = T[S.lang] || T.ru;
       $('modal-lang-title').textContent = t.langModalTitle;
@@ -374,6 +378,8 @@
       buttons.appendChild(btnCancel);
 
       $('modal-lang').classList.remove('hidden');
+      // Анимация только при открытии
+      $('modal-lang').classList.add('animate-in');
     }
 
     function showDawModal() {
@@ -387,6 +393,7 @@
       btn.onclick = hideAllModals;
       buttons.appendChild(btn);
       $('modal-daw').classList.remove('hidden');
+      $('modal-daw').classList.add('animate-in');
     }
 
     function showLogoutModal() {
@@ -417,26 +424,47 @@
       buttons.appendChild(btnCancel);
       buttons.appendChild(btnOk);
       $('modal-logout').classList.remove('hidden');
+      $('modal-logout').classList.add('animate-in');
     }
 
     function hideAllModals() {
       $('modal-lang').classList.add('hidden');
+      $('modal-lang').classList.remove('animate-in');
       $('modal-daw').classList.add('hidden');
+      $('modal-daw').classList.remove('animate-in');
       $('modal-logout').classList.add('hidden');
+      $('modal-logout').classList.remove('animate-in');
     }
 
+    // ===== РЕНДЕР =====
+    var lastScreen = null;
+    var lastTheme = null;
+
     function render() {
+      // Переключаем экраны БЕЗ анимации (кроме первого появления)
       var screens = ['lang','nick','home','prof'];
       for (var i = 0; i < screens.length; i++) {
         var el = $('scr-' + screens[i]);
-        if (S.scr === screens[i]) el.classList.remove('hidden');
-        else el.classList.add('hidden');
+        if (S.scr === screens[i]) {
+          el.classList.remove('hidden');
+          // Анимация только при смене экрана
+          if (lastScreen !== screens[i]) {
+            el.classList.add('animate-in');
+            lastScreen = screens[i];
+          }
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('animate-in');
+        }
       }
 
+      // Обновляем тексты только если язык изменился
       var t = T[S.lang] || T.ru;
       for (var i = 0; i < textMap.length; i++) {
         var el = $(textMap[i][0]);
-        if (el) el.textContent = t[textMap[i][1]];
+        if (el && el.textContent !== t[textMap[i][1]]) {
+          el.textContent = t[textMap[i][1]];
+        }
       }
 
       $('inp-nick').placeholder = t.nickPh;
@@ -447,7 +475,11 @@
       if (S.courseOpen) desc.classList.add('visible');
       else desc.classList.remove('visible');
 
-      document.body.className = S.theme;
+      // Меняем тему только если она изменилась (избегаем мигания)
+      if (lastTheme !== S.theme) {
+        document.body.className = S.theme;
+        lastTheme = S.theme;
+      }
       $('t-setTheme').textContent = S.theme === 'dark' ? t.themeDark : t.themeLight;
     }
 
@@ -457,6 +489,7 @@
 
     function go(s) { S.scr = s; render(); }
 
+    // ===== ОБРАБОТЧИКИ =====
     var langBtns = document.querySelectorAll('.choice-btn[data-lang]');
     for (var i = 0; i < langBtns.length; i++) {
       langBtns[i].onclick = function() {
@@ -498,12 +531,16 @@
     $('modal-daw').onclick = function(e) { if (e.target === $('modal-daw')) hideAllModals(); };
     $('modal-logout').onclick = function(e) { if (e.target === $('modal-logout')) hideAllModals(); };
 
+    // Восстановление
     var savedLang = localStorage.getItem('appLang');
     var savedNick = localStorage.getItem('appNick');
     if (savedLang) S.lang = savedLang;
     if (savedNick) { S.nick = savedNick; S.nickInp = savedNick; }
     if (S.lang && S.nick) S.scr = 'home';
 
+    // Первый рендер — анимация только для начального экрана
+    lastScreen = S.scr;
+    lastTheme = S.theme;
     render();
   </script>
 </body>
