@@ -30,7 +30,7 @@
     
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; width: 100%; overflow-x: hidden; }
 
-    /* ===== ТЁМНАЯ ТЕМА (без изменений) ===== */
+    /* ===== ТЁМНАЯ ТЕМА ===== */
     html.dark { background-color: #000; color: #fff; }
     html.dark .glass { background: rgba(28,28,30,0.65); backdrop-filter: blur(25px) saturate(150%); -webkit-backdrop-filter: blur(25px) saturate(150%); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1); }
     html.dark .glass-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff; }
@@ -50,7 +50,7 @@
     html.dark .modal-btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
     html.dark .modal-btn-danger { background: rgba(255,59,48,0.8); color: #fff; }
 
-    /* ===== СВЕТЛАЯ ТЕМА: белый + жёлтые акценты ===== */
+    /* ===== СВЕТЛАЯ ТЕМА ===== */
     html.light { background-color: #fff; color: #000; }
     html.light .glass { background: rgba(255,255,255,0.85); backdrop-filter: blur(25px) saturate(150%); -webkit-backdrop-filter: blur(25px) saturate(150%); border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,1); }
     html.light .glass-btn { background: rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.1); color: #000; }
@@ -146,6 +146,65 @@
     .svg-icon { width: 24px; height: 24px; display: block; }
     .svg-sm { width: 22px; height: 22px; }
     .svg-lg { width: 32px; height: 32px; }
+
+    /* ===== ЛОГОТИП (превью в профиле) ===== */
+    .logo-preview {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      background: transparent;
+      border: 1.5px solid transparent;
+    }
+    .logo-preview img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .logo-preview.glass-on {
+      background: linear-gradient(135deg,
+                  rgba(255,255,255,.14) 0%,
+                  rgba(255,255,255,.05) 45%,
+                  rgba(255,255,255,.10) 100%);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1.5px solid rgba(255,255,255,.22);
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.5),
+        inset 0 -14px 28px rgba(0,0,0,.35),
+        0 8px 20px rgba(0,0,0,.45);
+    }
+    .logo-preview.glass-on::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg,
+        rgba(255,255,255,.35) 0%,
+        rgba(255,255,255,0) 30%,
+        rgba(255,255,255,0) 70%,
+        rgba(255,255,255,.12) 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .logo-preview.glass-on img {
+      mix-blend-mode: lighten;
+      z-index: 2;
+    }
+    html.light .logo-preview.glass-on {
+      background: linear-gradient(135deg,
+                  rgba(255,255,255,.7) 0%,
+                  rgba(255,255,255,.3) 45%,
+                  rgba(255,255,255,.5) 100%);
+      border: 1.5px solid rgba(0,0,0,.08);
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.9),
+        inset 0 -14px 28px rgba(0,0,0,.06),
+        0 8px 20px rgba(0,0,0,.1);
+    }
   </style>
 </head>
 <body>
@@ -236,6 +295,16 @@
             <span class="setting-text" id="t-setTheme"></span>
             <svg class="svg-icon svg-sm chevron" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" class="icon-stroke" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
+
+          <!-- ===== НОВЫЙ ПУНКТ: ЛОГОТИП ===== -->
+          <div class="btn setting-item glass" id="btn-logo">
+            <span class="setting-text" id="t-setLogo">Логотип</span>
+            <div class="logo-preview" id="logoPreview">
+              <img src="Lab.png" alt="Logo">
+            </div>
+            <svg class="svg-icon svg-sm chevron" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" class="icon-stroke" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+
         </div>
         <div class="danger-zone">
           <button class="danger-btn" id="btn-logout"></button>
@@ -259,6 +328,14 @@
     </div>
   </div>
 
+  <!-- ===== НОВАЯ МОДАЛКА: ЛОГОТИП ===== -->
+  <div class="modal-overlay hidden" id="modal-logo">
+    <div class="modal-content">
+      <div class="modal-title" id="modal-logo-title"></div>
+      <div class="modal-buttons" id="modal-logo-buttons"></div>
+    </div>
+  </div>
+
   <div class="modal-overlay hidden" id="modal-logout">
     <div class="modal-content">
       <div class="modal-title" id="modal-logout-title"></div>
@@ -273,11 +350,13 @@
         homeTitle: "Выбери курс", courseName: "Сведение Вокала", courseDesc: "52 модуля от физики звука до сдачи проекта", courseAct: "Открыть карту курса",
         soon: "Скоро", profTitle: "Профиль", langName: "Русский",
         statMod: "Модулей", statCard: "Карточек", statStreak: "Дней подряд",
-        achTitle: "Достижения", setTitle: "Настройки", setLang: "Язык", setTheme: "Тема",
+        achTitle: "Достижения", setTitle: "Настройки", setLang: "Язык", setTheme: "Тема", setLogo: "Логотип",
         themeDark: "Тёмная", themeLight: "Светлая", logout: "Сменить аккаунт",
         ach1: "Первый шаг", ach2: "Без ошибок", ach3: "Марафонец", ach4: "Исследователь",
         confirmOut: "Сменить аккаунт? Прогресс будет удален.",
         langModalTitle: "Выберите язык",
+        logoModalTitle: "Стиль логотипа",
+        logoMin: "Минимализм", logoGlass: "Жидкое стекло",
         cancel: "Отмена", ok: "OK"
       },
       en: {
@@ -285,11 +364,13 @@
         homeTitle: "Choose a course", courseName: "Vocal Mixing", courseDesc: "52 modules from physics to delivery", courseAct: "Open course map",
         soon: "Coming soon", profTitle: "Profile", langName: "English",
         statMod: "Modules", statCard: "Cards", statStreak: "Streak",
-        achTitle: "Achievements", setTitle: "Settings", setLang: "Language", setTheme: "Theme",
+        achTitle: "Achievements", setTitle: "Settings", setLang: "Language", setTheme: "Theme", setLogo: "Logo",
         themeDark: "Dark", themeLight: "Light", logout: "Change account",
         ach1: "First step", ach2: "Flawless", ach3: "Marathoner", ach4: "Explorer",
         confirmOut: "Change account? Progress will be lost.",
         langModalTitle: "Select language",
+        logoModalTitle: "Logo style",
+        logoMin: "Minimal", logoGlass: "Liquid glass",
         cancel: "Cancel", ok: "OK"
       },
       es: {
@@ -297,11 +378,13 @@
         homeTitle: "Elige un curso", courseName: "Mezcla de Voz", courseDesc: "52 módulos de física a entrega", courseAct: "Abrir mapa",
         soon: "Próximamente", profTitle: "Perfil", langName: "Español",
         statMod: "Módulos", statCard: "Tarjetas", statStreak: "Racha",
-        achTitle: "Logros", setTitle: "Ajustes", setLang: "Idioma", setTheme: "Tema",
+        achTitle: "Logros", setTitle: "Ajustes", setLang: "Idioma", setTheme: "Tema", setLogo: "Logo",
         themeDark: "Oscuro", themeLight: "Claro", logout: "Cambiar cuenta",
         ach1: "Primer paso", ach2: "Perfecto", ach3: "Maratón", ach4: "Explorador",
         confirmOut: "¿Cambiar cuenta? Se perderá el progreso.",
         langModalTitle: "Seleccionar idioma",
+        logoModalTitle: "Estilo del logo",
+        logoMin: "Minimalista", logoGlass: "Cristal líquido",
         cancel: "Cancelar", ok: "OK"
       },
       ja: {
@@ -309,11 +392,13 @@
         homeTitle: "コース選択", courseName: "ボーカルミキシング", courseDesc: "物理から納品まで52モジュール", courseAct: "マップを開く",
         soon: "近日公開", profTitle: "プロフィール", langName: "日本語",
         statMod: "モジュール", statCard: "カード", statStreak: "連続日数",
-        achTitle: "実績", setTitle: "設定", setLang: "言語", setTheme: "テーマ",
+        achTitle: "実績", setTitle: "設定", setLang: "言語", setTheme: "テーマ", setLogo: "ロゴ",
         themeDark: "ダーク", themeLight: "ライト", logout: "アカウント変更",
         ach1: "最初の一歩", ach2: "完璧", ach3: "マラソン", ach4: "探検家",
         confirmOut: "アカウントを変更しますか？進捗は消えます。",
         langModalTitle: "言語を選択",
+        logoModalTitle: "ロゴスタイル",
+        logoMin: "ミニマル", logoGlass: "リキッドグラス",
         cancel: "キャンセル", ok: "OK"
       },
       ko: {
@@ -321,11 +406,13 @@
         homeTitle: "코스 선택", courseName: "보컬 믹싱", courseDesc: "물리학부터 완료까지 52개 모듈", courseAct: "맵 열기",
         soon: "곧 출시", profTitle: "프로필", langName: "한국어",
         statMod: "모듈", statCard: "카드", statStreak: "연속일수",
-        achTitle: "업적", setTitle: "설정", setLang: "언어", setTheme: "테마",
+        achTitle: "업적", setTitle: "설정", setLang: "언어", setTheme: "테마", setLogo: "로고",
         themeDark: "다크", themeLight: "라이트", logout: "계정 변경",
         ach1: "첫 걸음", ach2: "완벽", ach3: "마라톤", ach4: "탐험가",
         confirmOut: "계정을 변경하시겠습니까? 진행 상황이 삭제됩니다.",
         langModalTitle: "언어 선택",
+        logoModalTitle: "로고 스타일",
+        logoMin: "미니멀", logoGlass: "리퀴드 글라스",
         cancel: "취소", ok: "확인"
       }
     };
@@ -336,7 +423,8 @@
       nick: '',
       nickInp: '',
       theme: localStorage.getItem('theme') || 'dark',
-      courseOpen: false
+      courseOpen: false,
+      logoGlass: localStorage.getItem('logoGlass') === '1'
     };
 
     var $ = function(id) { return document.getElementById(id); };
@@ -347,7 +435,7 @@
       ['t-profTitle','profTitle'],['t-langName','langName'],
       ['t-statMod','statMod'],['t-statCard','statCard'],['t-statStreak','statStreak'],
       ['t-achTitle','achTitle'],['t-setTitle','setTitle'],['t-setLang','setLang'],
-      ['t-setTheme','setTheme'],['btn-logout','logout'],['t-ach1','ach1'],
+      ['t-setTheme','setTheme'],['t-setLogo','setLogo'],['btn-logout','logout'],['t-ach1','ach1'],
       ['t-ach2','ach2'],['t-ach3','ach3'],['t-ach4','ach4']
     ];
 
@@ -420,6 +508,46 @@
       $('modal-daw').classList.remove('hidden');
     }
 
+    // ===== МОДАЛКА ЛОГОТИПА =====
+    function showLogoModal() {
+      var t = T[S.lang] || T.ru;
+      $('modal-logo-title').textContent = t.logoModalTitle;
+      var buttons = $('modal-logo-buttons');
+      buttons.innerHTML = '';
+
+      var opts = [
+        { val: false, label: t.logoMin },
+        { val: true,  label: t.logoGlass }
+      ];
+
+      for (var i = 0; i < opts.length; i++) {
+        (function(glassVal, label) {
+          var btn = document.createElement('button');
+          btn.className = 'modal-btn modal-btn-primary';
+          btn.textContent = label;
+          if (S.logoGlass === glassVal) {
+            btn.style.opacity = '0.5';
+            btn.style.pointerEvents = 'none';
+          }
+          btn.onclick = function() {
+            S.logoGlass = glassVal;
+            localStorage.setItem('logoGlass', glassVal ? '1' : '0');
+            hideAllModals();
+            render();
+          };
+          buttons.appendChild(btn);
+        })(opts[i].val, opts[i].label);
+      }
+
+      var btnCancel = document.createElement('button');
+      btnCancel.className = 'modal-btn modal-btn-secondary';
+      btnCancel.textContent = t.cancel;
+      btnCancel.onclick = hideAllModals;
+      buttons.appendChild(btnCancel);
+
+      $('modal-logo').classList.remove('hidden');
+    }
+
     function showLogoutModal() {
       var t = T[S.lang] || T.ru;
       $('modal-logout-title').textContent = t.confirmOut;
@@ -453,6 +581,7 @@
     function hideAllModals() {
       $('modal-lang').classList.add('hidden');
       $('modal-daw').classList.add('hidden');
+      $('modal-logo').classList.add('hidden');
       $('modal-logout').classList.add('hidden');
     }
 
@@ -486,6 +615,16 @@
 
       document.documentElement.className = S.theme;
       $('t-setTheme').textContent = S.theme === 'dark' ? t.themeDark : t.themeLight;
+
+      // ===== ЛОГОТИП =====
+      var lp = $('logoPreview');
+      if (lp) {
+        if (S.logoGlass) {
+          lp.classList.add('glass-on');
+        } else {
+          lp.classList.remove('glass-on');
+        }
+      }
     }
 
     function updateNickButton() {
@@ -529,10 +668,12 @@
       localStorage.setItem('theme', S.theme);
       render();
     };
+    $('btn-logo').onclick = function() { showLogoModal(); };
     $('btn-logout').onclick = function() { showLogoutModal(); };
 
     $('modal-lang').onclick = function(e) { if (e.target === $('modal-lang')) hideAllModals(); };
     $('modal-daw').onclick = function(e) { if (e.target === $('modal-daw')) hideAllModals(); };
+    $('modal-logo').onclick = function(e) { if (e.target === $('modal-logo')) hideAllModals(); };
     $('modal-logout').onclick = function(e) { if (e.target === $('modal-logout')) hideAllModals(); };
 
     var savedLang = localStorage.getItem('appLang');
