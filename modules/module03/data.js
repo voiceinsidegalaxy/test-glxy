@@ -521,8 +521,7 @@ const MODULE03_DATA = {
     moduleTitle: "레퍼런스 트랙",
     completeTitle: "모듈 완료",
     completeText: "수고하셨습니다! 코스 맵으로 돌아가세요.",
-    backText: "코스 맵으로 돌아가
-기",
+    backText: "코스 맵으로 돌아가기",
     nextBtn: "다음",
     solutionLabel: "해설",
     cards: [
