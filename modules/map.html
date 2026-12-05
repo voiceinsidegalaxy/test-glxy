@@ -47,11 +47,6 @@
 </head>
 <body>
 
-<!-- ПУТИ ОТНОСИТЕЛЬНО modules/map.html -->
-<script src="registry.js"></script>
-<script src="module01/data.js"></script>
-<script src="module02/data.js"></script>
-
 <div class="app-container">
     <div class="header">
         <button class="back-btn" onclick="history.back()">←</button>
@@ -59,6 +54,9 @@
     </div>
     <div class="modules-grid" id="modules-grid"></div>
 </div>
+
+<!-- Только registry.js — он сам загрузит все data.js -->
+<script src="registry.js"></script>
 
 <script>
 var lang = localStorage.getItem('appLang') || 'ru';
@@ -201,72 +199,73 @@ function getModuleProgress(moduleId, totalCards) {
     return Math.max(0, Math.min(totalCards, n));
 }
 
-var grid = document.getElementById('modules-grid');
-var names = moduleNames[lang] || moduleNames.ru;
+// ===== РЕНДЕРИНГ КАРТЫ (после загрузки всех модулей) =====
+function renderMap() {
+    var grid = document.getElementById('modules-grid');
+    var names = moduleNames[lang] || moduleNames.ru;
 
-var registryAvailable = (typeof MODULE_REGISTRY !== 'undefined' && typeof getModuleMeta === 'function');
-if (!registryAvailable) {
-    console.warn('map.html: registry.js не загружен — активным будет только модуль 01');
-}
+    for (var i = 1; i <= 52; i++) {
+        var card = document.createElement('div');
+        card.className = 'module-card';
 
-for (var i = 1; i <= 52; i++) {
-    var card = document.createElement('div');
-    card.className = 'module-card';
+        var id = String(i).padStart(2, '0');
 
-    var id = String(i).padStart(2, '0');
+        var numEl = document.createElement('div');
+        numEl.className = 'module-number';
+        numEl.textContent = id;
 
-    var numEl = document.createElement('div');
-    numEl.className = 'module-number';
-    numEl.textContent = id;
+        var titleEl = document.createElement('div');
+        titleEl.className = 'module-title';
+        titleEl.textContent = names[i] || 'Module ' + i;
 
-    var titleEl = document.createElement('div');
-    titleEl.className = 'module-title';
-    titleEl.textContent = names[i] || 'Module ' + i;
+        var statusEl = document.createElement('div');
+        statusEl.className = 'module-status';
 
-    var statusEl = document.createElement('div');
-    statusEl.className = 'module-status';
+        var available = isModuleAvailable(id);
 
-    var available = registryAvailable ? isModuleAvailable(id) : (i === 1);
+        if (available) {
+            card.classList.add('active');
 
-    if (available) {
-        card.classList.add('active');
+            var totalCards = 13;
+            try {
+                var cardsData = getModuleCards(id, lang);
+                if (cardsData && cardsData.length) totalCards = cardsData.length;
+            } catch (e) {}
 
-        var totalCards = 13;
-        try {
-            var cardsData = getModuleCards(id, lang);
-            if (cardsData && cardsData.length) totalCards = cardsData.length;
-        } catch (e) {}
+            var savedProgress = getModuleProgress(id, totalCards);
 
-        var savedProgress = getModuleProgress(id, totalCards);
+            if (savedProgress >= totalCards) {
+                card.classList.add('completed');
+                statusEl.textContent = completedLabels[lang] || completedLabels.ru;
+                statusEl.classList.add('done');
+            } else if (savedProgress > 0) {
+                statusEl.textContent = continueLabels[lang] || continueLabels.ru;
+                statusEl.classList.add('ready');
+            } else {
+                statusEl.textContent = startLabels[lang] || startLabels.ru;
+                statusEl.classList.add('ready');
+            }
 
-        if (savedProgress >= totalCards) {
-            card.classList.add('completed');
-            statusEl.textContent = completedLabels[lang] || completedLabels.ru;
-            statusEl.classList.add('done');
-        } else if (savedProgress > 0) {
-            statusEl.textContent = continueLabels[lang] || continueLabels.ru;
-            statusEl.classList.add('ready');
+            (function(modId) {
+                card.onclick = function() {
+                    window.location.href = 'module.html?id=' + modId;
+                };
+            })(id);
         } else {
-            statusEl.textContent = startLabels[lang] || startLabels.ru;
-            statusEl.classList.add('ready');
+            card.classList.add('locked');
+            statusEl.textContent = soonLabels[lang] || soonLabels.ru;
+            statusEl.classList.add('soon');
         }
 
-        (function(modId) {
-            card.onclick = function() {
-                window.location.href = 'module.html?id=' + modId + '&module=' + modId + '&lang=' + lang;
-            };
-        })(id);
-    } else {
-        card.classList.add('locked');
-        statusEl.textContent = soonLabels[lang] || soonLabels.ru;
-        statusEl.classList.add('soon');
+        card.appendChild(numEl);
+        card.appendChild(titleEl);
+        card.appendChild(statusEl);
+        grid.appendChild(card);
     }
-
-    card.appendChild(numEl);
-    card.appendChild(titleEl);
-    card.appendChild(statusEl);
-    grid.appendChild(card);
 }
+
+// Загружаем все модули и рендерим карту
+loadAllModules(renderMap);
 </script>
 </body>
 </html>
