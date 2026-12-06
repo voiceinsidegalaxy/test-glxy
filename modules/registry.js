@@ -9,7 +9,7 @@ const MODULE_REGISTRY = [
   { id: '01', available: true },
   { id: '02', available: true },
   { id: '03', available: true }
-  // { id: '04', available: false },
+  { id: '04', available: true }
   // { id: '05', available: false },
   // ... добавляй по мере готовности
 ];
