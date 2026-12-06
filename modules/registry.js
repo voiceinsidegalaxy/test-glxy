@@ -1,19 +1,25 @@
 // ============================================
-// РЕЕСТР МОДУЛЕЙ
+// РЕЕСТР МОДУЛЕЙ — АВТОГЕНЕРАЦИЯ
 // Файл: modules/registry.js
+// Больше никогда не нужно менять вручную
 // ============================================
 
-const MODULE_REGISTRY = [
-  { id: '01', available: true },
-  { id: '02', available: true },
-  { id: '03', available: true },
-  { id: '04', available: true }
-];
+const TOTAL_MODULES = 52;
 
-// Проверяет, доступен ли модуль
+// Автоматически создаём реестр из 52 модулей
+const MODULE_REGISTRY = [];
+for (var i = 1; i <= TOTAL_MODULES; i++) {
+  MODULE_REGISTRY.push({
+    id: String(i).padStart(2, '0'),
+    available: true
+  });
+}
+
+// Проверяет, доступен ли модуль И реально ли загружен его data.js
 function isModuleAvailable(id) {
-  var m = MODULE_REGISTRY.find(function(x) { return x.id === id; });
-  return !!(m && m.available);
+  // Модуль доступен только если его функция реально существует в window
+  // (то есть data.js успешно загрузился)
+  return typeof window['getModule' + id + 'Meta'] === 'function';
 }
 
 // Возвращает мета-данные модуля по id и языку
@@ -41,39 +47,40 @@ function loadModule(id, callback) {
     if (callback) callback();
   };
   script.onerror = function() {
-    console.error('Не удалось загрузить module' + id + '/data.js');
+    console.error('Модуль ' + id + ' не найден: module' + id + '/data.js');
     if (callback) callback();
   };
   document.head.appendChild(script);
 }
 
 // Загружает все доступные модули (для map.html)
+// Пытается загрузить все 52, но не падает если какого-то нет
 function loadAllModules(callback) {
-  var available = MODULE_REGISTRY.filter(function(m) { return m.available; });
-  var loaded = 0;
+  var toLoad = [];
   
-  if (available.length === 0) {
+  MODULE_REGISTRY.forEach(function(module) {
+    // Пропускаем уже загруженные
+    if (window['getModule' + module.id + 'Meta']) return;
+    toLoad.push(module.id);
+  });
+  
+  if (toLoad.length === 0) {
     if (callback) callback();
     return;
   }
   
-  available.forEach(function(module) {
-    if (window['getModule' + module.id + 'Meta']) {
-      loaded++;
-      if (loaded === available.length && callback) callback();
-      return;
-    }
-    
+  var loaded = 0;
+  toLoad.forEach(function(id) {
     var script = document.createElement('script');
-    script.src = 'module' + module.id + '/data.js';
+    script.src = 'module' + id + '/data.js';
     script.onload = function() {
       loaded++;
-      if (loaded === available.length && callback) callback();
+      if (loaded === toLoad.length && callback) callback();
     };
     script.onerror = function() {
-      console.warn('Не удалось загрузить module' + module.id + '/data.js');
+      // Модуль ещё не создан — это нормально, просто пропускаем
       loaded++;
-      if (loaded === available.length && callback) callback();
+      if (loaded === toLoad.length && callback) callback();
     };
     document.head.appendChild(script);
   });
