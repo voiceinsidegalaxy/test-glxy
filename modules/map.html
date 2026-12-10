@@ -1,162 +1,730 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VoiceInsideGalaxy - Course Map</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#090711">
+    <title>Labs — Course Map</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-tap-highlight-color: transparent; }
-        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; display: flex; justify-content: center; padding: 20px; transition: background-color 0.4s ease, color 0.4s ease; }
-        body.dark { background: #000; color: #fff; }
-        body.light { background: #fff; color: #000; }
-        .app-container { width: 100%; max-width: 400px; }
-        .header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-        .back-btn { width: 40px; height: 40px; border-radius: 50%; border: none; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; flex-shrink: 0; }
-        body.dark .back-btn { background: #1C1C1E; color: #fff; border: 1px solid rgba(255,255,255,0.1); }
-        body.light .back-btn { background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.1); color: #000; }
-        .back-btn:hover { transform: scale(1.1); }
-        .back-btn:active { transform: scale(0.95); }
-        .header-title { font-size: 20px; font-weight: 700; flex: 1; }
-        .modules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .module-card { padding: 16px; border-radius: 20px; cursor: pointer; transition: all 0.3s; text-align: center; min-height: 100px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
-        body.dark .module-card { background: #1C1C1E; border: 1px solid rgba(255,255,255,0.1); }
-        body.light .module-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .module-card:hover { transform: translateY(-2px); }
-        .module-card:active { transform: scale(0.97); }
-        .module-card.active { border-width: 2px; }
-        body.dark .module-card.active { border-color: #FFD700; background: rgba(255,215,0,0.08); }
-        body.light .module-card.active { border-color: #FFD700; background: rgba(255,215,0,0.08); }
-        .module-card.locked { opacity: 0.4; cursor: not-allowed; }
-        .module-card.locked:hover { transform: none; }
-        body.dark .module-card.completed { border-color: #34C759; background: rgba(52,199,89,0.08); }
-        body.light .module-card.completed { border-color: #34C759; background: rgba(52,199,89,0.08); }
-        .module-number { font-size: 11px; font-weight: 600; opacity: 0.6; text-transform: uppercase; letter-spacing: 0.5px; }
-        .module-title { font-size: 14px; font-weight: 600; line-height: 1.3; }
-        .module-status { font-size: 10px; font-weight: 600; margin-top: 4px; }
-        body.dark .module-status.soon { color: #8E8E93; }
-        body.light .module-status.soon { color: #8E8E93; }
-        body.dark .module-status.ready { color: #FFD700; }
-        body.light .module-status.ready { color: #B8860B; }
-        body.dark .module-status.done { color: #34C759; }
-        body.light .module-status.done { color: #34C759; }
+        :root {
+            color-scheme: dark;
+            --bg: #090711;
+            --surface: #14111f;
+            --surface-hover: #1c172b;
+            --border: rgba(190, 160, 255, .13);
+            --border-active: rgba(169, 112, 255, .65);
+            --text: #f7f3ff;
+            --muted: #89839b;
+            --purple: #a66cff;
+            --purple-light: #c5a1ff;
+            --green: #67d9a1;
+            --radius: 19px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            min-height: 100%;
+            background: var(--bg);
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding:
+                max(18px, env(safe-area-inset-top))
+                18px
+                max(28px, env(safe-area-inset-bottom));
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 50% -15%, rgba(116, 65, 190, .22), transparent 55%),
+                radial-gradient(ellipse at 100% 55%, rgba(79, 45, 130, .09), transparent 45%),
+                var(--bg);
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 25px;
+            padding-top: 5px;
+        }
+
+        .back-btn {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: rgba(255,255,255,.045);
+            color: var(--text);
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .back-btn:active {
+            transform: scale(.94);
+            background: var(--surface-hover);
+        }
+
+        .back-btn svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        .header-content {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .brand {
+            color: var(--purple-light);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2.8px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .header-title {
+            font-size: 21px;
+            line-height: 1.2;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .header-subtitle {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .progress-overview {
+            margin-bottom: 22px;
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            background: linear-gradient(135deg, rgba(151, 94, 255, .13), rgba(31, 23, 48, .72));
+        }
+
+        .overview-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .overview-label {
+            color: #c9c0d9;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .overview-value {
+            color: var(--purple-light);
+            font-size: 13px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress-track {
+            height: 6px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: rgba(255,255,255,.08);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #8050d8, #c19aff);
+            box-shadow: 0 0 12px rgba(166,108,255,.4);
+            transition: width .35s ease;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 2px 13px;
+        }
+
+        .section-heading h2 {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: -.2px;
+        }
+
+        .section-heading span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+        }
+
+        .module-card {
+            position: relative;
+            min-width: 0;
+            min-height: 119px;
+            padding: 15px 13px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            text-align: left;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, rgba(30, 25, 43, .96), rgba(17, 14, 26, .98));
+            cursor: pointer;
+            transition: transform .2s ease, border-color .2s ease, background .2s ease;
+        }
+
+        .module-card:active {
+            transform: scale(.975);
+        }
+
+        .module-card.active {
+            border-color: rgba(166,108,255,.35);
+        }
+
+        .module-card.active:hover {
+            border-color: var(--border-active);
+            background: linear-gradient(145deg, rgba(43, 31, 64, .98), rgba(22, 17, 34, .98));
+        }
+
+        .module-card.completed {
+            border-color: rgba(103,217,161,.35);
+            background: linear-gradient(145deg, rgba(22, 49, 42, .52), rgba(17, 23, 27, .98));
+        }
+
+        .module-card.locked {
+            opacity: .43;
+            cursor: not-allowed;
+        }
+
+        .module-card.locked:active {
+            transform: none;
+        }
+
+        .module-top {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .module-number {
+            color: #a69ab9;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+        }
+
+        .module-indicator {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--purple);
+            box-shadow: 0 0 9px rgba(166,108,255,.5);
+        }
+
+        .completed .module-indicator {
+            background: var(--green);
+            box-shadow: 0 0 9px rgba(103,217,161,.4);
+        }
+
+        .locked .module-indicator {
+            background: #777181;
+            box-shadow: none;
+        }
+
+        .module-title {
+            width: 100%;
+            margin-top: 12px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+
+        .module-bottom {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            margin-top: 13px;
+        }
+
+        .module-status {
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .module-status.ready {
+            color: var(--purple-light);
+        }
+
+        .module-status.done {
+            color: var(--green);
+        }
+
+        .module-status.soon {
+            color: #938da0;
+        }
+
+        .module-progress {
+            color: #8e849f;
+            font-size: 9px;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .empty-state {
+            display: none;
+            padding: 30px 15px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 360px) {
+            body {
+                padding-left: 13px;
+                padding-right: 13px;
+            }
+
+            .modules-grid {
+                gap: 9px;
+            }
+
+            .module-card {
+                min-height: 112px;
+                padding: 13px 11px;
+            }
+
+            .module-title {
+                font-size: 12px;
+            }
+        }
+
+        @media (min-width: 520px) {
+            .modules-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: .01ms !important;
+            }
+        }
     </style>
 </head>
+
 <body>
 <div class="app-container">
-    <div class="header">
-        <button class="back-btn" onclick="history.back()">←</button>
-        <div class="header-title" id="map-title">Карта курса</div>
+
+    <header class="header">
+        <button class="back-btn" type="button" onclick="goBack()" aria-label="Назад">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5"></path>
+                <path d="m12 19-7-7 7-7"></path>
+            </svg>
+        </button>
+
+        <div class="header-content">
+            <div class="brand">LABS</div>
+            <div class="header-title" id="map-title">Карта курса</div>
+            <div class="header-subtitle" id="map-subtitle">Твой путь к профессиональному звучанию</div>
+        </div>
+    </header>
+
+    <section class="progress-overview">
+        <div class="overview-top">
+            <div class="overview-label" id="overview-label">Общий прогресс курса</div>
+            <div class="overview-value" id="overview-value">0 / 52</div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="overview-fill"></div>
+        </div>
+    </section>
+
+    <div class="section-heading">
+        <h2 id="modules-heading">Модули курса</h2>
+        <span id="modules-count">52 модуля</span>
     </div>
-    <div class="modules-grid" id="modules-grid"></div>
+
+    <main class="modules-grid" id="modules-grid"></main>
+
+    <div class="empty-state" id="empty-state"></div>
+
 </div>
 
 <script src="registry.js"></script>
 
 <script>
+'use strict';
+
 var lang = localStorage.getItem('appLang') || 'ru';
-var savedTheme = localStorage.getItem('theme') || 'dark';
-document.body.className = savedTheme;
 
-var mapTitles = { ru: 'Карта курса', en: 'Course Map', es: 'Mapa del curso', ja: 'コースマップ', ko: '코스 맵' };
+var supportedLanguages = ['ru', 'en', 'es', 'ja', 'ko'];
+if (!supportedLanguages.includes(lang)) lang = 'ru';
 
-var moduleNames = {
-    ru: { 1:'Физика звука',2:'Подготовка проекта',3:'Референс-треки',4:'Планирование микса',5:'Gain Staging',6:'Top-Down Mixing',7:'Типы микрофонов',8:'Процесс записи',9:'Работа с исполнителем',10:'Vocal Health',11:'Компинг',12:'Восстановление',13:'Диагностика',14:'Шумоподавление',15:'Основы EQ',16:'Спектральный EQ',17:'Аналоговые EQ',18:'Де-эссинг',19:'Multing',20:'Основы компрессии',21:'Типы компрессоров',22:'Мультибенд',23:'Тюнинг',24:'Сатурация',25:'Vocal Riding',26:'Реверберация',27:'Дилеи',28:'Модуляция',29:'Стерео-расширение',30:'3D-позиционирование',31:'Сайдчейн-дакинг',32:'Планы в миксе',33:'Питч-шифтинг',34:'Вокодеры',35:'Вокальная аранжировка',36:'Лейеринг',37:'Фаза и моно',38:'Групповая обработка',39:'Проблемный вокал',40:'Inside-Out',41:'Автоматизация',42:'Тайминг и грув',43:'Сборка цепи',44:'Жанровые пресеты',45:'Жанровая специфика',46:'Reference Matching',47:'Обоснование решений',48:'Слепые тесты',49:'Ограничения',50:'Психология и финал',51:'Финальный практикум',52:'Чек-лист и сдача' },
-    en: { 1:'Sound Physics',2:'Project Setup',3:'Reference Tracks',4:'Mix Planning',5:'Gain Staging',6:'Top-Down Mixing',7:'Microphone Types',8:'Recording Process',9:'Working with Artist',10:'Vocal Health',11:'Comping',12:'Restoration',13:'Diagnostics',14:'Noise Reduction',15:'EQ Basics',16:'Spectral EQ',17:'Analog EQ',18:'De-essing',19:'Multing',20:'Compression Basics',21:'Compressor Types',22:'Multiband',23:'Pitch Correction',24:'Saturation',25:'Vocal Riding',26:'Reverb',27:'Delays',28:'Modulation',29:'Stereo Imaging',30:'3D Positioning',31:'Sidechain Ducking',32:'Mix Planes',33:'Pitch Shifting',34:'Vocoders',35:'Vocal Arrangement',36:'Layering',37:'Phase & Mono',38:'Bus Processing',39:'Problem Vocals',40:'Inside-Out',41:'Automation',42:'Timing & Groove',43:'Chain Building',44:'Genre Presets',45:'Genre Specifics',46:'Reference Matching',47:'Decision Making',48:'Blind Tests',49:'Limitations',50:'Psychology & Final',51:'Final Practice',52:'Checklist & Delivery' },
-    es: { 1:'Física',2:'Preparación',3:'Referencias',4:'Planificación',5:'Gain Staging',6:'Top-Down',7:'Micrófonos',8:'Grabación',9:'Artista',10:'Salud vocal',11:'Comping',12:'Restauración',13:'Diagnóstico',14:'Reducción ruido',15:'EQ básico',16:'EQ espectral',17:'EQ analógico',18:'De-essing',19:'Multing',20:'Compresión',21:'Tipos compresor',22:'Multibanda',23:'Afinación',24:'Saturación',25:'Vocal Riding',26:'Reverb',27:'Delays',28:'Modulación',29:'Imagen estéreo',30:'Posicionamiento 3D',31:'Sidechain',32:'Planos',33:'Pitch shifting',34:'Vocoders',35:'Arreglo vocal',36:'Layering',37:'Fase y mono',38:'Bus processing',39:'Vocales difíciles',40:'Inside-Out',41:'Automatización',42:'Timing',43:'Cadena',44:'Presets',45:'Específico',46:'Reference Match',47:'Decisiones',48:'Test ciegos',49:'Limitaciones',50:'Psicología',51:'Práctica final',52:'Checklist' },
-    ja: { 1:'音の物理',2:'プロジェクト準備',3:'リファレンス',4:'ミックス計画',5:'ゲインステージング',6:'Top-Down',7:'マイクタイプ',8:'録音',9:'アーティスト',10:'ボーカル健康',11:'コンピング',12:'復元',13:'診断',14:'ノイズ除去',15:'EQ基礎',16:'スペクトラルEQ',17:'アナログEQ',18:'ディエッシング',19:'マルティング',20:'コンプレッション',21:'コンプタイプ',22:'マルチバンド',23:'ピッチ補正',24:'サチュレーション',25:'ボーカルライディング',26:'リバーブ',27:'ディレイ',28:'モジュレーション',29:'ステレオイメージ',30:'3Dポジショニング',31:'サイドチェイン',32:'ミックスプレーン',33:'ピッチシフト',34:'ボコーダー',35:'ボーカルアレンジ',36:'レイヤリング',37:'位相とモノ',38:'バス処理',39:'問題ボーカル',40:'Inside-Out',41:'オートメーション',42:'タイミング',43:'チェーン構築',44:'ジャンルプリセット',45:'ジャンル特性',46:'リファレンス',47:'意思決定',48:'ブラインドテスト',49:'制限',50:'心理学',51:'最終実践',52:'チェックリスト' },
-    ko: { 1:'소리의 물리',2:'프로젝트 준비',3:'레퍼런스',4:'믹스 계획',5:'게인 스테이징',6:'Top-Down',7:'마이크 타입',8:'녹음 과정',9:'아티스트',10:'보컬 건강',11:'컴핑',12:'복원',13:'진단',14:'노이즈 제거',15:'EQ 기초',16:'스펙트럴 EQ',17:'아날로그 EQ',18:'디에싱',19:'멀팅',20:'컴프레션',21:'컴프 타입',22:'멀티밴드',23:'피치 보정',24:'새추레이션',25:'보컬 라이딩',26:'리버브',27:'딜레이',28:'모듈레이션',29:'스테레오 이미지',30:'3D 포지셔닝',31:'사이드체인',32:'믹스 플레인',33:'피치 시프트',34:'보코더',35:'보컬 어레인지',36:'레이어링',37:'위상과 모노',38:'버스 처리',39:'문제 보컬',40:'Inside-Out',41:'오토메이션',42:'타이밍',43:'체인 구축',44:'장르 프리셋',45:'장르 특성',46:'레퍼런스 매칭',47:'의사결정',48:'블라인드 테스트',49:'제한사항',50:'심리학',51:'최종 실습',52:'체크리스트' }
+var mapTitles = {
+    ru: 'Карта курса',
+    en: 'Course Map',
+    es: 'Mapa del curso',
+    ja: 'コースマップ',
+    ko: '코스 맵'
 };
 
-var soonLabels      = { ru:'Скоро',      en:'Soon',     es:'Pronto',    ja:'近日', ko:'곧' };
-var startLabels     = { ru:'Начать',     en:'Start',    es:'Empezar',   ja:'開始', ko:'시작' };
-var continueLabels  = { ru:'Продолжить', en:'Continue', es:'Continuar', ja:'続ける', ko:'계속' };
-var completedLabels = { ru:'Пройден',    en:'Done',     es:'Completado',ja:'完了', ko:'완료' };
+var mapSubtitles = {
+    ru: 'Твой путь к профессиональному звучанию',
+    en: 'Your path to professional sound',
+    es: 'Tu camino hacia un sonido profesional',
+    ja: 'プロフェッショナルなサウンドへの道',
+    ko: '프로페셔널 사운드로 가는 길'
+};
 
-document.getElementById('map-title').textContent = mapTitles[lang] || mapTitles.ru;
+var overviewLabels = {
+    ru: 'Общий прогресс курса',
+    en: 'Overall course progress',
+    es: 'Progreso general del curso',
+    ja: 'コース全体の進捗',
+    ko: '전체 과정 진행률'
+};
 
-function progressKey(moduleId) { return 'progress_' + lang + '_' + moduleId; }
+var modulesHeadings = {
+    ru: 'Модули курса',
+    en: 'Course modules',
+    es: 'Módulos del curso',
+    ja: 'コースモジュール',
+    ko: '강의 모듈'
+};
+
+var moduleCountLabels = {
+    ru: '52 модуля',
+    en: '52 modules',
+    es: '52 módulos',
+    ja: '52 モジュール',
+    ko: '52개 모듈'
+};
+
+var progressLabels = {
+    ru: 'карточек',
+    en: 'cards',
+    es: 'tarjetas',
+    ja: 'カード',
+    ko: '카드'
+};
+
+var emptyLabels = {
+    ru: 'Модули пока недоступны.',
+    en: 'Modules are not available yet.',
+    es: 'Los módulos aún no están disponibles.',
+    ja: 'モジュールはまだ利用できません。',
+    ko: '아직 모듈을 사용할 수 없습니다.'
+};
+
+var moduleNames = {
+    ru: {
+        1:'Физика звука',2:'Подготовка проекта',3:'Референс-треки',4:'Планирование микса',5:'Gain Staging',6:'Top-Down Mixing',7:'Типы микрофонов',8:'Процесс записи',9:'Работа с исполнителем',10:'Vocal Health',11:'Компинг',12:'Восстановление',13:'Диагностика',14:'Шумоподавление',15:'Основы EQ',16:'Спектральный EQ',17:'Аналоговые EQ',18:'Де-эссинг',19:'Multing',20:'Основы компрессии',21:'Типы компрессоров',22:'Мультибенд',23:'Тюнинг',24:'Сатурация',25:'Vocal Riding',26:'Реверберация',27:'Дилеи',28:'Модуляция',29:'Стерео-расширение',30:'3D-позиционирование',31:'Сайдчейн-дакинг',32:'Планы в миксе',33:'Питч-шифтинг',34:'Вокодеры',35:'Вокальная аранжировка',36:'Лейеринг',37:'Фаза и моно',38:'Групповая обработка',39:'Проблемный вокал',40:'Inside-Out',41:'Автоматизация',42:'Тайминг и грув',43:'Сборка цепи',44:'Жанровые пресеты',45:'Жанровая специфика',46:'Reference Matching',47:'Обоснование решений',48:'Слепые тесты',49:'Ограничения',50:'Психология и финал',51:'Финальный практикум',52:'Чек-лист и сдача'
+    },
+    en: {
+        1:'Sound Physics',2:'Project Setup',3:'Reference Tracks',4:'Mix Planning',5:'Gain Staging',6:'Top-Down Mixing',7:'Microphone Types',8:'Recording Process',9:'Working with Artist',10:'Vocal Health',11:'Comping',12:'Restoration',13:'Diagnostics',14:'Noise Reduction',15:'EQ Basics',16:'Spectral EQ',17:'Analog EQ',18:'De-essing',19:'Multing',20:'Compression Basics',21:'Compressor Types',22:'Multiband',23:'Pitch Correction',24:'Saturation',25:'Vocal Riding',26:'Reverb',27:'Delays',28:'Modulation',29:'Stereo Imaging',30:'3D Positioning',31:'Sidechain Ducking',32:'Mix Planes',33:'Pitch Shifting',34:'Vocoders',35:'Vocal Arrangement',36:'Layering',37:'Phase & Mono',38:'Bus Processing',39:'Problem Vocals',40:'Inside-Out',41:'Automation',42:'Timing & Groove',43:'Chain Building',44:'Genre Presets',45:'Genre Specifics',46:'Reference Matching',47:'Decision Making',48:'Blind Tests',49:'Limitations',50:'Psychology & Final',51:'Final Practice',52:'Checklist & Delivery'
+    },
+    es: {
+        1:'Física',2:'Preparación',3:'Referencias',4:'Planificación',5:'Gain Staging',6:'Top-Down',7:'Micrófonos',8:'Grabación',9:'Artista',10:'Salud vocal',11:'Comping',12:'Restauración',13:'Diagnóstico',14:'Reducción ruido',15:'EQ básico',16:'EQ espectral',17:'EQ analógico',18:'De-essing',19:'Multing',20:'Compresión',21:'Tipos compresor',22:'Multibanda',23:'Afinación',24:'Saturación',25:'Vocal Riding',26:'Reverb',27:'Delays',28:'Modulación',29:'Imagen estéreo',30:'Posicionamiento 3D',31:'Sidechain',32:'Planos',33:'Pitch shifting',34:'Vocoders',35:'Arreglo vocal',36:'Layering',37:'Fase y mono',38:'Bus processing',39:'Vocales difíciles',40:'Inside-Out',41:'Automatización',42:'Timing',43:'Cadena',44:'Presets',45:'Específico',46:'Reference Match',47:'Decisiones',48:'Test ciegos',49:'Limitaciones',50:'Psicología',51:'Práctica final',52:'Checklist'
+    },
+    ja: {
+        1:'音の物理',2:'プロジェクト準備',3:'リファレンス',4:'ミックス計画',5:'ゲインステージング',6:'Top-Down',7:'マイクタイプ',8:'録音',9:'アーティスト',10:'ボーカル健康',11:'コンピング',12:'復元',13:'診断',14:'ノイズ除去',15:'EQ基礎',16:'スペクトラルEQ',17:'アナログEQ',18:'ディエッシング',19:'マルティング',20:'コンプレッション',21:'コンプタイプ',22:'マルチバンド',23:'ピッチ補正',24:'サチュレーション',25:'ボーカルライディング',26:'リバーブ',27:'ディレイ',28:'モジュレーション',29:'ステレオイメージ',30:'3Dポジショニング',31:'サイドチェイン',32:'ミックスプレーン',33:'ピッチシフト',34:'ボコーダー',35:'ボーカルアレンジ',36:'レイヤリング',37:'位相とモノ',38:'バス処理',39:'問題ボーカル',40:'Inside-Out',41:'オートメーション',42:'タイミング',43:'チェーン構築',44:'ジャンルプリセット',45:'ジャンル特性',46:'リファレンス',47:'意思決定',48:'ブラインドテスト',49:'制限',50:'心理学',51:'最終実践',52:'チェックリスト'
+    },
+    ko: {
+        1:'소리의 물리',2:'프로젝트 준비',3:'레퍼런스',4:'믹스 계획',5:'게인 스테이징',6:'Top-Down',7:'마이크 타입',8:'녹음 과정',9:'아티스트',10:'보컬 건강',11:'컴핑',12:'복원',13:'진단',14:'노이즈 제거',15:'EQ 기초',16:'스펙트럴 EQ',17:'아날로그 EQ',18:'디에싱',19:'멀팅',20:'컴프레션',21:'컴프 타입',22:'멀티밴드',23:'피치 보정',24:'새추레이션',25:'보컬 라이딩',26:'리버브',27:'딜레이',28:'모듈레이션',29:'스테레오 이미지',30:'3D 포지셔닝',31:'사이드체인',32:'믹스 플레인',33:'피치 시프트',34:'보코더',35:'보컬 어레인지',36:'레이어링',37:'위상과 모노',38:'버스 처리',39:'문제 보컬',40:'Inside-Out',41:'오토메이션',42:'타이밍',43:'체인 구축',44:'장르 프리셋',45:'장르 특성',46:'레퍼런스 매칭',47:'의사결정',48:'블라인드 테스트',49:'제한사항',50:'심리학',51:'최종 실습',52:'체크리스트'
+    }
+};
+
+var soonLabels = {
+    ru:'Скоро', en:'Soon', es:'Pronto', ja:'近日', ko:'곧'
+};
+
+var startLabels = {
+    ru:'Начать', en:'Start', es:'Empezar', ja:'開始', ko:'시작'
+};
+
+var continueLabels = {
+    ru:'Продолжить', en:'Continue', es:'Continuar', ja:'続ける', ko:'계속'
+};
+
+var completedLabels = {
+    ru:'Пройдено', en:'Completed', es:'Completado', ja:'完了', ko:'완료'
+};
+
+function progressKey(moduleId) {
+    return 'progress_' + lang + '_' + moduleId;
+}
+
+function completedKey(moduleId) {
+    return 'completed_' + lang + '_' + moduleId;
+}
 
 function migrateProgress(moduleId) {
     var newKey = progressKey(moduleId);
+
     if (localStorage.getItem(newKey) !== null) return;
-    var oldKeys = ['module' + moduleId + '_progress', 'module' + moduleId + '_progress_' + lang];
+
+    var oldKeys = [
+        'module' + moduleId + '_progress',
+        'module' + moduleId + '_progress_' + lang
+    ];
+
     for (var k = 0; k < oldKeys.length; k++) {
-        var v = localStorage.getItem(oldKeys[k]);
-        if (v !== null) { localStorage.setItem(newKey, v); return; }
+        var value = localStorage.getItem(oldKeys[k]);
+
+        if (value !== null) {
+            localStorage.setItem(newKey, value);
+            return;
+        }
     }
+}
+
+function getTotalCards(moduleId) {
+    try {
+        var cardsData = getModuleCards(moduleId, lang);
+
+        if (cardsData && typeof cardsData.length === 'number' && cardsData.length > 0) {
+            return cardsData.length;
+        }
+    } catch (e) {
+        console.warn('Could not load cards for module ' + moduleId, e);
+    }
+
+    return 13;
 }
 
 function getModuleProgress(moduleId, totalCards) {
     migrateProgress(moduleId);
+
     var raw = localStorage.getItem(progressKey(moduleId));
+
     if (raw === null) return 0;
-    var n = parseInt(raw, 10);
-    if (isNaN(n)) return 0;
-    return Math.max(0, Math.min(totalCards, n));
+
+    var number = parseInt(raw, 10);
+
+    if (isNaN(number)) return 0;
+
+    return Math.max(0, Math.min(totalCards, number));
+}
+
+function isCompleted(moduleId, savedProgress, totalCards) {
+    return localStorage.getItem(completedKey(moduleId)) === '1'
+        || savedProgress >= totalCards;
+}
+
+function isAvailable(moduleId) {
+    try {
+        return typeof isModuleAvailable === 'function'
+            && isModuleAvailable(moduleId);
+    } catch (e) {
+        return false;
+    }
+}
+
+function goBack() {
+    if (window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = '../index.html';
+    }
+}
+
+function updateOverview(completedCount) {
+    var total = 52;
+    var percentage = Math.round((completedCount / total) * 100);
+
+    document.getElementById('overview-value').textContent =
+        completedCount + ' / ' + total;
+
+    document.getElementById('overview-fill').style.width =
+        percentage + '%';
 }
 
 function renderMap() {
     var grid = document.getElementById('modules-grid');
+
+    grid.innerHTML = '';
+
     var names = moduleNames[lang] || moduleNames.ru;
+    var completedCount = 0;
+    var availableCount = 0;
 
     for (var i = 1; i <= 52; i++) {
-        var card = document.createElement('div');
-        card.className = 'module-card';
-
         var id = String(i).padStart(2, '0');
 
-        var numEl = document.createElement('div');
-        numEl.className = 'module-number';
-        numEl.textContent = id;
+        var card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'module-card';
+        card.setAttribute('aria-label', id + ' — ' + (names[i] || 'Module ' + i));
 
-        var titleEl = document.createElement('div');
-        titleEl.className = 'module-title';
-        titleEl.textContent = names[i] || 'Module ' + i;
+        var top = document.createElement('div');
+        top.className = 'module-top';
 
-        var statusEl = document.createElement('div');
-        statusEl.className = 'module-status';
+        var number = document.createElement('div');
+        number.className = 'module-number';
+        number.textContent = 'MODULE ' + id;
 
-        var available = isModuleAvailable(id);
+        var indicator = document.createElement('div');
+        indicator.className = 'module-indicator';
+
+        top.appendChild(number);
+        top.appendChild(indicator);
+
+        var title = document.createElement('div');
+        title.className = 'module-title';
+        title.textContent = names[i] || 'Module ' + i;
+
+        var bottom = document.createElement('div');
+        bottom.className = 'module-bottom';
+
+        var status = document.createElement('div');
+        status.className = 'module-status';
+
+        var progressText = document.createElement('div');
+        progressText.className = 'module-progress';
+
+        var available = isAvailable(id);
 
         if (available) {
+            availableCount++;
             card.classList.add('active');
-            var totalCards = 13;
-            try {
-                var cardsData = getModuleCards(id, lang);
-                if (cardsData && cardsData.length) totalCards = cardsData.length;
-            } catch (e) {}
-            var savedProgress = getModuleProgress(id, totalCards);
 
-            if (savedProgress >= totalCards) {
+            var totalCards = getTotalCards(id);
+            var savedProgress = getModuleProgress(id, totalCards);
+            var completed = isCompleted(id, savedProgress, totalCards);
+
+            if (completed) {
                 card.classList.add('completed');
-                statusEl.textContent = completedLabels[lang] || completedLabels.ru;
-                statusEl.classList.add('done');
+                status.textContent = completedLabels[lang] || completedLabels.ru;
+                status.classList.add('done');
+                completedCount++;
+
+                progressText.textContent = totalCards + ' / ' + totalCards;
             } else if (savedProgress > 0) {
-                statusEl.textContent = continueLabels[lang] || continueLabels.ru;
-                statusEl.classList.add('ready');
+                status.textContent = continueLabels[lang] || continueLabels.ru;
+                status.classList.add('ready');
+
+                progressText.textContent =
+                    savedProgress + ' / ' + totalCards;
             } else {
-                statusEl.textContent = startLabels[lang] || startLabels.ru;
-                statusEl.classList.add('ready');
+                status.textContent = startLabels[lang] || startLabels.ru;
+                status.classList.add('ready');
+
+                progressText.textContent =
+                    '0 / ' + totalCards;
             }
 
-            (function(modId) {
-                card.onclick = function() { window.location.href = 'module.html?id=' + modId; };
+            (function(moduleId) {
+                card.addEventListener('click', function() {
+                    window.location.href = 'module.html?id=' + moduleId;
+                });
             })(id);
+
         } else {
             card.classList.add('locked');
-            statusEl.textContent = soonLabels[lang] || soonLabels.ru;
-            statusEl.classList.add('soon');
+
+            status.textContent = soonLabels[lang] || soonLabels.ru;
+            status.classList.add('soon');
+
+            progressText.textContent = '';
+            card.disabled = true;
         }
 
-        card.appendChild(numEl);
-        card.appendChild(titleEl);
-        card.appendChild(statusEl);
+        bottom.appendChild(status);
+        bottom.appendChild(progressText);
+
+        card.appendChild(top);
+        card.appendChild(title);
+        card.appendChild(bottom);
+
         grid.appendChild(card);
     }
+
+    updateOverview(completedCount);
+
+    document.getElementById('empty-state').style.display =
+        availableCount === 0 ? 'block' : 'none';
 }
 
-loadAllModules(renderMap);
+function initializePage() {
+    document.documentElement.lang = lang;
+
+    document.getElementById('map-title').textContent =
+        mapTitles[lang] || mapTitles.ru;
+
+    document.getElementById('map-subtitle').textContent =
+        mapSubtitles[lang] || mapSubtitles.ru;
+
+    document.getElementById('overview-label').textContent =
+        overviewLabels[lang] || overviewLabels.ru;
+
+    document.getElementById('modules-heading').textContent =
+        modulesHeadings[lang] || modulesHeadings.ru;
+
+    document.getElementById('modules-count').textContent =
+        moduleCountLabels[lang] || moduleCountLabels.ru;
+
+    document.getElementById('empty-state').textContent =
+        emptyLabels[lang] || emptyLabels.ru;
+
+    if (typeof loadAllModules !== 'function') {
+        document.getElementById('empty-state').style.display = 'block';
+        document.getElementById('empty-state').textContent =
+            'Could not load registry.js';
+        console.error('loadAllModules() not found. Check registry.js path.');
+        return;
+    }
+
+    loadAllModules(renderMap);
+}
+
+initializePage();
 </script>
 </body>
 </html>
