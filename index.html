@@ -67,7 +67,6 @@
       justify-content: flex-start;
     }
 
-    /* Labs wordmark */
     .brand {
       font-size: 25px;
       font-weight: 400;
@@ -474,6 +473,25 @@
       font-size: 12px;
     }
 
+    .reset-row {
+      width: 100%;
+      min-height: 58px;
+      padding: 0 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 0;
+      background: transparent;
+      color: #ff7777;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .reset-row:active {
+      background: rgba(255, 90, 90, .08);
+    }
+
     /* Bottom navigation */
 
     .bottom-nav {
@@ -700,10 +718,18 @@
 
         <div class="settings-list">
           <button class="setting-row" id="editNameButton">
-            <span data-i18n="editName">Edit nickname</span><span class="setting-value">›</span>
+            <span data-i18n="editName">Edit nickname</span>
+            <span class="setting-value">›</span>
           </button>
+
           <button class="setting-row" id="languageButton">
-            <span data-i18n="language">Language</span><span class="setting-value" id="currentLanguage">English</span>
+            <span data-i18n="language">Language</span>
+            <span class="setting-value" id="currentLanguage">English</span>
+          </button>
+
+          <button class="reset-row" id="resetButton">
+            <span data-i18n="resetAll">Reset everything</span>
+            <span class="setting-value">↻</span>
           </button>
         </div>
       </section>
@@ -728,17 +754,25 @@
   <script>
     const translations = {
       en: {
-        space: "YOUR LEARNING SPACE", welcome: "Welcome back",
+        space: "YOUR LEARNING SPACE",
+        welcome: "Welcome back",
         welcomeSubtitle: "Continue where you left off.",
-        featured: "FEATURED COURSE", modules: "MODULES", modulesLower: "modules",
+        featured: "FEATURED COURSE",
+        modules: "MODULES",
+        modulesLower: "modules",
         courseTitle: "Vocal Mixing",
         courseDescription: "From sound fundamentals to a finished mix.",
-        yourProgress: "Your progress", continue: "Continue learning",
-        overview: "Overview", totalModules: "Total modules",
-        activeCourses: "Active course", yourCourse: "Your course",
-        viewAll: "View all", coursesTitle: "Courses",
+        yourProgress: "Your progress",
+        continue: "Continue learning",
+        overview: "Overview",
+        totalModules: "Total modules",
+        activeCourses: "Active course",
+        yourCourse: "Your course",
+        viewAll: "View all",
+        coursesTitle: "Courses",
         coursesSubtitle: "Explore your learning path.",
-        moreCourses: "MORE COURSES", comingSoon: "Coming soon",
+        moreCourses: "MORE COURSES",
+        comingSoon: "Coming soon",
         comingSoonDescription: "New learning paths will appear here.",
         activityTitle: "Activity",
         activitySubtitle: "Your learning progress in one place.",
@@ -747,24 +781,39 @@
         activityDescription: "Keep learning to make progress.",
         profileTitle: "Profile",
         profileSubtitle: "Your personal learning space.",
-        labsMember: "Labs member", editName: "Edit nickname",
-        language: "Language", navHome: "Home",
-        navCourses: "Courses", navActivity: "Activity",
-        navProfile: "Profile", changeName: "Enter your nickname:",
-        user: "User"
+        labsMember: "Labs member",
+        editName: "Edit nickname",
+        language: "Language",
+        navHome: "Home",
+        navCourses: "Courses",
+        navActivity: "Activity",
+        navProfile: "Profile",
+        changeName: "Enter your nickname:",
+        user: "User",
+        resetAll: "Reset everything",
+        resetConfirm: "Are you sure you want to reset everything? Your language, nickname and all learning progress will be deleted."
       },
+
       ru: {
-        space: "ТВОЁ ПРОСТРАНСТВО ОБУЧЕНИЯ", welcome: "С возвращением",
+        space: "ТВОЁ ПРОСТРАНСТВО ОБУЧЕНИЯ",
+        welcome: "С возвращением",
         welcomeSubtitle: "Продолжай с того места, где остановился.",
-        featured: "РЕКОМЕНДУЕМЫЙ КУРС", modules: "МОДУЛЕЙ",
-        modulesLower: "модулей", courseTitle: "Сведение вокала",
+        featured: "РЕКОМЕНДУЕМЫЙ КУРС",
+        modules: "МОДУЛЕЙ",
+        modulesLower: "модулей",
+        courseTitle: "Сведение вокала",
         courseDescription: "От основ звука до готового микса.",
-        yourProgress: "Твой прогресс", continue: "Продолжить обучение",
-        overview: "Обзор", totalModules: "Всего модулей",
-        activeCourses: "Активный курс", yourCourse: "Твой курс",
-        viewAll: "Все курсы", coursesTitle: "Курсы",
+        yourProgress: "Твой прогресс",
+        continue: "Продолжить обучение",
+        overview: "Обзор",
+        totalModules: "Всего модулей",
+        activeCourses: "Активный курс",
+        yourCourse: "Твой курс",
+        viewAll: "Все курсы",
+        coursesTitle: "Курсы",
         coursesSubtitle: "Выбери свой путь обучения.",
-        moreCourses: "ДРУГИЕ КУРСЫ", comingSoon: "Скоро появятся",
+        moreCourses: "ДРУГИЕ КУРСЫ",
+        comingSoon: "Скоро появятся",
         comingSoonDescription: "Здесь будут доступны новые направления обучения.",
         activityTitle: "Активность",
         activitySubtitle: "Весь твой прогресс в одном месте.",
@@ -773,24 +822,39 @@
         activityDescription: "Продолжай учиться и двигайся вперёд.",
         profileTitle: "Профиль",
         profileSubtitle: "Твоё личное пространство обучения.",
-        labsMember: "Участник Labs", editName: "Изменить никнейм",
-        language: "Язык", navHome: "Главная",
-        navCourses: "Курсы", navActivity: "Активность",
-        navProfile: "Профиль", changeName: "Введи свой никнейм:",
-        user: "Пользователь"
+        labsMember: "Участник Labs",
+        editName: "Изменить никнейм",
+        language: "Язык",
+        navHome: "Главная",
+        navCourses: "Курсы",
+        navActivity: "Активность",
+        navProfile: "Профиль",
+        changeName: "Введи свой никнейм:",
+        user: "Пользователь",
+        resetAll: "Сбросить всё",
+        resetConfirm: "Вы уверены, что хотите сбросить всё? Язык, никнейм и весь прогресс обучения будут удалены."
       },
+
       es: {
-        space: "TU ESPACIO DE APRENDIZAJE", welcome: "Bienvenido de nuevo",
+        space: "TU ESPACIO DE APRENDIZAJE",
+        welcome: "Bienvenido de nuevo",
         welcomeSubtitle: "Continúa donde lo dejaste.",
-        featured: "CURSO DESTACADO", modules: "MÓDULOS",
-        modulesLower: "módulos", courseTitle: "Mezcla de voces",
+        featured: "CURSO DESTACADO",
+        modules: "MÓDULOS",
+        modulesLower: "módulos",
+        courseTitle: "Mezcla de voces",
         courseDescription: "Desde los fundamentos del sonido hasta una mezcla terminada.",
-        yourProgress: "Tu progreso", continue: "Continuar aprendiendo",
-        overview: "Resumen", totalModules: "Módulos totales",
-        activeCourses: "Curso activo", yourCourse: "Tu curso",
-        viewAll: "Ver todos", coursesTitle: "Cursos",
+        yourProgress: "Tu progreso",
+        continue: "Continuar aprendiendo",
+        overview: "Resumen",
+        totalModules: "Módulos totales",
+        activeCourses: "Curso activo",
+        yourCourse: "Tu curso",
+        viewAll: "Ver todos",
+        coursesTitle: "Cursos",
         coursesSubtitle: "Explora tu camino de aprendizaje.",
-        moreCourses: "MÁS CURSOS", comingSoon: "Próximamente",
+        moreCourses: "MÁS CURSOS",
+        comingSoon: "Próximamente",
         comingSoonDescription: "Aquí aparecerán nuevos cursos.",
         activityTitle: "Actividad",
         activitySubtitle: "Tu progreso de aprendizaje en un solo lugar.",
@@ -799,24 +863,39 @@
         activityDescription: "Sigue aprendiendo para avanzar.",
         profileTitle: "Perfil",
         profileSubtitle: "Tu espacio personal de aprendizaje.",
-        labsMember: "Miembro de Labs", editName: "Editar apodo",
-        language: "Idioma", navHome: "Inicio",
-        navCourses: "Cursos", navActivity: "Actividad",
-        navProfile: "Perfil", changeName: "Introduce tu apodo:",
-        user: "Usuario"
+        labsMember: "Miembro de Labs",
+        editName: "Editar apodo",
+        language: "Idioma",
+        navHome: "Inicio",
+        navCourses: "Cursos",
+        navActivity: "Actividad",
+        navProfile: "Perfil",
+        changeName: "Introduce tu apodo:",
+        user: "Usuario",
+        resetAll: "Restablecer todo",
+        resetConfirm: "¿Seguro que quieres restablecer todo? Se eliminarán el idioma, el apodo y todo el progreso de aprendizaje."
       },
+
       ja: {
-        space: "あなたの学習スペース", welcome: "おかえりなさい",
+        space: "あなたの学習スペース",
+        welcome: "おかえりなさい",
         welcomeSubtitle: "前回の続きから学習しましょう。",
-        featured: "おすすめコース", modules: "モジュール",
-        modulesLower: "モジュール", courseTitle: "ボーカルミキシング",
+        featured: "おすすめコース",
+        modules: "モジュール",
+        modulesLower: "モジュール",
+        courseTitle: "ボーカルミキシング",
         courseDescription: "音の基礎から完成したミックスまで学べます。",
-        yourProgress: "学習の進捗", continue: "学習を続ける",
-        overview: "概要", totalModules: "全モジュール数",
-        activeCourses: "受講中のコース", yourCourse: "あなたのコース",
-        viewAll: "すべて見る", coursesTitle: "コース",
+        yourProgress: "学習の進捗",
+        continue: "学習を続ける",
+        overview: "概要",
+        totalModules: "全モジュール数",
+        activeCourses: "受講中のコース",
+        yourCourse: "あなたのコース",
+        viewAll: "すべて見る",
+        coursesTitle: "コース",
         coursesSubtitle: "学習コースを見つけましょう。",
-        moreCourses: "その他のコース", comingSoon: "近日公開",
+        moreCourses: "その他のコース",
+        comingSoon: "近日公開",
         comingSoonDescription: "新しいコースがここに追加されます。",
         activityTitle: "アクティビティ",
         activitySubtitle: "学習の進捗をまとめて確認できます。",
@@ -825,25 +904,39 @@
         activityDescription: "学習を続けて進歩しましょう。",
         profileTitle: "プロフィール",
         profileSubtitle: "あなた専用の学習スペース。",
-        labsMember: "Labs メンバー", editName: "ニックネームを変更",
-        language: "言語", navHome: "ホーム",
-        navCourses: "コース", navActivity: "履歴",
+        labsMember: "Labs メンバー",
+        editName: "ニックネームを変更",
+        language: "言語",
+        navHome: "ホーム",
+        navCourses: "コース",
+        navActivity: "履歴",
         navProfile: "プロフィール",
         changeName: "ニックネームを入力してください:",
-        user: "ユーザー"
+        user: "ユーザー",
+        resetAll: "すべてリセット",
+        resetConfirm: "すべてリセットしますか？言語、ニックネーム、学習進捗がすべて削除されます。"
       },
+
       ko: {
-        space: "나만의 학습 공간", welcome: "다시 오신 것을 환영합니다",
+        space: "나만의 학습 공간",
+        welcome: "다시 오신 것을 환영합니다",
         welcomeSubtitle: "이어서 학습을 진행해 보세요.",
-        featured: "추천 강좌", modules: "개 모듈",
-        modulesLower: "개 모듈", courseTitle: "보컬 믹싱",
+        featured: "추천 강좌",
+        modules: "개 모듈",
+        modulesLower: "개 모듈",
+        courseTitle: "보컬 믹싱",
         courseDescription: "사운드 기초부터 완성된 믹스까지 배워보세요.",
-        yourProgress: "학습 진행률", continue: "학습 계속하기",
-        overview: "개요", totalModules: "전체 모듈",
-        activeCourses: "수강 중인 강좌", yourCourse: "내 강좌",
-        viewAll: "모두 보기", coursesTitle: "강좌",
+        yourProgress: "학습 진행률",
+        continue: "학습 계속하기",
+        overview: "개요",
+        totalModules: "전체 모듈",
+        activeCourses: "수강 중인 강좌",
+        yourCourse: "내 강좌",
+        viewAll: "모두 보기",
+        coursesTitle: "강좌",
         coursesSubtitle: "나에게 맞는 학습 과정을 찾아보세요.",
-        moreCourses: "다른 강좌", comingSoon: "준비 중",
+        moreCourses: "다른 강좌",
+        comingSoon: "준비 중",
         comingSoonDescription: "새로운 학습 과정이 여기에 추가됩니다.",
         activityTitle: "활동",
         activitySubtitle: "학습 진행 상황을 한곳에서 확인하세요.",
@@ -852,17 +945,26 @@
         activityDescription: "계속 학습하며 실력을 키워보세요.",
         profileTitle: "프로필",
         profileSubtitle: "나만의 학습 공간입니다.",
-        labsMember: "Labs 회원", editName: "닉네임 변경",
-        language: "언어", navHome: "홈",
-        navCourses: "강좌", navActivity: "활동",
-        navProfile: "프로필", changeName: "닉네임을 입력하세요:",
-        user: "사용자"
+        labsMember: "Labs 회원",
+        editName: "닉네임 변경",
+        language: "언어",
+        navHome: "홈",
+        navCourses: "강좌",
+        navActivity: "활동",
+        navProfile: "프로필",
+        changeName: "닉네임을 입력하세요:",
+        user: "사용자",
+        resetAll: "전체 초기화",
+        resetConfirm: "모든 항목을 초기화할까요? 언어, 닉네임 및 모든 학습 진행 상황이 삭제됩니다."
       }
     };
 
     const languageNames = {
-      en: "English", ru: "Русский", es: "Español",
-      ja: "日本語", ko: "한국어"
+      en: "English",
+      ru: "Русский",
+      es: "Español",
+      ja: "日本語",
+      ko: "한국어"
     };
 
     const languageScreen = document.getElementById("languageScreen");
@@ -878,10 +980,14 @@
         const id = String(i).padStart(2, "0");
         const completedKey = `completed_${currentLang}_${id}`;
         const progressKey = `progress_${currentLang}_${id}`;
+
         const isCompleted = localStorage.getItem(completedKey) === "true";
         const progress = localStorage.getItem(progressKey);
 
-        if (isCompleted || (progress && progress !== "0" && progress !== "false")) {
+        if (
+          isCompleted ||
+          (progress && progress !== "0" && progress !== "false")
+        ) {
           completed++;
         }
       }
@@ -902,6 +1008,7 @@
 
     function updateNickname() {
       const firstLetter = nickname.trim().charAt(0).toUpperCase() || "U";
+
       document.getElementById("profileAvatar").textContent = firstLetter;
       document.getElementById("profileName").textContent = nickname;
     }
@@ -917,7 +1024,10 @@
 
       document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.dataset.i18n;
-        if (t[key]) element.textContent = t[key];
+
+        if (t[key]) {
+          element.textContent = t[key];
+        }
       });
 
       document.getElementById("welcomeTitle").textContent =
@@ -945,10 +1055,15 @@
       document.getElementById(screenId).classList.add("active");
 
       document.querySelectorAll(".nav-item").forEach(button => {
-        button.classList.toggle("active", button.dataset.screen === screenId);
+        button.classList.toggle(
+          "active",
+          button.dataset.screen === screenId
+        );
       });
 
-      if (screenId === "activityScreen") updateProgress();
+      if (screenId === "activityScreen") {
+        updateProgress();
+      }
     }
 
     function showLanguageScreen() {
@@ -964,26 +1079,87 @@
       window.location.href = "modules/map.html";
     }
 
+    function resetEverything() {
+      const t = translations[currentLang] || translations.en;
+
+      if (!window.confirm(t.resetConfirm)) {
+        return;
+      }
+
+      // Удаляем язык и никнейм
+      localStorage.removeItem("appLang");
+      localStorage.removeItem("appNick");
+
+      // Удаляем прогресс и завершённые модули
+      // на всех языках
+      const keysToRemove = [];
+
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+
+        if (
+          key &&
+          (
+            key.startsWith("progress_") ||
+            key.startsWith("completed_")
+          )
+        ) {
+          keysToRemove.push(key);
+        }
+      }
+
+      keysToRemove.forEach(key => {
+        localStorage.removeItem(key);
+      });
+
+      // Возвращаем приложение на начальный экран
+      window.location.replace(window.location.pathname);
+    }
+
     document.querySelectorAll("[data-lang]").forEach(button => {
-      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+      button.addEventListener("click", () => {
+        setLanguage(button.dataset.lang);
+      });
     });
 
     document.querySelectorAll(".nav-item").forEach(button => {
-      button.addEventListener("click", () => showScreen(button.dataset.screen));
+      button.addEventListener("click", () => {
+        showScreen(button.dataset.screen);
+      });
     });
 
-    document.getElementById("continueButton").addEventListener("click", openCourse);
-    document.getElementById("coursesOpenButton").addEventListener("click", openCourse);
-    document.getElementById("courseShortcut").addEventListener("click", openCourse);
+    document.getElementById("continueButton").addEventListener(
+      "click",
+      openCourse
+    );
 
-    document.getElementById("allCoursesButton").addEventListener("click", () => {
-      showScreen("coursesScreen");
-    });
+    document.getElementById("coursesOpenButton").addEventListener(
+      "click",
+      openCourse
+    );
 
-    document.getElementById("languageButton").addEventListener("click", showLanguageScreen);
+    document.getElementById("courseShortcut").addEventListener(
+      "click",
+      openCourse
+    );
+
+    document.getElementById("allCoursesButton").addEventListener(
+      "click",
+      () => showScreen("coursesScreen")
+    );
+
+    document.getElementById("languageButton").addEventListener(
+      "click",
+      showLanguageScreen
+    );
+
+    document.getElementById("resetButton").addEventListener(
+      "click",
+      resetEverything
+    );
 
     document.getElementById("editNameButton").addEventListener("click", () => {
-      const t = translations[currentLang];
+      const t = translations[currentLang] || translations.en;
       const newName = prompt(t.changeName, nickname);
 
       if (newName !== null && newName.trim()) {
