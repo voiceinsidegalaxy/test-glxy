@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -585,20 +584,16 @@
 
 </div>
 
-<!-- registry.js самостоятельно подключает data.js нужного модуля -->
 <script src="registry.js"></script>
 
 <script>
 (function () {
     'use strict';
 
-    // ID модуля берётся из URL: module.html?id=01
     var moduleId = new URLSearchParams(window.location.search).get('id') || '01';
 
-    // Язык приложения
     var lang = localStorage.getItem('appLang') || 'ru';
 
-    // Ключи прогресса и завершения
     var PROGRESS_KEY = 'progress_' + lang + '_' + moduleId;
     var COMPLETED_KEY = 'completed_' + lang + '_' + moduleId;
 
@@ -607,6 +602,7 @@
     var cards = [];
     var meta = {};
     var completionRecorded = false;
+    var isNavigatingBack = false;
 
     var cardElement = document.getElementById('card');
     var nextButton = document.getElementById('next-btn');
@@ -614,12 +610,52 @@
     var progressCount = document.getElementById('progress-count');
     var optionsContainer = document.getElementById('options');
 
-    // Возврат на карту курса
+    /*
+     * Возврат на карту курса.
+     * Если модуль был открыт с карты, используем предыдущую запись истории.
+     * Если модуль открыт напрямую, открываем карту явно.
+     */
     function goToMap() {
-        window.location.href = 'map.html';
+        var previousPage = document.referrer;
+        var cameFromMap = false;
+
+        if (previousPage) {
+            try {
+                var previousUrl = new URL(previousPage);
+
+                cameFromMap =
+                    previousUrl.origin === window.location.origin &&
+                    /\/map\.html$/.test(previousUrl.pathname);
+            } catch (e) {
+                cameFromMap = false;
+            }
+        }
+
+        if (cameFromMap && window.history.length > 1) {
+            window.history.back();
+        } else {
+            window.location.replace('map.html');
+        }
     }
 
-    document.getElementById('back-btn').addEventListener('click', goToMap);
+    /*
+     * Кнопка назад:
+     * предыдущая карточка — если мы не на первой;
+     * карта курса — если мы на первой.
+     */
+    function handleBackButton() {
+        if (isNavigatingBack) return;
+
+        if (currentCard > 0) {
+            isNavigatingBack = true;
+            window.history.back();
+            return;
+        }
+
+        goToMap();
+    }
+
+    document.getElementById('back-btn').addEventListener('click', handleBackButton);
     document.getElementById('map-btn').addEventListener('click', goToMap);
 
     function saveProgress() {
@@ -636,7 +672,9 @@
             : 0;
 
         progressElement.style.width = percentage + '%';
-        progressCount.textContent = Math.min(currentCard + 1, cards.length) + ' / ' + cards.length;
+
+        progressCount.textContent =
+            Math.min(currentCard + 1, cards.length) + ' / ' + cards.length;
     }
 
     function showCompleteScreen() {
@@ -669,9 +707,13 @@
 
         var c = cards[currentCard];
         answered = false;
+        isNavigatingBack = false;
 
         cardElement.style.display = 'block';
         nextButton.style.display = 'block';
+
+        document.getElementById('complete-screen').style.display = 'none';
+        document.getElementById('progress-section').style.display = 'block';
 
         document.getElementById('card-label').innerText =
             meta.moduleName + ' · ' + String(currentCard + 1).padStart(2, '0');
@@ -739,6 +781,16 @@
         window.setTimeout(function () {
             currentCard++;
 
+            /*
+             * Создаём отдельную запись истории для каждой следующей карточки.
+             * Благодаря этому системная кнопка назад возвращает на предыдущую.
+             */
+            window.history.pushState(
+                { moduleCard: currentCard },
+                '',
+                window.location.href
+            );
+
             if (currentCard >= cards.length) {
                 showCompleteScreen();
                 return;
@@ -761,15 +813,50 @@
         }, 250);
     }
 
+    /*
+     * Обработка системной кнопки назад браузера или телефона.
+     * Если предыдущая запись относится к карточке этого модуля,
+     * показываем именно её, не перезагружая страницу.
+     */
+    window.addEventListener('popstate', function (event) {
+        var state = event.state;
+
+        if (state && typeof state.moduleCard === 'number') {
+            currentCard = Math.max(0, Math.min(state.moduleCard, cards.length));
+
+            isNavigatingBack = false;
+
+            if (currentCard >= cards.length) {
+                showCompleteScreen();
+            } else {
+                renderCard();
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    });
+
     function restartModule() {
         currentCard = 0;
         completionRecorded = false;
+        answered = false;
+        isNavigatingBack = false;
 
         clearProgress();
 
-        // Новый проход начинается заново.
-        // Флаг завершения будет обновлён после повторного прохождения.
         localStorage.removeItem(COMPLETED_KEY);
+
+        /*
+         * Новый проход начинает новую последовательность карточек.
+         */
+        window.history.replaceState(
+            { moduleCard: 0 },
+            '',
+            window.location.href
+        );
 
         document.getElementById('complete-screen').style.display = 'none';
         document.getElementById('progress-section').style.display = 'block';
@@ -786,9 +873,9 @@
     }
 
     nextButton.addEventListener('click', nextCard);
+
     document.getElementById('restart-btn').addEventListener('click', restartModule);
 
-    // Загрузка данных через существующий registry.js
     if (typeof loadModule !== 'function') {
         showError('Функция loadModule не найдена. Проверьте подключение registry.js.');
         return;
@@ -804,7 +891,6 @@
                 return;
             }
 
-            // Заголовки и подписи из метаданных выбранного языка
             document.getElementById('module-id-display').innerText =
                 meta.moduleName || ('Модуль ' + moduleId);
 
@@ -819,21 +905,54 @@
             document.getElementById('comp-text').innerText =
                 meta.completeText || 'Отличная работа!';
 
-            // Если модуль уже завершён — показываем экран завершения.
-            // Пользователь может начать повторное прохождение.
+            /*
+             * Восстанавливаем сохранённый прогресс.
+             */
             if (localStorage.getItem(COMPLETED_KEY) === '1') {
                 completionRecorded = true;
+                currentCard = 0;
+
+                window.history.replaceState(
+                    { moduleCard: 0 },
+                    '',
+                    window.location.href
+                );
+
                 showCompleteScreen();
                 return;
             }
 
-            // Восстановление сохранённого прогресса
-            var savedProgress = parseInt(localStorage.getItem(PROGRESS_KEY), 10);
+            var savedProgress = parseInt(
+                localStorage.getItem(PROGRESS_KEY),
+                10
+            );
 
-            if (!isNaN(savedProgress) && savedProgress > 0 && savedProgress < cards.length) {
+            if (
+                !isNaN(savedProgress) &&
+                savedProgress > 0 &&
+                savedProgress < cards.length
+            ) {
                 currentCard = savedProgress;
             } else {
                 currentCard = 0;
+            }
+
+            /*
+             * Формируем историю карточек до восстановленной позиции.
+             * Поэтому кнопка назад работает и после повторного открытия модуля.
+             */
+            window.history.replaceState(
+                { moduleCard: 0 },
+                '',
+                window.location.href
+            );
+
+            for (var i = 1; i <= currentCard; i++) {
+                window.history.pushState(
+                    { moduleCard: i },
+                    '',
+                    window.location.href
+                );
             }
 
             renderCard();
