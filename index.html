@@ -1,555 +1,1006 @@
 
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090711">
-<title>Labs</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root {
-  color-scheme: dark;
-  --bg: #090711;
-  --surface: #151121;
-  --surface2: #1d1730;
-  --purple: #9565ff;
-  --purple2: #7144dc;
-  --text: #f7f4ff;
-  --muted: #9c94ad;
-  --border: rgba(255,255,255,.08);
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-  -webkit-tap-highlight-color: transparent;
-}
-button { font: inherit; color: inherit; border: 0; cursor: pointer; }
-.app {
-  width: 100%;
-  max-width: 520px;
-  min-height: 100vh;
-  min-height: 100dvh;
-  margin: auto;
-  padding: max(14px, env(safe-area-inset-top)) 18px calc(100px + env(safe-area-inset-bottom));
-}
-.topbar {
-  min-height: 54px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 30px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -1.2px;
-}
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 12px;
-  background: linear-gradient(145deg,#b18aff,#713fe0);
-  box-shadow: 0 0 25px rgba(149,101,255,.35);
-  display: grid;
-  place-items: center;
-}
-.brand-mark svg { width: 21px; height: 21px; }
-.profile-button {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  font-weight: 700;
-  color: #d7c6ff;
-}
-.screen { display: none; }
-.screen.active { display: block; animation: appear .25s ease; }
-@keyframes appear {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.eyebrow {
-  color: #b69aff;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.7px;
-  margin-bottom: 12px;
-}
-h1 {
-  font-size: clamp(29px,8vw,38px);
-  letter-spacing: -1.6px;
-  line-height: 1.12;
-  margin-bottom: 10px;
-}
-.subtitle { color: var(--muted); font-size: 14px; line-height: 1.6; }
-.hero {
-  padding: 25px 22px;
-  border-radius: 26px;
-  background:
-    radial-gradient(ellipse at 90% 0%,rgba(151,99,255,.28),transparent 55%),
-    linear-gradient(145deg,#211637,#151020 70%);
-  border: 1px solid rgba(177,138,255,.18);
-  margin: 26px 0;
-  overflow: hidden;
-  position: relative;
-}
-.hero-tag {
-  display: inline-flex;
-  border: 1px solid rgba(190,160,255,.25);
-  background: rgba(160,120,255,.12);
-  color: #cbb5ff;
-  border-radius: 30px;
-  padding: 7px 11px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-}
-.hero h2 { font-size: 25px; letter-spacing: -.8px; margin-bottom: 8px; }
-.hero p { color: #b9b0c9; font-size: 13px; line-height: 1.5; }
-.course-meta {
-  display: flex;
-  gap: 18px;
-  margin: 20px 0;
-  color: #c9bfd8;
-  font-size: 12px;
-}
-.progress-track {
-  height: 6px;
-  border-radius: 10px;
-  background: rgba(255,255,255,.1);
-  overflow: hidden;
-  margin: 10px 0 8px;
-}
-.progress-fill {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg,#8654f4,#c0a0ff);
-  border-radius: inherit;
-  transition: width .3s;
-}
-.progress-caption {
-  display: flex;
-  justify-content: space-between;
-  color: #a99dbb;
-  font-size: 11px;
-}
-.primary-button {
-  width: 100%;
-  padding: 16px;
-  border-radius: 16px;
-  background: linear-gradient(100deg,#a77aff,#7545df);
-  color: white;
-  font-size: 14px;
-  font-weight: 700;
-  box-shadow: 0 8px 25px rgba(126,75,224,.22);
-  margin-top: 20px;
-}
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 28px 0 14px;
-}
-.section-heading h3 { font-size: 17px; }
-.section-heading span { color: var(--muted); font-size: 12px; }
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
-}
-.stat {
-  padding: 18px;
-  border-radius: 19px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-.stat strong { display: block; font-size: 25px; margin-bottom: 5px; }
-.stat span { color: var(--muted); font-size: 12px; }
-.course-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 15px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  margin-top: 12px;
-}
-.course-icon {
-  width: 47px;
-  height: 47px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg,#8c5bea,#482b83);
-  font-size: 18px;
-  font-weight: 800;
-}
-.course-row strong { display: block; font-size: 13px; margin-bottom: 5px; }
-.course-row small { color: var(--muted); font-size: 11px; }
-.coming {
-  padding: 20px;
-  border: 1px dashed rgba(170,140,220,.25);
-  border-radius: 18px;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
-  margin-top: 12px;
-}
-.profile-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 22px;
-  margin-top: 24px;
-  text-align: center;
-}
-.avatar-large {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  margin: 0 auto 14px;
-  background: linear-gradient(145deg,#b18aff,#6840c7);
-  font-size: 28px;
-  font-weight: 800;
-}
-.profile-card h2 { font-size: 20px; margin-bottom: 6px; }
-.profile-card p { color: var(--muted); font-size: 12px; }
-.settings-list { margin-top: 18px; }
-.setting {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  padding: 18px 4px;
-  background: transparent;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  font-size: 14px;
-}
-.setting span:last-child { color: var(--muted); }
-.bottom-nav {
-  position: fixed;
-  z-index: 10;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 0;
-  width: min(100%,520px);
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  background: rgba(15,11,24,.94);
-  border-top: 1px solid var(--border);
-  backdrop-filter: blur(20px);
-}
-.nav-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  background: transparent;
-  color: #80778f;
-  font-size: 10px;
-  padding: 5px 0;
-}
-.nav-item svg { width: 21px; height: 21px; }
-.nav-item.active { color: #b99aff; }
-.language-screen {
-  position: fixed;
-  z-index: 30;
-  inset: 0;
-  background: #090711;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-}
-.language-screen.show { display: flex; }
-.language-inner { width: 100%; max-width: 390px; }
-.language-inner h1 { margin-bottom: 8px; }
-.language-inner p { color: var(--muted); margin-bottom: 25px; font-size: 14px; }
-.language-option {
-  width: 100%;
-  text-align: left;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 17px;
-  border-radius: 15px;
-  margin-bottom: 10px;
-  font-size: 15px;
-}
-@media (min-width: 700px) {
-  .app { padding-top: 28px; }
-  .hero { padding: 32px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090711">
+  <title>Labs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090711;
+      --surface: #14111e;
+      --surface-2: #1c1729;
+      --surface-3: #251b36;
+      --text: #f7f3ff;
+      --muted: #9c91ae;
+      --accent: #ad82ff;
+      --accent-2: #8050d5;
+      --line: rgba(195,165,255,.13);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(116,65,190,.16), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding-bottom: calc(94px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      height: 72px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* Labs wordmark */
+    .brand {
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: -1.1px;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .brand span {
+      color: var(--accent);
+      text-shadow:
+        0 0 5px rgba(173,130,255,.95),
+        0 0 12px rgba(173,130,255,.8),
+        0 0 23px rgba(151,103,255,.65),
+        0 0 36px rgba(151,103,255,.35);
+    }
+
+    main {
+      padding: 18px 20px 30px;
+    }
+
+    .screen {
+      display: none;
+      animation: appear .25s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 7px;
+      font-size: clamp(29px, 8vw, 38px);
+      line-height: 1.08;
+      letter-spacing: -1.6px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: -.7px;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .section-heading {
+      margin: 30px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-heading h2 {
+      font-size: 17px;
+    }
+
+    .text-button {
+      padding: 5px 0;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Language screen */
+
+    .language-screen {
+      min-height: calc(100vh - 110px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 2px 50px;
+    }
+
+    .language-screen h1 {
+      max-width: 340px;
+      margin-top: 16px;
+      font-size: 38px;
+    }
+
+    .language-list {
+      display: grid;
+      gap: 11px;
+      margin-top: 30px;
+    }
+
+    .language-option {
+      width: 100%;
+      min-height: 66px;
+      padding: 0 19px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+      text-align: left;
+      font-size: 16px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .language-option:active {
+      transform: scale(.98);
+      background: var(--surface-3);
+      border-color: var(--accent);
+    }
+
+    .language-arrow {
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    /* Home */
+
+    .welcome-block {
+      padding: 14px 2px 24px;
+    }
+
+    .course-card {
+      position: relative;
+      overflow: hidden;
+      padding: 23px;
+      border: 1px solid rgba(174,132,255,.28);
+      border-radius: 25px;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(166,112,255,.25), transparent 48%),
+        linear-gradient(145deg, #251936, #171222 75%);
+    }
+
+    .course-card::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      right: -80px;
+      bottom: -100px;
+      border-radius: 50%;
+      border: 1px solid rgba(190,155,255,.16);
+      box-shadow:
+        0 0 0 18px rgba(190,155,255,.025),
+        0 0 0 38px rgba(190,155,255,.02);
+      pointer-events: none;
+    }
+
+    .course-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .course-tag {
+      padding: 7px 10px;
+      border: 1px solid rgba(190,155,255,.2);
+      border-radius: 30px;
+      color: #d3baff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+    }
+
+    .module-count {
+      color: #c3b4d7;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .course-card h2 {
+      position: relative;
+      z-index: 1;
+      margin: 27px 0 8px;
+      font-size: 29px;
+      letter-spacing: -1px;
+    }
+
+    .course-description {
+      position: relative;
+      z-index: 1;
+      max-width: 290px;
+      margin: 0;
+      color: #c2b5d3;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .progress-area {
+      position: relative;
+      z-index: 1;
+      margin-top: 25px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      color: #c9bdd9;
+      font-size: 11px;
+    }
+
+    .progress-track {
+      height: 6px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: rgba(255,255,255,.1);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #9865ef, #c7a6ff);
+      transition: width .3s ease;
+    }
+
+    .primary-button {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 49px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #c19aff, #9d6bed);
+      color: #1b102b;
+      font-size: 13px;
+      font-weight: 850;
+      box-shadow: 0 7px 24px rgba(142,91,221,.16);
+    }
+
+    .primary-button:active {
+      transform: scale(.985);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .stat-card {
+      min-height: 105px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .stat-number {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .stat-label {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .small-course-card {
+      padding: 17px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .course-symbol {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(185,147,255,.2);
+      border-radius: 15px;
+      background: var(--surface-3);
+      color: #c7a5ff;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .small-course-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .small-course-info strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .small-course-info span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* Other screens */
+
+    .page-heading {
+      padding: 15px 2px 23px;
+    }
+
+    .info-card {
+      padding: 20px;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--surface);
+    }
+
+    .info-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+    }
+
+    .profile-avatar {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #c29aff, #7041c8);
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .profile-name {
+      font-size: 17px;
+      font-weight: 750;
+    }
+
+    .profile-caption {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .settings-list {
+      margin-top: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .setting-row {
+      width: 100%;
+      min-height: 58px;
+      padding: 0 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .setting-row:last-child {
+      border-bottom: 0;
+    }
+
+    .setting-value {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Bottom navigation */
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 10;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      max-width: 560px;
+      min-height: 76px;
+      padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      background: rgba(13,10,21,.94);
+      backdrop-filter: blur(20px);
+      transform: translateX(-50%);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 0;
+      background: transparent;
+      color: #82778f;
+      font-size: 10px;
+      font-weight: 650;
+    }
+
+    .nav-icon {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: #c5a5ff;
+    }
+
+    .nav-item.active .nav-icon {
+      filter: drop-shadow(0 0 7px rgba(173,130,255,.4));
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (min-width: 700px) {
+      body {
+        padding: 24px 0;
+      }
+
+      .app {
+        min-height: calc(100vh - 48px);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        overflow: hidden;
+        background: rgba(12,9,19,.65);
+      }
+
+      .bottom-nav {
+        bottom: 24px;
+        border: 1px solid var(--line);
+        border-radius: 0 0 27px 27px;
+      }
+
+      .app {
+        padding-bottom: 100px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-          <path d="M5 18V6l7 12 7-12v12"/>
-        </svg>
-      </div>
-      Labs
-    </div>
-    <button class="profile-button" onclick="showScreen('profile')" aria-label="Profile">U</button>
-  </header>
+  <div class="app">
 
-  <main>
-    <section class="screen active" id="home">
-      <div class="eyebrow" data-i18n="welcome">ТВОЁ ПРОСТРАНСТВО ЗНАНИЙ</div>
-      <h1 data-i18n="headline">Создавай свой звук.</h1>
-      <p class="subtitle" data-i18n="subheadline">Изучай, практикуйся и развивай собственный стиль.</p>
+    <header class="topbar">
+      <div class="brand">Labs<span>.</span></div>
+    </header>
 
-      <div class="hero">
-        <div class="hero-tag" data-i18n="featured">ГЛАВНЫЙ КУРС</div>
-        <h2 data-i18n="courseTitle">Сведение вокала</h2>
-        <p data-i18n="courseDesc">От основ звука до профессионального вокального микса.</p>
-        <div class="course-meta">
-          <span>52 <span data-i18n="modules">модуля</span></span>
-          <span data-i18n="courseLevel">Все уровни</span>
+    <main>
+      <section class="screen" id="languageScreen">
+        <div class="language-screen">
+          <div class="eyebrow">LABS · LEARN · CREATE · GROW</div>
+          <h1>Choose your language</h1>
+          <p class="subtitle">Select the language you want to use in Labs.</p>
+
+          <div class="language-list">
+            <button class="language-option" data-lang="ru"><span>Русский</span><span class="language-arrow">›</span></button>
+            <button class="language-option" data-lang="en"><span>English</span><span class="language-arrow">›</span></button>
+            <button class="language-option" data-lang="es"><span>Español</span><span class="language-arrow">›</span></button>
+            <button class="language-option" data-lang="ja"><span>日本語</span><span class="language-arrow">›</span></button>
+            <button class="language-option" data-lang="ko"><span>한국어</span><span class="language-arrow">›</span></button>
+          </div>
         </div>
-        <div class="progress-track"><div class="progress-fill" id="homeProgress"></div></div>
-        <div class="progress-caption">
-          <span data-i18n="progress">Твой прогресс</span>
-          <span id="progressPercent">0%</span>
+      </section>
+
+      <section class="screen" id="homeScreen">
+        <div class="welcome-block">
+          <div class="eyebrow" data-i18n="space">YOUR LEARNING SPACE</div>
+          <h1 id="welcomeTitle">Welcome back</h1>
+          <p class="subtitle" data-i18n="welcomeSubtitle">Continue where you left off.</p>
         </div>
-        <button class="primary-button" onclick="openCourse()" data-i18n="continue">Продолжить обучение</button>
-      </div>
 
-      <div class="section-heading">
-        <h3 data-i18n="overview">Обзор</h3>
-        <span data-i18n="yourActivity">Твоя активность</span>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong id="completedCount">0</strong><span data-i18n="completed">Пройдено модулей</span></div>
-        <div class="stat"><strong>52</strong><span data-i18n="totalModules">Всего модулей</span></div>
-      </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="course-tag" data-i18n="featured">FEATURED COURSE</span>
+            <span class="module-count">52 <span data-i18n="modules">MODULES</span></span>
+          </div>
+          <h2 data-i18n="courseTitle">Vocal Mixing</h2>
+          <p class="course-description" data-i18n="courseDescription">From sound fundamentals to a finished mix.</p>
 
-      <div class="section-heading"><h3 data-i18n="yourCourse">Твой курс</h3></div>
-      <div class="course-row" onclick="openCourse()">
-        <div class="course-icon">V</div>
-        <div><strong data-i18n="courseTitle">Сведение вокала</strong><small>52 <span data-i18n="modules">модуля</span></small></div>
-      </div>
-    </section>
+          <div class="progress-area">
+            <div class="progress-label">
+              <span data-i18n="yourProgress">Your progress</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
 
-    <section class="screen" id="courses">
-      <div class="eyebrow" data-i18n="learning">ОБУЧЕНИЕ</div>
-      <h1 data-i18n="coursesTitle">Мои курсы</h1>
-      <p class="subtitle" data-i18n="coursesSubtitle">Все знания в одном пространстве.</p>
-      <div class="course-row" onclick="openCourse()">
-        <div class="course-icon">V</div>
-        <div><strong data-i18n="courseTitle">Сведение вокала</strong><small>52 <span data-i18n="modules">модуля</span></small></div>
-      </div>
-      <div class="coming" data-i18n="coming">Новые курсы скоро появятся здесь.</div>
-    </section>
+          <button class="primary-button" id="continueButton">Continue learning</button>
+        </div>
 
-    <section class="screen" id="activity">
-      <div class="eyebrow" data-i18n="yourJourney">ТВОЙ ПУТЬ</div>
-      <h1 data-i18n="activityTitle">Активность</h1>
-      <p class="subtitle" data-i18n="activitySubtitle">Твой прогресс в обучении.</p>
-      <div class="stat" style="margin-top:24px">
-        <strong id="activityCount">0 / 52</strong>
-        <span data-i18n="completed">Пройдено модулей</span>
-        <div class="progress-track"><div class="progress-fill" id="activityProgress"></div></div>
-      </div>
-    </section>
+        <div class="section-heading"><h2 data-i18n="overview">Overview</h2></div>
 
-    <section class="screen" id="profile">
-      <div class="eyebrow" data-i18n="account">АККАУНТ</div>
-      <h1 data-i18n="profileTitle">Профиль</h1>
-      <div class="profile-card">
-        <div class="avatar-large" id="avatar">U</div>
-        <h2 id="profileName">User</h2>
-        <p data-i18n="member">Участник Labs</p>
-      </div>
-      <div class="settings-list">
-        <button class="setting" onclick="editName()"><span data-i18n="changeName">Изменить имя</span><span>›</span></button>
-        <button class="setting" onclick="showLanguages()"><span data-i18n="language">Язык</span><span id="languageName">Русский</span></button>
-      </div>
-    </section>
-  </main>
-</div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">52</div>
+            <div class="stat-label" data-i18n="totalModules">Total modules</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">01</div>
+            <div class="stat-label" data-i18n="activeCourses">Active course</div>
+          </div>
+        </div>
 
-<nav class="bottom-nav">
-  <button class="nav-item active" data-screen="home" onclick="showScreen('home')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
-    <span data-i18n="navHome">Главная</span>
-  </button>
-  <button class="nav-item" data-screen="courses" onclick="showScreen('courses')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 4.5v17"/></svg>
-    <span data-i18n="navCourses">Курсы</span>
-  </button>
-  <button class="nav-item" data-screen="activity" onclick="showScreen('activity')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
-    <span data-i18n="navActivity">Активность</span>
-  </button>
-  <button class="nav-item" data-screen="profile" onclick="showScreen('profile')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-    <span data-i18n="navProfile">Профиль</span>
-  </button>
-</nav>
+        <div class="section-heading">
+          <h2 data-i18n="yourCourse">Your course</h2>
+          <button class="text-button" id="allCoursesButton" data-i18n="viewAll">View all</button>
+        </div>
 
-<div class="language-screen" id="languageScreen">
-  <div class="language-inner">
-    <div class="brand" style="margin-bottom:35px">
-      <div class="brand-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 18V6l7 12 7-12v12"/></svg>
-      </div>
-      Labs
-    </div>
-    <h1>Choose your language</h1>
-    <p>Select the language you want to use in Labs.</p>
-    <button class="language-option" onclick="setLanguage('ru')">Русский</button>
-    <button class="language-option" onclick="setLanguage('en')">English</button>
-    <button class="language-option" onclick="setLanguage('es')">Español</button>
-    <button class="language-option" onclick="setLanguage('ja')">日本語</button>
-    <button class="language-option" onclick="setLanguage('ko')">한국어</button>
+        <div class="small-course-card" id="courseShortcut">
+          <div class="course-symbol">L</div>
+          <div class="small-course-info">
+            <strong data-i18n="courseTitle">Vocal Mixing</strong>
+            <span>52 <span data-i18n="modulesLower">modules</span></span>
+          </div>
+          <span class="language-arrow">›</span>
+        </div>
+      </section>
+
+      <section class="screen" id="coursesScreen">
+        <div class="page-heading">
+          <div class="eyebrow">LABS</div>
+          <h1 data-i18n="coursesTitle">Courses</h1>
+          <p class="subtitle" data-i18n="coursesSubtitle">Explore your learning path.</p>
+        </div>
+
+        <div class="course-card">
+          <div class="course-top">
+            <span class="course-tag" data-i18n="featured">FEATURED COURSE</span>
+            <span class="module-count">52 <span data-i18n="modules">MODULES</span></span>
+          </div>
+          <h2 data-i18n="courseTitle">Vocal Mixing</h2>
+          <p class="course-description" data-i18n="courseDescription">From sound fundamentals to a finished mix.</p>
+          <button class="primary-button" id="coursesOpenButton">Continue learning</button>
+        </div>
+
+        <div class="info-card">
+          <div class="eyebrow" data-i18n="moreCourses">MORE COURSES</div>
+          <h2 style="margin-top:10px" data-i18n="comingSoon">Coming soon</h2>
+          <p data-i18n="comingSoonDescription">New learning paths will appear here.</p>
+        </div>
+      </section>
+
+      <section class="screen" id="activityScreen">
+        <div class="page-heading">
+          <div class="eyebrow">LABS</div>
+          <h1 data-i18n="activityTitle">Activity</h1>
+          <p class="subtitle" data-i18n="activitySubtitle">Your learning progress in one place.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="activityCompleted">0</div>
+            <div class="stat-label" data-i18n="completedModules">Completed modules</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">52</div>
+            <div class="stat-label" data-i18n="totalModules">Total modules</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="eyebrow" data-i18n="learningStatus">LEARNING STATUS</div>
+          <h2 style="margin-top:10px" id="activityPercent">0%</h2>
+          <p data-i18n="activityDescription">Keep learning to make progress.</p>
+          <div class="progress-track" style="margin-top:18px">
+            <div class="progress-fill" id="activityProgressFill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="profileScreen">
+        <div class="page-heading">
+          <div class="eyebrow">LABS</div>
+          <h1 data-i18n="profileTitle">Profile</h1>
+          <p class="subtitle" data-i18n="profileSubtitle">Your personal learning space.</p>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-avatar" id="profileAvatar">U</div>
+          <div>
+            <div class="profile-name" id="profileName">User</div>
+            <div class="profile-caption" data-i18n="labsMember">Labs member</div>
+          </div>
+        </div>
+
+        <div class="settings-list">
+          <button class="setting-row" id="editNameButton">
+            <span data-i18n="editName">Edit nickname</span><span class="setting-value">›</span>
+          </button>
+          <button class="setting-row" id="languageButton">
+            <span data-i18n="language">Language</span><span class="setting-value" id="currentLanguage">English</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav hidden" id="bottomNav">
+      <button class="nav-item active" data-screen="homeScreen">
+        <span class="nav-icon">⌂</span><span data-i18n="navHome">Home</span>
+      </button>
+      <button class="nav-item" data-screen="coursesScreen">
+        <span class="nav-icon">▤</span><span data-i18n="navCourses">Courses</span>
+      </button>
+      <button class="nav-item" data-screen="activityScreen">
+        <span class="nav-icon">◷</span><span data-i18n="navActivity">Activity</span>
+      </button>
+      <button class="nav-item" data-screen="profileScreen">
+        <span class="nav-icon">○</span><span data-i18n="navProfile">Profile</span>
+      </button>
+    </nav>
   </div>
-</div>
 
-<script>
-const translations = {
-ru:{
-welcome:'ТВОЁ ПРОСТРАНСТВО ЗНАНИЙ',headline:'Создавай свой звук.',subheadline:'Изучай, практикуйся и развивай собственный стиль.',
-featured:'ГЛАВНЫЙ КУРС',courseTitle:'Сведение вокала',courseDesc:'От основ звука до профессионального вокального микса.',
-modules:'модуля',courseLevel:'Все уровни',progress:'Твой прогресс',continue:'Продолжить обучение',
-overview:'Обзор',yourActivity:'Твоя активность',completed:'Пройдено модулей',totalModules:'Всего модулей',
-yourCourse:'Твой курс',learning:'ОБУЧЕНИЕ',coursesTitle:'Мои курсы',coursesSubtitle:'Все знания в одном пространстве.',
-coming:'Новые курсы скоро появятся здесь.',yourJourney:'ТВОЙ ПУТЬ',activityTitle:'Активность',
-activitySubtitle:'Твой прогресс в обучении.',account:'АККАУНТ',profileTitle:'Профиль',
-member:'Участник Labs',changeName:'Изменить имя',language:'Язык',
-navHome:'Главная',navCourses:'Курсы',navActivity:'Активность',navProfile:'Профиль'
-},
-en:{
-welcome:'YOUR LEARNING SPACE',headline:'Create your sound.',subheadline:'Learn, practice and develop your own style.',
-featured:'FEATURED COURSE',courseTitle:'Vocal Mixing',courseDesc:'From sound fundamentals to professional vocal mixing.',
-modules:'modules',courseLevel:'All levels',progress:'Your progress',continue:'Continue learning',
-overview:'Overview',yourActivity:'Your activity',completed:'Modules completed',totalModules:'Total modules',
-yourCourse:'Your course',learning:'LEARNING',coursesTitle:'My courses',coursesSubtitle:'All your knowledge in one place.',
-coming:'New courses will appear here soon.',yourJourney:'YOUR JOURNEY',activityTitle:'Activity',
-activitySubtitle:'Your learning progress.',account:'ACCOUNT',profileTitle:'Profile',
-member:'Labs member',changeName:'Change name',language:'Language',
-navHome:'Home',navCourses:'Courses',navActivity:'Activity',navProfile:'Profile'
-},
-es:{
-welcome:'TU ESPACIO DE APRENDIZAJE',headline:'Crea tu sonido.',subheadline:'Aprende, practica y desarrolla tu propio estilo.',
-featured:'CURSO DESTACADO',courseTitle:'Mezcla vocal',courseDesc:'Desde los fundamentos del sonido hasta la mezcla vocal profesional.',
-modules:'módulos',courseLevel:'Todos los niveles',progress:'Tu progreso',continue:'Continuar aprendiendo',
-overview:'Resumen',yourActivity:'Tu actividad',completed:'Módulos completados',totalModules:'Módulos totales',
-yourCourse:'Tu curso',learning:'APRENDIZAJE',coursesTitle:'Mis cursos',coursesSubtitle:'Todo tu conocimiento en un solo lugar.',
-coming:'Próximamente habrá nuevos cursos.',yourJourney:'TU CAMINO',activityTitle:'Actividad',
-activitySubtitle:'Tu progreso de aprendizaje.',account:'CUENTA',profileTitle:'Perfil',
-member:'Miembro de Labs',changeName:'Cambiar nombre',language:'Idioma',
-navHome:'Inicio',navCourses:'Cursos',navActivity:'Actividad',navProfile:'Perfil'
-},
-ja:{
-welcome:'あなたの学習スペース',headline:'自分のサウンドを作ろう。',subheadline:'学び、練習し、自分のスタイルを育てましょう。',
-featured:'おすすめコース',courseTitle:'ボーカルミキシング',courseDesc:'音の基礎からプロレベルのボーカルミックスまで。',
-modules:'モジュール',courseLevel:'全レベル',progress:'進捗状況',continue:'学習を続ける',
-overview:'概要',yourActivity:'アクティビティ',completed:'完了したモジュール',totalModules:'全モジュール',
-yourCourse:'あなたのコース',learning:'学習',coursesTitle:'マイコース',coursesSubtitle:'すべての知識をひとつの場所に。',
-coming:'新しいコースは近日公開予定です。',yourJourney:'学習の記録',activityTitle:'アクティビティ',
-activitySubtitle:'あなたの学習進捗。',account:'アカウント',profileTitle:'プロフィール',
-member:'Labs メンバー',changeName:'名前を変更',language:'言語',
-navHome:'ホーム',navCourses:'コース',navActivity:'活動',navProfile:'プロフィール'
-},
-ko:{
-welcome:'나만의 학습 공간',headline:'나만의 사운드를 만드세요.',subheadline:'배우고 연습하며 자신만의 스타일을 발전시키세요.',
-featured:'추천 코스',courseTitle:'보컬 믹싱',courseDesc:'사운드 기초부터 전문적인 보컬 믹싱까지.',
-modules:'개 모듈',courseLevel:'모든 레벨',progress:'학습 진행률',continue:'학습 계속하기',
-overview:'개요',yourActivity:'활동',completed:'완료한 모듈',totalModules:'전체 모듈',
-yourCourse:'내 코스',learning:'학습',coursesTitle:'내 코스',coursesSubtitle:'모든 지식을 한곳에서.',
-coming:'새로운 코스가 곧 추가됩니다.',yourJourney:'나의 학습 여정',activityTitle:'활동',
-activitySubtitle:'학습 진행 상황.',account:'계정',profileTitle:'프로필',
-member:'Labs 회원',changeName:'이름 변경',language:'언어',
-navHome:'홈',navCourses:'코스',navActivity:'활동',navProfile:'프로필'
-}
-};
+  <script>
+    const translations = {
+      en: {
+        space: "YOUR LEARNING SPACE", welcome: "Welcome back",
+        welcomeSubtitle: "Continue where you left off.",
+        featured: "FEATURED COURSE", modules: "MODULES", modulesLower: "modules",
+        courseTitle: "Vocal Mixing",
+        courseDescription: "From sound fundamentals to a finished mix.",
+        yourProgress: "Your progress", continue: "Continue learning",
+        overview: "Overview", totalModules: "Total modules",
+        activeCourses: "Active course", yourCourse: "Your course",
+        viewAll: "View all", coursesTitle: "Courses",
+        coursesSubtitle: "Explore your learning path.",
+        moreCourses: "MORE COURSES", comingSoon: "Coming soon",
+        comingSoonDescription: "New learning paths will appear here.",
+        activityTitle: "Activity",
+        activitySubtitle: "Your learning progress in one place.",
+        completedModules: "Completed modules",
+        learningStatus: "LEARNING STATUS",
+        activityDescription: "Keep learning to make progress.",
+        profileTitle: "Profile",
+        profileSubtitle: "Your personal learning space.",
+        labsMember: "Labs member", editName: "Edit nickname",
+        language: "Language", navHome: "Home",
+        navCourses: "Courses", navActivity: "Activity",
+        navProfile: "Profile", changeName: "Enter your nickname:",
+        user: "User"
+      },
+      ru: {
+        space: "ТВОЁ ПРОСТРАНСТВО ОБУЧЕНИЯ", welcome: "С возвращением",
+        welcomeSubtitle: "Продолжай с того места, где остановился.",
+        featured: "РЕКОМЕНДУЕМЫЙ КУРС", modules: "МОДУЛЕЙ",
+        modulesLower: "модулей", courseTitle: "Сведение вокала",
+        courseDescription: "От основ звука до готового микса.",
+        yourProgress: "Твой прогресс", continue: "Продолжить обучение",
+        overview: "Обзор", totalModules: "Всего модулей",
+        activeCourses: "Активный курс", yourCourse: "Твой курс",
+        viewAll: "Все курсы", coursesTitle: "Курсы",
+        coursesSubtitle: "Выбери свой путь обучения.",
+        moreCourses: "ДРУГИЕ КУРСЫ", comingSoon: "Скоро появятся",
+        comingSoonDescription: "Здесь будут доступны новые направления обучения.",
+        activityTitle: "Активность",
+        activitySubtitle: "Весь твой прогресс в одном месте.",
+        completedModules: "Пройдено модулей",
+        learningStatus: "СТАТУС ОБУЧЕНИЯ",
+        activityDescription: "Продолжай учиться и двигайся вперёд.",
+        profileTitle: "Профиль",
+        profileSubtitle: "Твоё личное пространство обучения.",
+        labsMember: "Участник Labs", editName: "Изменить никнейм",
+        language: "Язык", navHome: "Главная",
+        navCourses: "Курсы", navActivity: "Активность",
+        navProfile: "Профиль", changeName: "Введи свой никнейм:",
+        user: "Пользователь"
+      },
+      es: {
+        space: "TU ESPACIO DE APRENDIZAJE", welcome: "Bienvenido de nuevo",
+        welcomeSubtitle: "Continúa donde lo dejaste.",
+        featured: "CURSO DESTACADO", modules: "MÓDULOS",
+        modulesLower: "módulos", courseTitle: "Mezcla de voces",
+        courseDescription: "Desde los fundamentos del sonido hasta una mezcla terminada.",
+        yourProgress: "Tu progreso", continue: "Continuar aprendiendo",
+        overview: "Resumen", totalModules: "Módulos totales",
+        activeCourses: "Curso activo", yourCourse: "Tu curso",
+        viewAll: "Ver todos", coursesTitle: "Cursos",
+        coursesSubtitle: "Explora tu camino de aprendizaje.",
+        moreCourses: "MÁS CURSOS", comingSoon: "Próximamente",
+        comingSoonDescription: "Aquí aparecerán nuevos cursos.",
+        activityTitle: "Actividad",
+        activitySubtitle: "Tu progreso de aprendizaje en un solo lugar.",
+        completedModules: "Módulos completados",
+        learningStatus: "ESTADO DE APRENDIZAJE",
+        activityDescription: "Sigue aprendiendo para avanzar.",
+        profileTitle: "Perfil",
+        profileSubtitle: "Tu espacio personal de aprendizaje.",
+        labsMember: "Miembro de Labs", editName: "Editar apodo",
+        language: "Idioma", navHome: "Inicio",
+        navCourses: "Cursos", navActivity: "Actividad",
+        navProfile: "Perfil", changeName: "Introduce tu apodo:",
+        user: "Usuario"
+      },
+      ja: {
+        space: "あなたの学習スペース", welcome: "おかえりなさい",
+        welcomeSubtitle: "前回の続きから学習しましょう。",
+        featured: "おすすめコース", modules: "モジュール",
+        modulesLower: "モジュール", courseTitle: "ボーカルミキシング",
+        courseDescription: "音の基礎から完成したミックスまで学べます。",
+        yourProgress: "学習の進捗", continue: "学習を続ける",
+        overview: "概要", totalModules: "全モジュール数",
+        activeCourses: "受講中のコース", yourCourse: "あなたのコース",
+        viewAll: "すべて見る", coursesTitle: "コース",
+        coursesSubtitle: "学習コースを見つけましょう。",
+        moreCourses: "その他のコース", comingSoon: "近日公開",
+        comingSoonDescription: "新しいコースがここに追加されます。",
+        activityTitle: "アクティビティ",
+        activitySubtitle: "学習の進捗をまとめて確認できます。",
+        completedModules: "完了したモジュール",
+        learningStatus: "学習状況",
+        activityDescription: "学習を続けて進歩しましょう。",
+        profileTitle: "プロフィール",
+        profileSubtitle: "あなた専用の学習スペース。",
+        labsMember: "Labs メンバー", editName: "ニックネームを変更",
+        language: "言語", navHome: "ホーム",
+        navCourses: "コース", navActivity: "履歴",
+        navProfile: "プロフィール",
+        changeName: "ニックネームを入力してください:",
+        user: "ユーザー"
+      },
+      ko: {
+        space: "나만의 학습 공간", welcome: "다시 오신 것을 환영합니다",
+        welcomeSubtitle: "이어서 학습을 진행해 보세요.",
+        featured: "추천 강좌", modules: "개 모듈",
+        modulesLower: "개 모듈", courseTitle: "보컬 믹싱",
+        courseDescription: "사운드 기초부터 완성된 믹스까지 배워보세요.",
+        yourProgress: "학습 진행률", continue: "학습 계속하기",
+        overview: "개요", totalModules: "전체 모듈",
+        activeCourses: "수강 중인 강좌", yourCourse: "내 강좌",
+        viewAll: "모두 보기", coursesTitle: "강좌",
+        coursesSubtitle: "나에게 맞는 학습 과정을 찾아보세요.",
+        moreCourses: "다른 강좌", comingSoon: "준비 중",
+        comingSoonDescription: "새로운 학습 과정이 여기에 추가됩니다.",
+        activityTitle: "활동",
+        activitySubtitle: "학습 진행 상황을 한곳에서 확인하세요.",
+        completedModules: "완료한 모듈",
+        learningStatus: "학습 상태",
+        activityDescription: "계속 학습하며 실력을 키워보세요.",
+        profileTitle: "프로필",
+        profileSubtitle: "나만의 학습 공간입니다.",
+        labsMember: "Labs 회원", editName: "닉네임 변경",
+        language: "언어", navHome: "홈",
+        navCourses: "강좌", navActivity: "활동",
+        navProfile: "프로필", changeName: "닉네임을 입력하세요:",
+        user: "사용자"
+      }
+    };
 
-let lang=localStorage.getItem('appLang');
-let nickname=localStorage.getItem('appNick')||'User';
+    const languageNames = {
+      en: "English", ru: "Русский", es: "Español",
+      ja: "日本語", ko: "한국어"
+    };
 
-function setLanguage(code){
-  lang=code;
-  localStorage.setItem('appLang',code);
-  document.getElementById('languageScreen').classList.remove('show');
-  applyLanguage();
-  updateProgress();
-}
-function showLanguages(){
-  document.getElementById('languageScreen').classList.add('show');
-}
-function applyLanguage(){
-  const t=translations[lang]||translations.ru;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const key=el.dataset.i18n;
-    if(t[key]) el.textContent=t[key];
-  });
-  const names={ru:'Русский',en:'English',es:'Español',ja:'日本語',ko:'한국어'};
-  document.getElementById('languageName').textContent=names[lang]||names.ru;
-}
-function showScreen(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n=>{
-    n.classList.toggle('active',n.dataset.screen===id);
-  });
-  if(id==='profile') updateProfile();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function openCourse(){window.location.href='modules/map.html';}
-function editName(){
-  const value=prompt('Your name',nickname);
-  if(value&&value.trim()){
-    nickname=value.trim();
-    localStorage.setItem('appNick',nickname);
-    updateProfile();
-  }
-}
-function updateProfile(){
-  document.getElementById('profileName').textContent=nickname;
-  document.getElementById('avatar').textContent=nickname.charAt(0).toUpperCase();
-}
-function updateProgress(){
-  let completed=0;
-  for(let i=1;i<=52;i++){
-    const id=String(i).padStart(2,'0');
-    if(localStorage.getItem('completed_'+lang+'_'+id)==='1') completed++;
-  }
-  const percent=Math.round(completed/52*100);
-  document.getElementById('completedCount').textContent=completed;
-  document.getElementById('activityCount').textContent=completed+' / 52';
-  document.getElementById('progressPercent').textContent=percent+'%';
-  document.getElementById('homeProgress').style.width=percent+'%';
-  document.getElementById('activityProgress').style.width=percent+'%';
-}
-if(!lang||!translations[lang]){
-  document.getElementById('languageScreen').classList.add('show');
-  lang='ru';
-}else{
-  applyLanguage();
-}
-updateProfile();
-updateProgress();
-</script>
+    const languageScreen = document.getElementById("languageScreen");
+    const bottomNav = document.getElementById("bottomNav");
+
+    let currentLang = localStorage.getItem("appLang");
+    let nickname = localStorage.getItem("appNick") || "User";
+
+    function getCompletedModules() {
+      let completed = 0;
+
+      for (let i = 1; i <= 52; i++) {
+        const id = String(i).padStart(2, "0");
+        const completedKey = `completed_${currentLang}_${id}`;
+        const progressKey = `progress_${currentLang}_${id}`;
+        const isCompleted = localStorage.getItem(completedKey) === "true";
+        const progress = localStorage.getItem(progressKey);
+
+        if (isCompleted || (progress && progress !== "0" && progress !== "false")) {
+          completed++;
+        }
+      }
+
+      return completed;
+    }
+
+    function updateProgress() {
+      const completed = getCompletedModules();
+      const percent = Math.round((completed / 52) * 100);
+
+      document.getElementById("progressPercent").textContent = percent + "%";
+      document.getElementById("progressFill").style.width = percent + "%";
+      document.getElementById("activityCompleted").textContent = completed;
+      document.getElementById("activityPercent").textContent = percent + "%";
+      document.getElementById("activityProgressFill").style.width = percent + "%";
+    }
+
+    function updateNickname() {
+      const firstLetter = nickname.trim().charAt(0).toUpperCase() || "U";
+      document.getElementById("profileAvatar").textContent = firstLetter;
+      document.getElementById("profileName").textContent = nickname;
+    }
+
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem("appLang", lang);
+      document.documentElement.lang = lang;
+
+      const t = translations[lang];
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (t[key]) element.textContent = t[key];
+      });
+
+      document.getElementById("welcomeTitle").textContent =
+        t.welcome + (nickname && nickname !== "User" ? ", " + nickname : "");
+
+      document.getElementById("continueButton").textContent = t.continue;
+      document.getElementById("coursesOpenButton").textContent = t.continue;
+      document.getElementById("currentLanguage").textContent = languageNames[lang];
+
+      updateNickname();
+      updateProgress();
+
+      languageScreen.classList.remove("active");
+      document.getElementById("homeScreen").classList.add("active");
+      bottomNav.classList.remove("hidden");
+
+      showScreen("homeScreen");
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll("main .screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      document.getElementById(screenId).classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach(button => {
+        button.classList.toggle("active", button.dataset.screen === screenId);
+      });
+
+      if (screenId === "activityScreen") updateProgress();
+    }
+
+    function showLanguageScreen() {
+      document.querySelectorAll("main .screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      languageScreen.classList.add("active");
+      bottomNav.classList.add("hidden");
+    }
+
+    function openCourse() {
+      window.location.href = "modules/map.html";
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(button => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+
+    document.querySelectorAll(".nav-item").forEach(button => {
+      button.addEventListener("click", () => showScreen(button.dataset.screen));
+    });
+
+    document.getElementById("continueButton").addEventListener("click", openCourse);
+    document.getElementById("coursesOpenButton").addEventListener("click", openCourse);
+    document.getElementById("courseShortcut").addEventListener("click", openCourse);
+
+    document.getElementById("allCoursesButton").addEventListener("click", () => {
+      showScreen("coursesScreen");
+    });
+
+    document.getElementById("languageButton").addEventListener("click", showLanguageScreen);
+
+    document.getElementById("editNameButton").addEventListener("click", () => {
+      const t = translations[currentLang];
+      const newName = prompt(t.changeName, nickname);
+
+      if (newName !== null && newName.trim()) {
+        nickname = newName.trim();
+        localStorage.setItem("appNick", nickname);
+        updateNickname();
+
+        document.getElementById("welcomeTitle").textContent =
+          t.welcome + ", " + nickname;
+      }
+    });
+
+    if (translations[currentLang]) {
+      setLanguage(currentLang);
+    } else {
+      showLanguageScreen();
+    }
+  </script>
 </body>
 </html>
