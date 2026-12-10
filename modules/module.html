@@ -1,326 +1,850 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VoiceInsideGalaxy Module</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#090711">
+    <title>Labs — Module</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-tap-highlight-color: transparent; }
-        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; display: flex; justify-content: center; padding: 20px; transition: background-color 0.4s ease, color 0.4s ease; }
-        body.dark { background: #000; color: #fff; }
-        body.dark .card { background: #1C1C1E; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
-        body.dark .back-btn { background: #1C1C1E; color: #fff; border: 1px solid rgba(255,255,255,0.1); }
-        body.dark .option { background: #2C2C2E; color: #8E8E93; border: 1px solid transparent; }
-        body.dark .option:hover { background: #3A3A3C; }
-        body.dark .option.correct { background: rgba(52,199,89,0.15); border-color: #34C759; color: #34C759; }
-        body.dark .option.wrong { background: rgba(255,59,48,0.15); border-color: #FF3B30; color: #FF3B30; }
-        body.dark .next-btn { color: #000; background: rgba(255,255,255,0.85); backdrop-filter: blur(25px); }
-        body.dark .restart-btn { color: #fff; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
-        body.dark .restart-btn:hover { background: rgba(255,255,255,0.2); }
-        body.dark .solution-box { background: rgba(255,215,0,0.06); border-left: 3px solid #FFD700; color: #8E8E93; }
-        body.dark .solution-label { color: #FFD700; }
-        body.dark .card-label { color: #FFD700; }
-        body.dark .card-body { color: #8E8E93; }
-        body.dark .quiz-q { color: #fff; }
-        body.dark .progress-container { background: #2C2C2E; }
-        body.dark .progress-fill { background: #FFD700; }
-        body.dark .complete-badge { background: rgba(52,199,89,0.15); border: 1px solid #34C759; }
-        body.dark .complete-badge h2 { color: #34C759; }
-        body.dark .complete-badge p { color: #8E8E93; }
+        :root {
+            color-scheme: dark;
+            --bg: #090711;
+            --surface: #14111f;
+            --surface-2: #1c182a;
+            --surface-3: #252036;
+            --purple: #9870ff;
+            --purple-light: #b69aff;
+            --purple-dark: #7045d8;
+            --text: #f5f1ff;
+            --muted: #a49bb8;
+            --border: rgba(183, 153, 255, .13);
+            --green: #55d69a;
+            --red: #ff6d82;
+        }
 
-        body.light { background: #fff; color: #000; }
-        body.light .app-container { position: relative; z-index: 1; }
-        body.light .card { background: rgba(255,255,255,0.9); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
-        body.light .back-btn { background: rgba(255,255,255,0.9); border: 1px solid rgba(0,0,0,0.1); color: #000; }
-        body.light .option { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); border: 1px solid rgba(0,0,0,0.1); color: #000; }
-        body.light .option:hover { background: rgba(255,255,255,0.95); }
-        body.light .option.correct { background: rgba(52,199,89,0.12); border-color: #34C759; color: #1a7a2e; font-weight: 600; }
-        body.light .option.wrong { background: rgba(255,59,48,0.1); border-color: #FF3B30; color: #c0392b; font-weight: 600; }
-        body.light .next-btn { color: #000; background: #FFD700; border: 1px solid #FFD700; box-shadow: 0 4px 20px rgba(255,215,0,0.3); }
-        body.light .restart-btn { color: #000; background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.1); }
-        body.light .restart-btn:hover { background: rgba(0,0,0,0.1); }
-        body.light .solution-box { background: rgba(255,215,0,0.06); border-left: 3px solid #FFD700; color: #333; }
-        body.light .solution-label { color: #B8860B; }
-        body.light .card-label { color: #B8860B; }
-        body.light .card-body { color: #333; }
-        body.light .quiz-q { color: #000; font-weight: 700; }
-        body.light .progress-container { background: rgba(0,0,0,0.08); }
-        body.light .progress-fill { background: #FFD700; }
-        body.light .card-title-top { color: #000; }
-        body.light .complete-badge { background: rgba(52,199,89,0.1); border: 1px solid #34C759; }
-        body.light .complete-badge h2 { color: #34C759; }
-        body.light .complete-badge p { color: #333; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-        .app-container { width: 100%; max-width: 380px; }
-        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-        .back-btn { width: 40px; height: 40px; border-radius: 50%; border: none; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); flex-shrink: 0; }
-        .back-btn:hover { transform: scale(1.1); }
-        .back-btn:active { transform: scale(0.95); }
-        .card-title-top { font-size: 18px; font-weight: 600; flex: 1; }
-        .progress-container { width: 100%; height: 4px; border-radius: 2px; margin-bottom: 24px; overflow: hidden; }
-        .progress-fill { height: 100%; width: 0%; border-radius: 2px; transition: width 0.4s ease; }
-        .card { border-radius: 24px; padding: 28px; transition: opacity 0.4s ease, transform 0.4s ease, background 0.4s ease; }
-        .card.fade-out { opacity: 0; transform: translateY(-20px); }
-        .card.fade-in { animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes slideIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        .card-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
-        .card-title { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 16px; }
-        .card-body { font-size: 15px; line-height: 1.6; margin-bottom: 24px; }
-        .visual { background: #000; border-radius: 20px; padding: 24px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.05); min-height: 140px; overflow: hidden; }
-        .divider { height: 1px; background: rgba(128,128,128,0.2); margin-bottom: 20px; }
-        .quiz-q { font-size: 14px; font-weight: 600; margin-bottom: 14px; }
-        .option { padding: 16px; border-radius: 16px; margin-bottom: 10px; font-size: 15px; cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); border: 1px solid transparent; }
-        .solution-box { margin-top: 16px; padding: 16px; font-size: 14px; line-height: 1.5; opacity: 0; max-height: 0; overflow: hidden; transition: all 0.4s ease; }
-        .solution-box.visible { opacity: 1; max-height: 500px; padding: 16px; }
-        .solution-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-        .next-btn, .restart-btn { width: 100%; padding: 18px; margin-top: 16px; border: none; border-radius: 20px; font-size: 17px; font-weight: 600; cursor: pointer; transition: transform 0.1s, opacity 0.3s; font-family: inherit; }
-        .next-btn { opacity: 0; pointer-events: none; }
-        .next-btn.visible { opacity: 1; pointer-events: auto; }
-        .next-btn:active, .restart-btn:active { transform: scale(0.96); }
-        .next-btn:hover, .restart-btn:hover { transform: translateY(-2px); }
-        .complete-badge { border-radius: 16px; padding: 20px; text-align: center; margin-top: 20px; }
-        .complete-badge h2 { font-size: 20px; margin-bottom: 8px; }
-        .complete-badge p { font-size: 14px; margin-bottom: 8px; }
+        html {
+            min-height: 100%;
+            background: var(--bg);
+            scroll-behavior: smooth;
+        }
 
-        .meter-wrap { display: flex; align-items: center; gap: 16px; }
-        .meter { width: 24px; height: 120px; background: #2C2C2E; border-radius: 12px; position: relative; overflow: hidden; }
-        .meter-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 85%; background: linear-gradient(to top, #34C759 0%, #34C759 55%, #FFD700 55%, #FFD700 75%, #FF3B30 75%, #FF3B30 100%); border-radius: 12px; }
-        .meter-markers { display: flex; flex-direction: column; justify-content: space-between; height: 120px; font-size: 10px; color: #8E8E93; }
-        .meter-markers span.top { color: #FF3B30; font-weight: 600; }
-        .meter-markers span.mid { color: #FFD700; font-weight: 600; }
-        .graph-dual { width: 100%; height: 100px; display: flex; align-items: flex-end; justify-content: space-around; }
-        .graph-col { width: 40%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .graph-bars { width: 100%; display: flex; flex-direction: column-reverse; gap: 2px; }
-        .g-bar { width: 100%; border-radius: 4px; }
-        .graph-name { font-size: 10px; color: #8E8E93; font-weight: 600; }
-        .platform-row { display: flex; gap: 16px; align-items: flex-end; height: 100px; }
-        .plat-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .plat-bar { width: 44px; border-radius: 8px 8px 0 0; }
-        .plat-val { font-size: 10px; color: #FFD700; font-weight: 700; }
-        .plat-name { font-size: 9px; color: #8E8E93; }
-        .timer-badge { background: rgba(255,215,0,0.08); border: 2px solid #FFD700; border-radius: 16px; padding: 14px 28px; font-size: 18px; color: #FFD700; font-weight: 700; }
-        .room-wrap { position: relative; width: 100px; height: 80px; margin: 0 auto; }
-        .room-box { width: 100%; height: 100%; border: 2px solid #8E8E93; border-radius: 8px; }
-        .corner-glow { position: absolute; width: 24px; height: 24px; background: radial-gradient(circle, #FF3B30 0%, transparent 70%); border-radius: 50%; }
-        .corner-glow.tl { top: -12px; left: -12px; }
-        .corner-glow.tr { top: -12px; right: -12px; }
-        .corner-glow.bl { bottom: -12px; left: -12px; }
-        .corner-glow.br { bottom: -12px; right: -12px; }
-        .mode-graph { width: 100%; height: 100px; position: relative; }
-        .mode-line { position: absolute; bottom: 50px; left: 0; right: 0; height: 2px; background: #8E8E93; }
-        .mode-dip { position: absolute; bottom: 20px; left: 35%; width: 30%; height: 30px; border-left: 2px solid #FF3B30; border-right: 2px solid #FF3B30; border-bottom: 2px solid #FF3B30; border-radius: 0 0 15px 15px; }
-        .mode-label { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 10px; color: #FF3B30; white-space: nowrap; }
-        .pink-noise { width: 100%; height: 80px; position: relative; overflow: hidden; }
-        .noise-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 100%; background: linear-gradient(to top, rgba(255,215,0,0.3), transparent); clip-path: polygon(0 70%, 8% 55%, 16% 62%, 24% 48%, 32% 58%, 40% 42%, 48% 52%, 56% 38%, 64% 48%, 72% 35%, 80% 45%, 88% 32%, 96% 40%, 100% 38%, 100% 100%, 0 100%); }
-        .noise-label { position: absolute; top: 8px; left: 8px; font-size: 10px; color: #FFD700; font-weight: 600; }
-        .mono-pill { background: #FFD700; color: #000; padding: 12px 32px; border-radius: 20px; font-size: 14px; font-weight: 700; letter-spacing: 1px; }
-        .ref-play { width: 64px; height: 64px; border: 3px solid #FFD700; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; }
-        .ref-play::before { content: ''; width: 0; height: 0; border-left: 16px solid #FFD700; border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
-        .ref-ring { position: absolute; inset: -8px; border: 2px solid #FFD700; border-radius: 50%; opacity: 0.3; animation: ring-pulse 2s infinite; }
-        @keyframes ring-pulse { 0% { transform: scale(1); opacity: 0.3; } 100% { transform: scale(1.4); opacity: 0; } }
-        .dyn-schema { width: 100%; height: 100px; display: flex; align-items: center; justify-content: center; gap: 20px; }
-        .dyn-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-        .dyn-bar { width: 40px; border-radius: 8px; }
-        .dyn-bar-label { font-size: 10px; color: #8E8E93; font-weight: 600; text-align: center; line-height: 1.3; }
-        .dyn-arrow { font-size: 20px; color: #FFD700; }
-        .phase-wrap { display: flex; flex-direction: column; gap: 16px; width: 100%; }
-        .phase-row { display: flex; align-items: center; gap: 12px; }
-        .phase-label { font-size: 10px; color: #8E8E93; width: 70px; }
-        .phase-sine { flex: 1; height: 30px; }
-        .phase-sine svg { width: 100%; height: 100%; }
-        .silence-wrap { width: 100%; height: 80px; display: flex; align-items: center; }
-        .silence-line { width: 45%; height: 2px; background: #FFD700; }
-        .silence-cut { width: 2px; height: 60px; background: #FF3B30; margin: 0 4px; }
-        .silence-flat { width: 45%; height: 2px; background: #8E8E93; }
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding:
+                max(18px, env(safe-area-inset-top))
+                18px
+                max(30px, env(safe-area-inset-bottom));
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 50% -15%, rgba(119, 73, 220, .22), transparent 55%),
+                radial-gradient(ellipse at 100% 55%, rgba(88, 52, 153, .10), transparent 45%),
+                var(--bg);
+        }
 
-        /* Специфичные для модуля 03 визуалы */
-        .spectrum-compare { width: 100%; height: 100px; position: relative; }
-        .spectrum-line { position: absolute; left: 0; right: 0; height: 2px; }
-        .spectrum-line.ref { bottom: 60px; background: #FFD700; }
-        .spectrum-line.mix { bottom: 40px; background: #007AFF; }
-        .spectrum-label { position: absolute; font-size: 10px; font-weight: 600; }
-        .spectrum-label.ref { bottom: 65px; right: 0; color: #FFD700; }
-        .spectrum-label.mix { bottom: 45px; right: 0; color: #007AFF; }
-        .spectrum-axis { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: #8E8E93; }
-        .spectrum-axis-label { position: absolute; bottom: -15px; font-size: 9px; color: #8E8E93; }
-        .spectrum-axis-label.left { left: 0; }
-        .spectrum-axis-label.right { right: 0; }
+        button {
+            font-family: inherit;
+        }
 
-        .correlometer { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #8E8E93; position: relative; display: flex; align-items: center; justify-content: center; }
-        .correlometer-needle { position: absolute; bottom: 50%; left: 50%; width: 3px; height: 40px; background: #FFD700; transform-origin: bottom center; transform: translateX(-50%) rotate(30deg); border-radius: 2px; }
-        .correlometer-center { width: 8px; height: 8px; background: #FFD700; border-radius: 50%; position: absolute; }
-        .correlometer-label { position: absolute; bottom: -20px; font-size: 10px; color: #8E8E93; }
-        .correlometer-scale { position: absolute; font-size: 9px; color: #8E8E93; }
-        .correlometer-scale.left { left: -15px; top: 50%; }
-        .correlometer-scale.right { right: -15px; top: 50%; }
-        .correlometer-scale.top { top: -15px; left: 50%; transform: translateX(-50%); }
+        .app-container {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+            padding-top: 4px;
+        }
 
-        .ab-switch { display: flex; gap: 12px; align-items: center; }
-        .ab-btn { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; }
-        .ab-btn.a { background: #FFD700; color: #000; }
-        .ab-btn.b { background: #2C2C2E; color: #8E8E93; }
-        .ab-arrow { font-size: 24px; color: #FFD700; }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .back-btn {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: rgba(255,255,255,.045);
+            color: var(--text);
+            font-size: 23px;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .back-btn:active {
+            transform: scale(.94);
+        }
+
+        .header-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .brand-label {
+            color: var(--purple-light);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .card-title-top {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .progress-section {
+            margin-bottom: 23px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--surface-3);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #7147d8, #b69aff);
+            box-shadow: 0 0 14px rgba(152,112,255,.5);
+            transition: width .4s ease;
+        }
+
+        .card {
+            padding: 25px 22px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            background: linear-gradient(145deg, rgba(28,24,42,.98), rgba(17,14,27,.98));
+            box-shadow: 0 18px 55px rgba(0,0,0,.25);
+            transition: opacity .3s ease, transform .3s ease;
+        }
+
+        .card.fade-out {
+            opacity: 0;
+            transform: translateY(-12px);
+        }
+
+        .card.fade-in {
+            animation: slideIn .4s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-label {
+            color: var(--purple-light);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .card-title {
+            color: var(--text);
+            font-size: clamp(23px, 6vw, 29px);
+            font-weight: 800;
+            letter-spacing: -.8px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .card-body {
+            color: #c3bbd2;
+            font-size: 14px;
+            line-height: 1.75;
+            margin-bottom: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .card-body p {
+            margin-bottom: 12px;
+        }
+
+        .card-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-body strong,
+        .card-body b {
+            color: var(--purple-light);
+        }
+
+        .card-body ul,
+        .card-body ol {
+            padding-left: 21px;
+            margin: 12px 0;
+        }
+
+        .card-body li {
+            margin-bottom: 7px;
+        }
+
+        .visual {
+            min-height: 120px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 20px;
+            margin-bottom: 23px;
+            border: 1px solid rgba(183,153,255,.12);
+            border-radius: 19px;
+            background:
+                radial-gradient(ellipse at center, rgba(117,76,196,.16), transparent 75%),
+                #100d19;
+        }
+
+        .visual:empty {
+            display: none;
+        }
+
+        .visual svg {
+            max-width: 100%;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 22px;
+        }
+
+        .quiz-q {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.55;
+            margin-bottom: 15px;
+        }
+
+        #options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            position: relative;
+            padding: 15px 16px;
+            border: 1px solid rgba(183,153,255,.13);
+            border-radius: 15px;
+            background: rgba(255,255,255,.035);
+            color: #c7bfd7;
+            font-size: 13px;
+            line-height: 1.55;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease, color .2s ease;
+            overflow-wrap: anywhere;
+        }
+
+        .option:hover {
+            background: rgba(152,112,255,.09);
+            border-color: rgba(152,112,255,.35);
+        }
+
+        .option:active {
+            transform: scale(.99);
+        }
+
+        .option.correct {
+            color: var(--green);
+            border-color: rgba(85,214,154,.5);
+            background: rgba(85,214,154,.10);
+        }
+
+        .option.wrong {
+            color: var(--red);
+            border-color: rgba(255,109,130,.4);
+            background: rgba(255,109,130,.08);
+        }
+
+        .solution-box {
+            margin-top: 17px;
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            border-left: 3px solid var(--purple);
+            border-radius: 0 13px 13px 0;
+            background: rgba(152,112,255,.07);
+            color: #c8bfd8;
+            font-size: 13px;
+            line-height: 1.7;
+            transition: all .35s ease;
+        }
+
+        .solution-box.visible {
+            max-height: 1000px;
+            padding: 15px;
+            opacity: 1;
+        }
+
+        .solution-label {
+            color: var(--purple-light);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .solution-box strong,
+        .solution-box b {
+            color: var(--purple-light);
+        }
+
+        .next-btn,
+        .restart-btn {
+            width: 100%;
+            min-height: 55px;
+            padding: 16px 20px;
+            margin-top: 17px;
+            border: 0;
+            border-radius: 17px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform .2s ease, opacity .2s ease, box-shadow .2s ease;
+        }
+
+        .next-btn {
+            color: white;
+            background: linear-gradient(110deg, #7045d8, #a17bff);
+            box-shadow: 0 8px 25px rgba(112,69,216,.25);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .next-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .next-btn:active,
+        .restart-btn:active {
+            transform: scale(.98);
+        }
+
+        .next-btn:hover,
+        .restart-btn:hover {
+            box-shadow: 0 10px 30px rgba(112,69,216,.35);
+        }
+
+        .complete-screen {
+            animation: slideIn .4s ease;
+        }
+
+        .complete-badge {
+            padding: 30px 22px;
+            text-align: center;
+            border: 1px solid rgba(85,214,154,.25);
+            border-radius: 24px;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(85,214,154,.12), transparent 70%),
+                var(--surface);
+        }
+
+        .complete-icon {
+            width: 66px;
+            height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 1px solid rgba(85,214,154,.35);
+            border-radius: 22px;
+            background: rgba(85,214,154,.10);
+            color: var(--green);
+        }
+
+        .complete-icon svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .complete-badge h2 {
+            color: var(--green);
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .complete-badge p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .restart-btn {
+            color: white;
+            background: linear-gradient(110deg, #7045d8, #a17bff);
+        }
+
+        .map-btn {
+            width: 100%;
+            min-height: 50px;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: rgba(255,255,255,.04);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .loading-state,
+        .error-state {
+            padding: 45px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .error-state strong {
+            display: block;
+            color: var(--text);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .error-state button {
+            margin-top: 20px;
+            padding: 13px 20px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--surface-2);
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        @media (max-width: 380px) {
+            body {
+                padding-left: 13px;
+                padding-right: 13px;
+            }
+
+            .card {
+                padding: 21px 17px;
+                border-radius: 21px;
+            }
+
+            .card-title {
+                font-size: 23px;
+            }
+
+            .card-body {
+                font-size: 13px;
+            }
+        }
+
+        @media (min-width: 700px) {
+            body {
+                padding-top: max(35px, env(safe-area-inset-top));
+            }
+
+            .app-container {
+                max-width: 540px;
+            }
+
+            .card {
+                padding: 32px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
     </style>
 </head>
+
 <body>
 <div class="app-container">
+
     <div class="card-header">
-        <button class="back-btn" onclick="history.back()">←</button>
-        <div class="card-title-top" id="module-id-display">Модуль</div>
+        <button class="back-btn" id="back-btn" type="button" aria-label="Назад">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5"/>
+                <path d="M12 19l-7-7 7-7"/>
+            </svg>
+        </button>
+
+        <div class="header-info">
+            <div class="brand-label">LABS · LEARNING</div>
+            <div class="card-title-top" id="module-id-display">Загрузка модуля...</div>
+        </div>
     </div>
-    <div class="progress-container"><div class="progress-fill" id="progress"></div></div>
+
+    <div class="progress-section" id="progress-section">
+        <div class="progress-meta">
+            <span id="progress-label">Прогресс обучения</span>
+            <span id="progress-count">0 / 0</span>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+    </div>
+
     <div class="card" id="card">
         <div class="card-label" id="card-label"></div>
         <h1 class="card-title" id="card-title"></h1>
-        <p class="card-body" id="card-body"></p>
+        <div class="card-body" id="card-body"></div>
         <div class="visual" id="visual"></div>
+
         <div class="divider"></div>
+
         <div class="quiz-q" id="quiz-q"></div>
         <div id="options"></div>
+
         <div class="solution-box" id="solution">
-            <div class="solution-label" id="sol-label">Решение</div>
+            <div class="solution-label" id="sol-label">Объяснение</div>
             <div id="solution-text"></div>
         </div>
     </div>
-    <button class="next-btn" id="next-btn">Далее</button>
-    <div id="complete-screen" style="display:none;">
+
+    <button class="next-btn" id="next-btn" type="button">Далее</button>
+
+    <div class="complete-screen" id="complete-screen" style="display:none;">
         <div class="complete-badge">
+            <div class="complete-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6L9 17l-5-5"/>
+                </svg>
+            </div>
+
             <h2 id="comp-title">Модуль пройден</h2>
             <p id="comp-text">Отличная работа!</p>
-            <button class="restart-btn" id="restart-btn">Пройти заново</button>
+
+            <button class="restart-btn" id="restart-btn" type="button">
+                Пройти заново
+            </button>
+
+            <button class="map-btn" id="map-btn" type="button">
+                Вернуться к карте курса
+            </button>
         </div>
     </div>
+
 </div>
 
-<!-- Только registry.js — он сам загрузит нужный data.js -->
+<!-- registry.js самостоятельно подключает data.js нужного модуля -->
 <script src="registry.js"></script>
 
 <script>
-// ===== ОПРЕДЕЛЯЕМ ID МОДУЛЯ ИЗ URL =====
-var moduleId = new URLSearchParams(window.location.search).get('id') || '01';
-var savedTheme = localStorage.getItem('theme') || 'dark';
-document.body.className = savedTheme;
+(function () {
+    'use strict';
 
-var lang = localStorage.getItem('appLang') || 'ru';
-var currentCard = 0;
-var answered = false;
-var cards = [];
-var meta = {};
+    // ID модуля берётся из URL: module.html?id=01
+    var moduleId = new URLSearchParams(window.location.search).get('id') || '01';
 
-// ===== ЗАГРУЖАЕМ НУЖНЫЙ МОДУЛЬ И РЕНДЕРИМ =====
-loadModule(moduleId, function() {
-    meta = getModuleMeta(moduleId, lang);
-    cards = getModuleCards(moduleId, lang);
+    // Язык приложения
+    var lang = localStorage.getItem('appLang') || 'ru';
 
-    if (!meta || !cards || cards.length === 0) {
-        document.body.innerHTML = '<div style="color:#fff;text-align:center;padding:40px;font-family:Inter,sans-serif;">Модуль ' + moduleId + ' не найден.<br>Проверьте файл module' + moduleId + '/data.js</div>';
-        return;
-    }
-
+    // Ключи прогресса и завершения
     var PROGRESS_KEY = 'progress_' + lang + '_' + moduleId;
-    var savedProgress = parseInt(localStorage.getItem(PROGRESS_KEY)) || 0;
+    var COMPLETED_KEY = 'completed_' + lang + '_' + moduleId;
 
-    if (savedProgress > 0 && savedProgress < cards.length) {
-        currentCard = savedProgress;
+    var currentCard = 0;
+    var answered = false;
+    var cards = [];
+    var meta = {};
+    var completionRecorded = false;
+
+    var cardElement = document.getElementById('card');
+    var nextButton = document.getElementById('next-btn');
+    var progressElement = document.getElementById('progress');
+    var progressCount = document.getElementById('progress-count');
+    var optionsContainer = document.getElementById('options');
+
+    // Возврат на карту курса
+    function goToMap() {
+        window.location.href = 'map.html';
     }
 
-    document.getElementById('module-id-display').innerText = meta.moduleName;
-    document.getElementById('next-btn').innerText = meta.nextBtn;
-    document.getElementById('sol-label').innerText = meta.solutionLabel;
-    document.getElementById('comp-title').innerText = meta.completeTitle;
-    document.getElementById('comp-text').innerText = meta.completeText;
+    document.getElementById('back-btn').addEventListener('click', goToMap);
+    document.getElementById('map-btn').addEventListener('click', goToMap);
 
     function saveProgress() {
-        localStorage.setItem(PROGRESS_KEY, currentCard.toString());
+        localStorage.setItem(PROGRESS_KEY, String(currentCard));
     }
 
     function clearProgress() {
         localStorage.removeItem(PROGRESS_KEY);
     }
 
+    function updateProgress() {
+        var percentage = cards.length
+            ? ((currentCard + 1) / cards.length) * 100
+            : 0;
+
+        progressElement.style.width = percentage + '%';
+        progressCount.textContent = Math.min(currentCard + 1, cards.length) + ' / ' + cards.length;
+    }
+
+    function showCompleteScreen() {
+        if (!completionRecorded) {
+            localStorage.setItem(COMPLETED_KEY, '1');
+            clearProgress();
+            completionRecorded = true;
+        }
+
+        cardElement.style.display = 'none';
+        nextButton.style.display = 'none';
+        document.getElementById('progress-section').style.display = 'none';
+        document.getElementById('complete-screen').style.display = 'block';
+    }
+
+    function showError(message) {
+        document.querySelector('.app-container').innerHTML =
+            '<div class="error-state">' +
+                '<strong>Не удалось загрузить модуль</strong>' +
+                '<div>' + message + '</div>' +
+                '<button type="button" onclick="window.location.href=\'map.html\'">Вернуться к карте</button>' +
+            '</div>';
+    }
+
     function renderCard() {
         if (currentCard >= cards.length) {
-            document.getElementById('card').style.display = 'none';
-            document.getElementById('next-btn').style.display = 'none';
-            document.getElementById('progress').parentElement.style.display = 'none';
-            document.getElementById('complete-screen').style.display = 'block';
-            clearProgress();
+            showCompleteScreen();
             return;
         }
 
         var c = cards[currentCard];
         answered = false;
 
-        document.getElementById('card-label').innerText = meta.moduleName + ' · ' + String(currentCard + 1).padStart(2, '0');
-        document.getElementById('card-title').innerText = c.title;
-        document.getElementById('card-body').innerHTML = c.body;
-        document.getElementById('visual').innerHTML = c.visual;
-        document.getElementById('quiz-q').innerText = c.question;
+        cardElement.style.display = 'block';
+        nextButton.style.display = 'block';
 
-        var optContainer = document.getElementById('options');
-        optContainer.innerHTML = '';
-        c.options.forEach(function(o, i) {
-            var d = document.createElement('div');
-            d.className = 'option';
-            d.innerText = o;
-            d.onclick = function() { selectOption(i); };
-            optContainer.appendChild(d);
+        document.getElementById('card-label').innerText =
+            meta.moduleName + ' · ' + String(currentCard + 1).padStart(2, '0');
+
+        document.getElementById('card-title').innerText = c.title || '';
+        document.getElementById('card-body').innerHTML = c.body || '';
+        document.getElementById('visual').innerHTML = c.visual || '';
+        document.getElementById('quiz-q').innerText = c.question || '';
+
+        optionsContainer.innerHTML = '';
+
+        (c.options || []).forEach(function (option, index) {
+            var element = document.createElement('button');
+
+            element.type = 'button';
+            element.className = 'option';
+            element.innerText = option;
+            element.setAttribute('aria-label', option);
+
+            element.addEventListener('click', function () {
+                selectOption(index);
+            });
+
+            optionsContainer.appendChild(element);
         });
 
-        document.getElementById('solution-text').innerHTML = c.solution;
+        document.getElementById('solution-text').innerHTML = c.solution || '';
         document.getElementById('solution').classList.remove('visible');
-        document.getElementById('next-btn').classList.remove('visible');
-        document.getElementById('progress').style.width = ((currentCard + 1) / cards.length * 100) + '%';
 
+        nextButton.classList.remove('visible');
+
+        updateProgress();
         saveProgress();
     }
 
-    function selectOption(idx) {
+    function selectOption(index) {
         if (answered) return;
-        answered = true;
-        var c = cards[currentCard];
 
-        document.querySelectorAll('.option').forEach(function(el, i) {
-            if (i === c.correct) el.classList.add('correct');
-            else if (i === idx) el.classList.add('wrong');
+        answered = true;
+
+        var c = cards[currentCard];
+        var optionElements = optionsContainer.querySelectorAll('.option');
+
+        optionElements.forEach(function (element, i) {
+            element.disabled = true;
+
+            if (i === c.correct) {
+                element.classList.add('correct');
+            } else if (i === index) {
+                element.classList.add('wrong');
+            }
         });
 
-        setTimeout(function() {
+        window.setTimeout(function () {
             document.getElementById('solution').classList.add('visible');
-            document.getElementById('next-btn').classList.add('visible');
-        }, 500);
+            nextButton.classList.add('visible');
+        }, 350);
     }
 
-    document.getElementById('next-btn').onclick = function() {
-        var cardEl = document.getElementById('card');
-        cardEl.classList.add('fade-out');
+    function nextCard() {
+        if (!answered) return;
 
-        setTimeout(function() {
+        cardElement.classList.add('fade-out');
+
+        window.setTimeout(function () {
             currentCard++;
-            renderCard();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            if (currentCard < cards.length) {
-                cardEl.classList.remove('fade-out');
-                cardEl.classList.add('fade-in');
-                setTimeout(function() { cardEl.classList.remove('fade-in'); }, 500);
+            if (currentCard >= cards.length) {
+                showCompleteScreen();
+                return;
             }
-        }, 400);
-    };
 
-    document.getElementById('restart-btn').onclick = function() {
+            renderCard();
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+            cardElement.classList.remove('fade-out');
+            cardElement.classList.add('fade-in');
+
+            window.setTimeout(function () {
+                cardElement.classList.remove('fade-in');
+            }, 450);
+
+        }, 250);
+    }
+
+    function restartModule() {
         currentCard = 0;
-        clearProgress();
-        document.getElementById('complete-screen').style.display = 'none';
-        document.getElementById('card').style.display = 'block';
-        document.getElementById('next-btn').style.display = 'block';
-        document.getElementById('progress').parentElement.style.display = 'block';
-        renderCard();
-    };
+        completionRecorded = false;
 
-    renderCard();
-});
+        clearProgress();
+
+        // Новый проход начинается заново.
+        // Флаг завершения будет обновлён после повторного прохождения.
+        localStorage.removeItem(COMPLETED_KEY);
+
+        document.getElementById('complete-screen').style.display = 'none';
+        document.getElementById('progress-section').style.display = 'block';
+
+        cardElement.style.display = 'block';
+        nextButton.style.display = 'block';
+
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+
+        renderCard();
+    }
+
+    nextButton.addEventListener('click', nextCard);
+    document.getElementById('restart-btn').addEventListener('click', restartModule);
+
+    // Загрузка данных через существующий registry.js
+    if (typeof loadModule !== 'function') {
+        showError('Функция loadModule не найдена. Проверьте подключение registry.js.');
+        return;
+    }
+
+    loadModule(moduleId, function () {
+        try {
+            meta = getModuleMeta(moduleId, lang);
+            cards = getModuleCards(moduleId, lang);
+
+            if (!meta || !Array.isArray(cards) || cards.length === 0) {
+                showError('Модуль ' + moduleId + ' не найден. Проверьте файл data.js.');
+                return;
+            }
+
+            // Заголовки и подписи из метаданных выбранного языка
+            document.getElementById('module-id-display').innerText =
+                meta.moduleName || ('Модуль ' + moduleId);
+
+            nextButton.innerText = meta.nextBtn || 'Далее';
+
+            document.getElementById('sol-label').innerText =
+                meta.solutionLabel || 'Объяснение';
+
+            document.getElementById('comp-title').innerText =
+                meta.completeTitle || 'Модуль пройден';
+
+            document.getElementById('comp-text').innerText =
+                meta.completeText || 'Отличная работа!';
+
+            // Если модуль уже завершён — показываем экран завершения.
+            // Пользователь может начать повторное прохождение.
+            if (localStorage.getItem(COMPLETED_KEY) === '1') {
+                completionRecorded = true;
+                showCompleteScreen();
+                return;
+            }
+
+            // Восстановление сохранённого прогресса
+            var savedProgress = parseInt(localStorage.getItem(PROGRESS_KEY), 10);
+
+            if (!isNaN(savedProgress) && savedProgress > 0 && savedProgress < cards.length) {
+                currentCard = savedProgress;
+            } else {
+                currentCard = 0;
+            }
+
+            renderCard();
+
+        } catch (error) {
+            console.error('Module loading error:', error);
+            showError('Произошла ошибка при обработке данных модуля.');
+        }
+    });
+
+})();
 </script>
 </body>
 </html>
