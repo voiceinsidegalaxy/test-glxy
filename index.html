@@ -1,655 +1,1152 @@
+
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  
-  <link rel="apple-touch-icon" id="faviconApple" href="Lab.png">
-  <link rel="icon" type="image/png" id="faviconIcon" href="Lab.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="VoiceInsideGalaxy">
-  <meta name="application-name" content="VoiceInsideGalaxy">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  
-  <title>VoiceInsideGalaxy</title>
-  
-  <script>
-    document.documentElement.className = localStorage.getItem('theme') || 'dark';
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090711">
+  <title>Labs</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --radius-pill: 999px; --radius-card: 24px; --anim-speed: 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); }
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    
-    html { touch-action: manipulation; }
-    html.dark, html.light { transition: background-color 0.4s ease, color 0.4s ease; }
-    
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; min-height: 100vh; width: 100%; overflow-x: hidden; }
+    :root {
+      --bg: #090711;
+      --surface: #14111e;
+      --surface-2: #1c1729;
+      --surface-3: #251b36;
+      --text: #f7f3ff;
+      --muted: #9c91ae;
+      --accent: #ad82ff;
+      --accent-2: #8050d5;
+      --line: rgba(195,165,255,.13);
+      --radius: 22px;
+    }
 
-    /* ===== ТЁМНАЯ ТЕМА ===== */
-    html.dark { background-color: #000; color: #fff; }
-    html.dark .glass { background: rgba(28,28,30,0.65); backdrop-filter: blur(25px) saturate(150%); -webkit-backdrop-filter: blur(25px) saturate(150%); border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1); }
-    html.dark .glass-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff; }
-    html.dark .glass-btn-primary { background: rgba(255,255,255,0.9); color: #000; border: 1px solid rgba(255,255,255,1); box-shadow: 0 4px 20px rgba(255,255,255,0.15); }
-    html.dark .input-glass { background: rgba(28,28,30,0.65); border: 1px solid rgba(255,255,255,0.12); color: #fff; }
-    html.dark .input-glass::placeholder { color: rgba(255,255,255,0.4); }
-    html.dark .icon-stroke { stroke: #fff; }
-    html.dark .icon-fill { fill: #fff; }
-    html.dark .achievement-icon { background: rgba(255,255,255,0.15); }
-    html.dark .danger-zone { border-top-color: rgba(255,255,255,0.1); }
-    html.dark .danger-btn { background: rgba(255,59,48,0.1); border: 1px solid rgba(255,59,48,0.3); color: #FF3B30; }
-    html.dark .course-card { border: 2px solid rgba(255,215,0,0.6); }
-    html.dark .course-card-text { color: #FFD700; }
-    html.dark .modal-overlay { background: rgba(0,0,0,0.7); }
-    html.dark .modal-content { background: rgba(28,28,30,0.95); border: 1px solid rgba(255,255,255,0.15); }
-    html.dark .modal-btn-primary { background: rgba(255,255,255,0.9); color: #000; }
-    html.dark .modal-btn-secondary { background: rgba(255,255,255,0.1); color: #fff; }
-    html.dark .modal-btn-danger { background: rgba(255,59,48,0.8); color: #fff; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    /* ===== СВЕТЛАЯ ТЕМА ===== */
-    html.light { background-color: #fff; color: #000; }
-    html.light .glass { background: rgba(255,255,255,0.85); backdrop-filter: blur(25px) saturate(150%); -webkit-backdrop-filter: blur(25px) saturate(150%); border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,1); }
-    html.light .glass-btn { background: rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.1); color: #000; }
-    html.light .glass-btn-primary { background: #FFD700; color: #000; border: 1px solid #FFD700; box-shadow: 0 4px 20px rgba(255,215,0,0.3); }
-    html.light .input-glass { background: rgba(255,255,255,0.9); border: 1px solid rgba(0,0,0,0.1); color: #000; }
-    html.light .input-glass::placeholder { color: rgba(0,0,0,0.35); }
-    html.light .icon-stroke { stroke: #000; }
-    html.light .icon-fill { fill: #000; }
-    html.light .achievement-icon { background: rgba(0,0,0,0.06); }
-    html.light .danger-zone { border-top-color: rgba(0,0,0,0.08); }
-    html.light .danger-btn { background: rgba(255,59,48,0.08); border: 1px solid rgba(255,59,48,0.2); color: #D32F2F; }
-    html.light .course-card { border: 2px solid rgba(255,215,0,0.7); }
-    html.light .course-card-text { color: #B8860B; font-weight: 700; }
-    html.light .modal-overlay { background: rgba(0,0,0,0.3); }
-    html.light .modal-content { background: #fff; border: 1px solid rgba(0,0,0,0.1); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
-    html.light .modal-btn-primary { background: #FFD700; color: #000; }
-    html.light .modal-btn-secondary { background: rgba(0,0,0,0.05); color: #000; }
-    html.light .modal-btn-danger { background: rgba(255,59,48,0.15); color: #D32F2F; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(116,65,190,.16), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
 
-    .hidden { display: none !important; }
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
 
-    .app-container { min-height: 100vh; position: relative; z-index: 1; display: flex; flex-direction: column; }
-    .screen { flex: 1; padding: 24px; display: flex; flex-direction: column; position: relative; }
-    .center-content { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 80px; max-width: 400px; margin: 0 auto; width: 100%; }
-    .title { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 0; }
-    .subtitle { font-size: 16px; line-height: 1.5; margin-bottom: 24px; opacity: 0.6; font-weight: 400; }
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
 
-    .course-desc { font-size: 14px; opacity: 0; max-height: 0; overflow: hidden; text-align: center; margin: 0 0 24px 0; transition: all 0.4s ease; line-height: 1.4; }
-    .course-desc.visible { opacity: 0.7; max-height: 60px; margin: 8px 0 24px 0; }
+    .app {
+      width: 100%;
+      max-width: 560px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding-bottom: calc(94px + env(safe-area-inset-bottom));
+    }
 
-    .btn, .choice-btn { position: relative; overflow: hidden; width: 100%; padding: 18px 24px; margin-bottom: 12px; border-radius: var(--radius-pill); font-size: 17px; font-weight: 600; text-align: center; cursor: pointer; transition: all var(--anim-speed); display: flex; align-items: center; justify-content: center; gap: 10px; user-select: none; border: none; font-family: inherit; }
-    .btn:hover, .choice-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
-    .btn:active, .choice-btn:active { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.3; cursor: default; transform: none !important; filter: none !important; }
+    .topbar {
+      height: 72px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-    .input-glass { width: 100%; padding: 20px 24px; border-radius: var(--radius-pill); font-size: 18px; font-weight: 500; text-align: center; outline: none; margin-bottom: 24px; font-family: inherit; transition: all var(--anim-speed); border: none; }
-    .input-glass:focus { transform: scale(1.02); }
+    .brand {
+      font-size: 23px;
+      font-weight: 850;
+      letter-spacing: -1.2px;
+    }
 
-    .top-bar { position: absolute; top: 20px; right: 24px; display: flex; gap: 14px; z-index: 10; }
-    .daw-btn { display: flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; cursor: pointer; transition: all var(--anim-speed); line-height: 1; }
-    .daw-btn:hover { transform: translateY(-2px); }
-    .daw-btn:active { transform: scale(0.95); }
-    .profile-btn { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 24px; padding: 0; cursor: pointer; transition: all var(--anim-speed); }
-    .profile-btn:hover { transform: translateY(-2px); }
-    .profile-btn:active { transform: scale(0.95); }
+    .brand span {
+      color: var(--accent);
+    }
 
-    .course-card { position: relative; overflow: hidden; width: 100%; padding: 22px 24px; margin-bottom: 12px; border-radius: var(--radius-card); text-align: center; cursor: pointer; transition: all var(--anim-speed); }
-    .course-card:hover { transform: translateY(-2px); }
-    .course-card:active { transform: scale(0.98); }
-    .course-card-text { font-size: 18px; font-weight: 600; }
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 750;
+    }
 
-    .scroll-area { flex: 1; overflow-y: auto; padding-bottom: 40px; }
-    .header-row { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; margin-top: 10px; }
-    .back-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; cursor: pointer; transition: all var(--anim-speed); flex-shrink: 0; }
-    .back-btn:hover { transform: scale(1.1); }
-    .header-title { font-size: 24px; font-weight: 700; }
+    .avatar {
+      background: linear-gradient(145deg, #c29aff, #7041c8);
+      color: white;
+      border: 0;
+    }
 
-    .profile-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
-    .avatar { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 32px; flex-shrink: 0; }
-    .profile-info { flex: 1; }
-    .p-name { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
-    .p-lang { font-size: 14px; opacity: 0.6; }
+    main {
+      padding: 18px 20px 30px;
+    }
 
-    .stats-grid { display: flex; gap: 12px; margin-bottom: 24px; }
-    .stat-card { flex: 1; padding: 16px; border-radius: var(--radius-card); display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .stat-val { font-size: 24px; font-weight: 700; }
-    .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.6; }
+    .screen {
+      display: none;
+      animation: appear .25s ease;
+    }
 
-    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
-    .achievements-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-    .achievement { width: calc(25% - 9px); padding: 16px 8px; border-radius: var(--radius-card); display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .ach-icon { width: 24px; height: 24px; border-radius: 12px; opacity: 0.4; }
-    .ach-name { font-size: 10px; line-height: 1.3; opacity: 0.6; text-align: center; }
+    .screen.active {
+      display: block;
+    }
 
-    .settings-list { margin-bottom: 24px; }
-    .setting-item { justify-content: space-between; padding: 16px 20px; margin-bottom: 8px; text-align: left; }
-    .setting-text { font-size: 16px; font-weight: 500; flex: 1; }
-    .chevron { width: 18px; height: 18px; opacity: 0.5; flex-shrink: 0; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    .danger-zone { margin-top: 32px; padding-top: 20px; border-top-width: 1px; border-top-style: solid; }
-    .danger-btn { width: 100%; padding: 16px; border-radius: var(--radius-pill); font-size: 16px; font-weight: 600; cursor: pointer; text-align: center; transition: all var(--anim-speed); border: none; background: transparent; }
-    .danger-btn:hover { transform: translateY(-2px); }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
 
-    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; z-index: 100; }
-    .modal-content { border-radius: 24px; padding: 32px; text-align: center; width: 85%; max-width: 320px; }
-    .modal-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.3px; }
-    .modal-subtitle { font-size: 14px; opacity: 0.7; margin-bottom: 24px; line-height: 1.4; }
-    .modal-buttons { display: flex; flex-direction: column; gap: 10px; }
-    .modal-btn { padding: 16px 20px; border-radius: var(--radius-pill); font-size: 16px; font-weight: 600; cursor: pointer; border: none; transition: all var(--anim-speed); font-family: inherit; width: 100%; }
-    .modal-btn:hover { transform: translateY(-2px); }
-    .modal-btn:active { transform: scale(0.96); }
+    h1 {
+      margin: 10px 0 7px;
+      font-size: clamp(29px, 8vw, 38px);
+      line-height: 1.08;
+      letter-spacing: -1.6px;
+    }
 
-    .svg-icon { width: 24px; height: 24px; display: block; }
-    .svg-sm { width: 22px; height: 22px; }
-    .svg-lg { width: 32px; height: 32px; }
+    h2 {
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: -.7px;
+    }
 
-    /* ===== ЛОГОТИП (превью в профиле) ===== */
-    .logo-preview {
-      width: 40px; height: 40px;
-      border-radius: 10px;
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .section-heading {
+      margin: 30px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-heading h2 {
+      font-size: 17px;
+    }
+
+    .text-button {
+      padding: 5px 0;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Language screen */
+
+    .language-screen {
+      min-height: calc(100vh - 110px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 2px 50px;
+    }
+
+    .language-screen h1 {
+      max-width: 340px;
+      margin-top: 16px;
+      font-size: 38px;
+    }
+
+    .language-list {
+      display: grid;
+      gap: 11px;
+      margin-top: 30px;
+    }
+
+    .language-option {
+      width: 100%;
+      min-height: 66px;
+      padding: 0 19px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+      text-align: left;
+      font-size: 16px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .language-option:active {
+      transform: scale(.98);
+      background: var(--surface-3);
+      border-color: var(--accent);
+    }
+
+    .language-arrow {
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    /* Home */
+
+    .welcome-block {
+      padding: 14px 2px 24px;
+    }
+
+    .course-card {
       position: relative;
       overflow: hidden;
-      flex-shrink: 0;
-      transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-      background: transparent;
-      border: 1.5px solid transparent;
+      padding: 23px;
+      border: 1px solid rgba(174,132,255,.28);
+      border-radius: 25px;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(166,112,255,.25), transparent 48%),
+        linear-gradient(145deg, #251936, #171222 75%);
     }
-    .logo-preview img {
+
+    .course-card::after {
+      content: "";
       position: absolute;
-      inset: 0;
-      width: 100%;
+      width: 170px;
+      height: 170px;
+      right: -80px;
+      bottom: -100px;
+      border-radius: 50%;
+      border: 1px solid rgba(190,155,255,.16);
+      box-shadow:
+        0 0 0 18px rgba(190,155,255,.025),
+        0 0 0 38px rgba(190,155,255,.02);
+      pointer-events: none;
+    }
+
+    .course-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .course-tag {
+      padding: 7px 10px;
+      border: 1px solid rgba(190,155,255,.2);
+      border-radius: 30px;
+      color: #d3baff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+    }
+
+    .module-count {
+      color: #c3b4d7;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .course-card h2 {
+      position: relative;
+      z-index: 1;
+      margin: 27px 0 8px;
+      font-size: 29px;
+      letter-spacing: -1px;
+    }
+
+    .course-description {
+      position: relative;
+      z-index: 1;
+      max-width: 290px;
+      margin: 0;
+      color: #c2b5d3;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .progress-area {
+      position: relative;
+      z-index: 1;
+      margin-top: 25px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      color: #c9bdd9;
+      font-size: 11px;
+    }
+
+    .progress-track {
+      height: 6px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: rgba(255,255,255,.1);
+    }
+
+    .progress-fill {
       height: 100%;
-      object-fit: cover;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #9865ef, #c7a6ff);
+      transition: width .3s ease;
+    }
+
+    .primary-button {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 49px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(110deg, #c19aff, #9d6bed);
+      color: #1b102b;
+      font-size: 13px;
+      font-weight: 850;
+      box-shadow: 0 7px 24px rgba(142,91,221,.16);
+    }
+
+    .primary-button:active {
+      transform: scale(.985);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+
+    .stat-card {
+      min-height: 105px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .stat-number {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .stat-label {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .small-course-card {
+      padding: 17px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .course-symbol {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(185,147,255,.2);
+      border-radius: 15px;
+      background: var(--surface-3);
+      color: #c7a5ff;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .small-course-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .small-course-info strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .small-course-info span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* Other screens */
+
+    .page-heading {
+      padding: 15px 2px 23px;
+    }
+
+    .info-card {
+      padding: 20px;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--surface);
+    }
+
+    .info-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+    }
+
+    .profile-avatar {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #c29aff, #7041c8);
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .profile-name {
+      font-size: 17px;
+      font-weight: 750;
+    }
+
+    .profile-caption {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .settings-list {
+      margin-top: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+    }
+
+    .setting-row {
+      width: 100%;
+      min-height: 58px;
+      padding: 0 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .setting-row:last-child {
+      border-bottom: 0;
+    }
+
+    .setting-value {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Bottom navigation */
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 10;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      max-width: 560px;
+      min-height: 76px;
+      padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      background: rgba(13,10,21,.94);
+      backdrop-filter: blur(20px);
+      transform: translateX(-50%);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 0;
+      background: transparent;
+      color: #82778f;
+      font-size: 10px;
+      font-weight: 650;
+    }
+
+    .nav-icon {
+      width: 25px;
+      height: 25px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: #c5a5ff;
+    }
+
+    .nav-item.active .nav-icon {
+      filter: drop-shadow(0 0 7px rgba(173,130,255,.4));
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (min-width: 700px) {
+      body {
+        padding: 24px 0;
+      }
+
+      .app {
+        min-height: calc(100vh - 48px);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        overflow: hidden;
+        background: rgba(12,9,19,.65);
+      }
+
+      .bottom-nav {
+        bottom: 24px;
+        border: 1px solid var(--line);
+        border-radius: 0 0 27px 27px;
+      }
+
+      .app {
+        padding-bottom: 100px;
+      }
     }
   </style>
 </head>
+
 <body>
+  <div class="app">
 
-  <div class="app-container">
+    <header class="topbar">
+      <div class="brand">Labs<span>.</span></div>
 
-    <div class="screen" id="scr-lang">
-      <div class="center-content">
-        <h1 class="title" style="text-align:center; margin-bottom:32px;">Language</h1>
-        <div class="choice-btn glass" data-lang="ru">Русский</div>
-        <div class="choice-btn glass" data-lang="en">English</div>
-        <div class="choice-btn glass" data-lang="es">Español</div>
-        <div class="choice-btn glass" data-lang="ja">日本語</div>
-        <div class="choice-btn glass" data-lang="ko">한국어</div>
-      </div>
-    </div>
+      <button class="icon-button avatar hidden" id="topAvatar"
+        aria-label="Profile">U</button>
+    </header>
 
-    <div class="screen hidden" id="scr-nick">
-      <div class="center-content">
-        <h1 class="title" id="t-nickTitle"></h1>
-        <p class="subtitle" id="t-nickSub"></p>
-        <input type="text" class="input-glass" id="inp-nick" maxlength="20" autocomplete="off">
-        <button class="btn glass-btn-primary" id="t-nickNext" disabled></button>
-      </div>
-    </div>
+    <main>
 
-    <div class="screen hidden" id="scr-home">
-      <div class="top-bar">
-        <div class="daw-btn glass" id="btn-daw">DAW</div>
-        <div class="profile-btn glass" id="btn-prof">
-          <svg class="svg-icon svg-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="8" r="4" class="icon-fill"/>
-            <path d="M4 20c0-4 3.5-7 8-7s8 3 8 7" class="icon-fill"/>
-          </svg>
-        </div>
-      </div>
-      <div class="center-content">
-        <h1 class="title" id="t-homeTitle"></h1>
-        <div class="course-desc" id="courseDesc"></div>
-        <div class="course-card glass" id="btn-course">
-          <span class="course-card-text" id="t-courseName"></span>
-        </div>
-        <button class="btn glass-btn" id="btn-open-course"></button>
-      </div>
-    </div>
+      <!-- LANGUAGE SELECTION -->
+      <section class="screen" id="languageScreen">
+        <div class="language-screen">
+          <div class="eyebrow">LABS · LEARN · CREATE · GROW</div>
+          <h1>Choose your language</h1>
+          <p class="subtitle">Select the language you want to use in Labs.</p>
 
-    <div class="screen hidden" id="scr-prof">
-      <div class="scroll-area">
-        <div class="header-row">
-          <div class="back-btn glass" id="btn-back">
-            <svg class="svg-icon svg-sm" viewBox="0 0 24 24" fill="none">
-              <path d="M15 18l-6-6 6-6" class="icon-stroke" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <h2 class="header-title" id="t-profTitle"></h2>
-        </div>
-        <div class="profile-header">
-          <div class="avatar glass">
-            <svg class="svg-icon svg-lg" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="8" r="4" class="icon-fill"/>
-              <path d="M4 20c0-4 3.5-7 8-7s8 3 8 7" class="icon-fill"/>
-            </svg>
-          </div>
-          <div class="profile-info">
-            <div class="p-name" id="disp-nick">User</div>
-            <div class="p-lang" id="t-langName"></div>
+          <div class="language-list">
+            <button class="language-option" data-lang="ru">
+              <span>Русский</span><span class="language-arrow">›</span>
+            </button>
+            <button class="language-option" data-lang="en">
+              <span>English</span><span class="language-arrow">›</span>
+            </button>
+            <button class="language-option" data-lang="es">
+              <span>Español</span><span class="language-arrow">›</span>
+            </button>
+            <button class="language-option" data-lang="ja">
+              <span>日本語</span><span class="language-arrow">›</span>
+            </button>
+            <button class="language-option" data-lang="ko">
+              <span>한국어</span><span class="language-arrow">›</span>
+            </button>
           </div>
         </div>
-        <div class="stats-grid">
-          <div class="stat-card glass"><div class="stat-val">0</div><div class="stat-lbl" id="t-statMod"></div></div>
-          <div class="stat-card glass"><div class="stat-val">0</div><div class="stat-lbl" id="t-statCard"></div></div>
-          <div class="stat-card glass"><div class="stat-val">0</div><div class="stat-lbl" id="t-statStreak"></div></div>
+      </section>
+
+      <!-- HOME -->
+      <section class="screen" id="homeScreen">
+        <div class="welcome-block">
+          <div class="eyebrow" data-i18n="space">YOUR LEARNING SPACE</div>
+          <h1 id="welcomeTitle">Welcome back</h1>
+          <p class="subtitle" data-i18n="welcomeSubtitle">
+            Continue where you left off.
+          </p>
         </div>
-        <h3 class="section-title" id="t-achTitle"></h3>
-        <div class="achievements-grid">
-          <div class="achievement glass"><div class="ach-icon"></div><div class="ach-name" id="t-ach1"></div></div>
-          <div class="achievement glass"><div class="ach-icon"></div><div class="ach-name" id="t-ach2"></div></div>
-          <div class="achievement glass"><div class="ach-icon"></div><div class="ach-name" id="t-ach3"></div></div>
-          <div class="achievement glass"><div class="ach-icon"></div><div class="ach-name" id="t-ach4"></div></div>
-        </div>
-        <h3 class="section-title" id="t-setTitle"></h3>
-        <div class="settings-list">
-          <div class="btn setting-item glass" id="btn-lang">
-            <span class="setting-text" id="t-setLang"></span>
-            <svg class="svg-icon svg-sm chevron" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" class="icon-stroke" stroke-width="2" stroke-linecap="round"/></svg>
-          </div>
-          <div class="btn setting-item glass" id="btn-theme">
-            <span class="setting-text" id="t-setTheme"></span>
-            <svg class="svg-icon svg-sm chevron" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" class="icon-stroke" stroke-width="2" stroke-linecap="round"/></svg>
+
+        <div class="course-card">
+          <div class="course-top">
+            <span class="course-tag" data-i18n="featured">FEATURED COURSE</span>
+            <span class="module-count">52 <span data-i18n="modules">MODULES</span></span>
           </div>
 
-          <!-- ===== ЛОГОТИП ===== -->
-          <div class="btn setting-item glass" id="btn-logo">
-            <span class="setting-text" id="t-setLogo">Логотип</span>
-            <div class="logo-preview" id="logoPreview">
-              <img src="Lab.png" alt="Logo" id="logoPreviewImg">
+          <h2 data-i18n="courseTitle">Vocal Mixing</h2>
+          <p class="course-description" data-i18n="courseDescription">
+            From sound fundamentals to a finished mix.
+          </p>
+
+          <div class="progress-area">
+            <div class="progress-label">
+              <span data-i18n="yourProgress">Your progress</span>
+              <span id="progressPercent">0%</span>
             </div>
-            <svg class="svg-icon svg-sm chevron" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" class="icon-stroke" stroke-width="2" stroke-linecap="round"/></svg>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
           </div>
 
+          <button class="primary-button" id="continueButton">
+            Continue learning
+          </button>
         </div>
-        <div class="danger-zone">
-          <button class="danger-btn" id="btn-logout"></button>
+
+        <div class="section-heading">
+          <h2 data-i18n="overview">Overview</h2>
         </div>
-      </div>
-    </div>
 
-  </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">52</div>
+            <div class="stat-label" data-i18n="totalModules">Total modules</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">01</div>
+            <div class="stat-label" data-i18n="activeCourses">Active course</div>
+          </div>
+        </div>
 
-  <div class="modal-overlay hidden" id="modal-lang">
-    <div class="modal-content">
-      <div class="modal-title" id="modal-lang-title"></div>
-      <div class="modal-buttons" id="modal-lang-buttons"></div>
-    </div>
-  </div>
+        <div class="section-heading">
+          <h2 data-i18n="yourCourse">Your course</h2>
+          <button class="text-button" id="allCoursesButton" data-i18n="viewAll">
+            View all
+          </button>
+        </div>
 
-  <div class="modal-overlay hidden" id="modal-daw">
-    <div class="modal-content">
-      <div class="modal-title" id="modal-daw-title"></div>
-      <div class="modal-buttons" id="modal-daw-buttons"></div>
-    </div>
-  </div>
+        <div class="small-course-card" id="courseShortcut">
+          <div class="course-symbol">L</div>
+          <div class="small-course-info">
+            <strong data-i18n="courseTitle">Vocal Mixing</strong>
+            <span>52 <span data-i18n="modulesLower">modules</span></span>
+          </div>
+          <span class="language-arrow">›</span>
+        </div>
+      </section>
 
-  <div class="modal-overlay hidden" id="modal-logo">
-    <div class="modal-content">
-      <div class="modal-title" id="modal-logo-title"></div>
-      <div class="modal-buttons" id="modal-logo-buttons"></div>
-    </div>
-  </div>
+      <!-- COURSES -->
+      <section class="screen" id="coursesScreen">
+        <div class="page-heading">
+          <div class="eyebrow">LABS</div>
+          <h1 data-i18n="coursesTitle">Courses</h1>
+          <p class="subtitle" data-i18n="coursesSubtitle">
+            Explore your learning path.
+          </p>
+        </div>
 
-  <div class="modal-overlay hidden" id="modal-logout">
-    <div class="modal-content">
-      <div class="modal-title" id="modal-logout-title"></div>
-      <div class="modal-buttons" id="modal-logout-buttons"></div>
-    </div>
+        <div class="course-card">
+          <div class="course-top">
+            <span class="course-tag" data-i18n="featured">FEATURED COURSE</span>
+            <span class="module-count">52 <span data-i18n="modules">MODULES</span></span>
+          </div>
+          <h2 data-i18n="courseTitle">Vocal Mixing</h2>
+          <p class="course-description" data-i18n="courseDescription">
+            From sound fundamentals to a finished mix.
+          </p>
+          <button class="primary-button" id="coursesOpenButton">
+            Continue learning
+          </button>
+        </div>
+
+        <div class="info-card">
+          <div class="eyebrow" data-i18n="moreCourses">MORE COURSES</div>
+          <h2 style="margin-top:10px" data-i18n="comingSoon">Coming soon</h2>
+          <p data-i18n="comingSoonDescription">
+            New learning paths will appear here.
+          </p>
+        </div>
+      </section>
+
+      <!-- ACTIVITY -->
+      <section class="screen" id="activityScreen">
+        <div class="page-heading">
+          <div class="eyebrow">LABS</div>
+          <h1 data-i18n="activityTitle">Activity</h1>
+          <p class="subtitle" data-i18n="activitySubtitle">
+            Your learning progress in one place.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="activityCompleted">0</div>
+            <div class="stat-label" data-i18n="completedModules">Completed modules</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">52</div>
+            <div class="stat-label" data-i18n="totalModules">Total modules</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="eyebrow" data-i18n="learningStatus">LEARNING STATUS</div>
+          <h2 style="margin-top:10px" id="activityPercent">0%</h2>
+          <p data-i18n="activityDescription">
+            Keep learning to make progress.
+          </p>
+          <div class="progress-track" style="margin-top:18px">
+            <div class="progress-fill" id="activityProgressFill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="screen" id="profileScreen">
+        <div class="page-heading">
+          <div class="eyebrow">LABS</div>
+          <h1 data-i18n="profileTitle">Profile</h1>
+          <p class="subtitle" data-i18n="profileSubtitle">
+            Your personal learning space.
+          </p>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-avatar" id="profileAvatar">U</div>
+          <div>
+            <div class="profile-name" id="profileName">User</div>
+            <div class="profile-caption" data-i18n="labsMember">Labs member</div>
+          </div>
+        </div>
+
+        <div class="settings-list">
+          <button class="setting-row" id="editNameButton">
+            <span data-i18n="editName">Edit nickname</span>
+            <span class="setting-value">›</span>
+          </button>
+          <button class="setting-row" id="languageButton">
+            <span data-i18n="language">Language</span>
+            <span class="setting-value" id="currentLanguage">English</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav hidden" id="bottomNav">
+      <button class="nav-item active" data-screen="homeScreen">
+        <span class="nav-icon">⌂</span>
+        <span data-i18n="navHome">Home</span>
+      </button>
+
+      <button class="nav-item" data-screen="coursesScreen">
+        <span class="nav-icon">▤</span>
+        <span data-i18n="navCourses">Courses</span>
+      </button>
+
+      <button class="nav-item" data-screen="activityScreen">
+        <span class="nav-icon">◷</span>
+        <span data-i18n="navActivity">Activity</span>
+      </button>
+
+      <button class="nav-item" data-screen="profileScreen">
+        <span class="nav-icon">○</span>
+        <span data-i18n="navProfile">Profile</span>
+      </button>
+    </nav>
+
   </div>
 
   <script>
-    var T = {
-      ru: {
-        nickTitle: "Как тебя зовут?", nickSub: "Это имя будет в профиле", nickPh: "Никнейм", nickNext: "Продолжить",
-        homeTitle: "Выбери курс", courseName: "Сведение Вокала", courseDesc: "52 модуля от физики звука до сдачи проекта", courseAct: "Открыть карту курса",
-        soon: "Скоро", profTitle: "Профиль", langName: "Русский",
-        statMod: "Модулей", statCard: "Карточек", statStreak: "Дней подряд",
-        achTitle: "Достижения", setTitle: "Настройки", setLang: "Язык", setTheme: "Тема", setLogo: "Логотип",
-        themeDark: "Тёмная", themeLight: "Светлая", logout: "Сменить аккаунт",
-        ach1: "Первый шаг", ach2: "Без ошибок", ach3: "Марафонец", ach4: "Исследователь",
-        confirmOut: "Сменить аккаунт? Прогресс будет удален.",
-        langModalTitle: "Выберите язык",
-        logoModalTitle: "Стиль логотипа",
-        logoMin: "Минимализм", logoGlass: "Жидкое стекло",
-        cancel: "Отмена", ok: "OK"
-      },
+    const translations = {
       en: {
-        nickTitle: "What's your name?", nickSub: "This name appears in profile", nickPh: "Nickname", nickNext: "Continue",
-        homeTitle: "Choose a course", courseName: "Vocal Mixing", courseDesc: "52 modules from physics to delivery", courseAct: "Open course map",
-        soon: "Coming soon", profTitle: "Profile", langName: "English",
-        statMod: "Modules", statCard: "Cards", statStreak: "Streak",
-        achTitle: "Achievements", setTitle: "Settings", setLang: "Language", setTheme: "Theme", setLogo: "Logo",
-        themeDark: "Dark", themeLight: "Light", logout: "Change account",
-        ach1: "First step", ach2: "Flawless", ach3: "Marathoner", ach4: "Explorer",
-        confirmOut: "Change account? Progress will be lost.",
-        langModalTitle: "Select language",
-        logoModalTitle: "Logo style",
-        logoMin: "Minimal", logoGlass: "Liquid glass",
-        cancel: "Cancel", ok: "OK"
+        space: "YOUR LEARNING SPACE",
+        welcome: "Welcome back",
+        welcomeSubtitle: "Continue where you left off.",
+        featured: "FEATURED COURSE",
+        modules: "MODULES",
+        modulesLower: "modules",
+        courseTitle: "Vocal Mixing",
+        courseDescription: "From sound fundamentals to a finished mix.",
+        yourProgress: "Your progress",
+        continue: "Continue learning",
+        overview: "Overview",
+        totalModules: "Total modules",
+        activeCourses: "Active course",
+        yourCourse: "Your course",
+        viewAll: "View all",
+        coursesTitle: "Courses",
+        coursesSubtitle: "Explore your learning path.",
+        moreCourses: "MORE COURSES",
+        comingSoon: "Coming soon",
+        comingSoonDescription: "New learning paths will appear here.",
+        activityTitle: "Activity",
+        activitySubtitle: "Your learning progress in one place.",
+        completedModules: "Completed modules",
+        learningStatus: "LEARNING STATUS",
+        activityDescription: "Keep learning to make progress.",
+        profileTitle: "Profile",
+        profileSubtitle: "Your personal learning space.",
+        labsMember: "Labs member",
+        editName: "Edit nickname",
+        language: "Language",
+        navHome: "Home",
+        navCourses: "Courses",
+        navActivity: "Activity",
+        navProfile: "Profile",
+        changeName: "Enter your nickname:",
+        user: "User"
       },
+
+      ru: {
+        space: "ТВОЁ ПРОСТРАНСТВО ОБУЧЕНИЯ",
+        welcome: "С возвращением",
+        welcomeSubtitle: "Продолжай с того места, где остановился.",
+        featured: "РЕКОМЕНДУЕМЫЙ КУРС",
+        modules: "МОДУЛЕЙ",
+        modulesLower: "модулей",
+        courseTitle: "Сведение вокала",
+        courseDescription: "От основ звука до готового микса.",
+        yourProgress: "Твой прогресс",
+        continue: "Продолжить обучение",
+        overview: "Обзор",
+        totalModules: "Всего модулей",
+        activeCourses: "Активный курс",
+        yourCourse: "Твой курс",
+        viewAll: "Все курсы",
+        coursesTitle: "Курсы",
+        coursesSubtitle: "Выбери свой путь обучения.",
+        moreCourses: "ДРУГИЕ КУРСЫ",
+        comingSoon: "Скоро появятся",
+        comingSoonDescription: "Здесь будут доступны новые направления обучения.",
+        activityTitle: "Активность",
+        activitySubtitle: "Весь твой прогресс в одном месте.",
+        completedModules: "Пройдено модулей",
+        learningStatus: "СТАТУС ОБУЧЕНИЯ",
+        activityDescription: "Продолжай учиться и двигайся вперёд.",
+        profileTitle: "Профиль",
+        profileSubtitle: "Твоё личное пространство обучения.",
+        labsMember: "Участник Labs",
+        editName: "Изменить никнейм",
+        language: "Язык",
+        navHome: "Главная",
+        navCourses: "Курсы",
+        navActivity: "Активность",
+        navProfile: "Профиль",
+        changeName: "Введи свой никнейм:",
+        user: "Пользователь"
+      },
+
       es: {
-        nickTitle: "¿Tu nombre?", nickSub: "Aparecerá en el perfil", nickPh: "Apodo", nickNext: "Continuar",
-        homeTitle: "Elige un curso", courseName: "Mezcla de Voz", courseDesc: "52 módulos de física a entrega", courseAct: "Abrir mapa",
-        soon: "Próximamente", profTitle: "Perfil", langName: "Español",
-        statMod: "Módulos", statCard: "Tarjetas", statStreak: "Racha",
-        achTitle: "Logros", setTitle: "Ajustes", setLang: "Idioma", setTheme: "Tema", setLogo: "Logo",
-        themeDark: "Oscuro", themeLight: "Claro", logout: "Cambiar cuenta",
-        ach1: "Primer paso", ach2: "Perfecto", ach3: "Maratón", ach4: "Explorador",
-        confirmOut: "¿Cambiar cuenta? Se perderá el progreso.",
-        langModalTitle: "Seleccionar idioma",
-        logoModalTitle: "Estilo del logo",
-        logoMin: "Minimalista", logoGlass: "Cristal líquido",
-        cancel: "Cancelar", ok: "OK"
+        space: "TU ESPACIO DE APRENDIZAJE",
+        welcome: "Bienvenido de nuevo",
+        welcomeSubtitle: "Continúa donde lo dejaste.",
+        featured: "CURSO DESTACADO",
+        modules: "MÓDULOS",
+        modulesLower: "módulos",
+        courseTitle: "Mezcla de voces",
+        courseDescription: "Desde los fundamentos del sonido hasta una mezcla terminada.",
+        yourProgress: "Tu progreso",
+        continue: "Continuar aprendiendo",
+        overview: "Resumen",
+        totalModules: "Módulos totales",
+        activeCourses: "Curso activo",
+        yourCourse: "Tu curso",
+        viewAll: "Ver todos",
+        coursesTitle: "Cursos",
+        coursesSubtitle: "Explora tu camino de aprendizaje.",
+        moreCourses: "MÁS CURSOS",
+        comingSoon: "Próximamente",
+        comingSoonDescription: "Aquí aparecerán nuevos cursos.",
+        activityTitle: "Actividad",
+        activitySubtitle: "Tu progreso de aprendizaje en un solo lugar.",
+        completedModules: "Módulos completados",
+        learningStatus: "ESTADO DE APRENDIZAJE",
+        activityDescription: "Sigue aprendiendo para avanzar.",
+        profileTitle: "Perfil",
+        profileSubtitle: "Tu espacio personal de aprendizaje.",
+        labsMember: "Miembro de Labs",
+        editName: "Editar apodo",
+        language: "Idioma",
+        navHome: "Inicio",
+        navCourses: "Cursos",
+        navActivity: "Actividad",
+        navProfile: "Perfil",
+        changeName: "Introduce tu apodo:",
+        user: "Usuario"
       },
+
       ja: {
-        nickTitle: "お名前は？", nickSub: "プロフィールに表示されます", nickPh: "ニックネーム", nickNext: "続ける",
-        homeTitle: "コース選択", courseName: "ボーカルミキシング", courseDesc: "物理から納品まで52モジュール", courseAct: "マップを開く",
-        soon: "近日公開", profTitle: "プロフィール", langName: "日本語",
-        statMod: "モジュール", statCard: "カード", statStreak: "連続日数",
-        achTitle: "実績", setTitle: "設定", setLang: "言語", setTheme: "テーマ", setLogo: "ロゴ",
-        themeDark: "ダーク", themeLight: "ライト", logout: "アカウント変更",
-        ach1: "最初の一歩", ach2: "完璧", ach3: "マラソン", ach4: "探検家",
-        confirmOut: "アカウントを変更しますか？進捗は消えます。",
-        langModalTitle: "言語を選択",
-        logoModalTitle: "ロゴスタイル",
-        logoMin: "ミニマル", logoGlass: "リキッドグラス",
-        cancel: "キャンセル", ok: "OK"
+        space: "あなたの学習スペース",
+        welcome: "おかえりなさい",
+        welcomeSubtitle: "前回の続きから学習しましょう。",
+        featured: "おすすめコース",
+        modules: "モジュール",
+        modulesLower: "モジュール",
+        courseTitle: "ボーカルミキシング",
+        courseDescription: "音の基礎から完成したミックスまで学べます。",
+        yourProgress: "学習の進捗",
+        continue: "学習を続ける",
+        overview: "概要",
+        totalModules: "全モジュール数",
+        activeCourses: "受講中のコース",
+        yourCourse: "あなたのコース",
+        viewAll: "すべて見る",
+        coursesTitle: "コース",
+        coursesSubtitle: "学習コースを見つけましょう。",
+        moreCourses: "その他のコース",
+        comingSoon: "近日公開",
+        comingSoonDescription: "新しいコースがここに追加されます。",
+        activityTitle: "アクティビティ",
+        activitySubtitle: "学習の進捗をまとめて確認できます。",
+        completedModules: "完了したモジュール",
+        learningStatus: "学習状況",
+        activityDescription: "学習を続けて進歩しましょう。",
+        profileTitle: "プロフィール",
+        profileSubtitle: "あなた専用の学習スペース。",
+        labsMember: "Labs メンバー",
+        editName: "ニックネームを変更",
+        language: "言語",
+        navHome: "ホーム",
+        navCourses: "コース",
+        navActivity: "履歴",
+        navProfile: "プロフィール",
+        changeName: "ニックネームを入力してください:",
+        user: "ユーザー"
       },
+
       ko: {
-        nickTitle: "이름이 뭐예요?", nickSub: "프로필에 표시됩니다", nickPh: "닉네임", nickNext: "계속하기",
-        homeTitle: "코스 선택", courseName: "보컬 믹싱", courseDesc: "물리학부터 완료까지 52개 모듈", courseAct: "맵 열기",
-        soon: "곧 출시", profTitle: "프로필", langName: "한국어",
-        statMod: "모듈", statCard: "카드", statStreak: "연속일수",
-        achTitle: "업적", setTitle: "설정", setLang: "언어", setTheme: "테마", setLogo: "로고",
-        themeDark: "다크", themeLight: "라이트", logout: "계정 변경",
-        ach1: "첫 걸음", ach2: "완벽", ach3: "마라톤", ach4: "탐험가",
-        confirmOut: "계정을 변경하시겠습니까? 진행 상황이 삭제됩니다.",
-        langModalTitle: "언어 선택",
-        logoModalTitle: "로고 스타일",
-        logoMin: "미니멀", logoGlass: "리퀴드 글라스",
-        cancel: "취소", ok: "확인"
+        space: "나만의 학습 공간",
+        welcome: "다시 오신 것을 환영합니다",
+        welcomeSubtitle: "이어서 학습을 진행해 보세요.",
+        featured: "추천 강좌",
+        modules: "개 모듈",
+        modulesLower: "개 모듈",
+        courseTitle: "보컬 믹싱",
+        courseDescription: "사운드 기초부터 완성된 믹스까지 배워보세요.",
+        yourProgress: "학습 진행률",
+        continue: "학습 계속하기",
+        overview: "개요",
+        totalModules: "전체 모듈",
+        activeCourses: "수강 중인 강좌",
+        yourCourse: "내 강좌",
+        viewAll: "모두 보기",
+        coursesTitle: "강좌",
+        coursesSubtitle: "나에게 맞는 학습 과정을 찾아보세요.",
+        moreCourses: "다른 강좌",
+        comingSoon: "준비 중",
+        comingSoonDescription: "새로운 학습 과정이 여기에 추가됩니다.",
+        activityTitle: "활동",
+        activitySubtitle: "학습 진행 상황을 한곳에서 확인하세요.",
+        completedModules: "완료한 모듈",
+        learningStatus: "학습 상태",
+        activityDescription: "계속 학습하며 실력을 키워보세요.",
+        profileTitle: "프로필",
+        profileSubtitle: "나만의 학습 공간입니다.",
+        labsMember: "Labs 회원",
+        editName: "닉네임 변경",
+        language: "언어",
+        navHome: "홈",
+        navCourses: "강좌",
+        navActivity: "활동",
+        navProfile: "프로필",
+        changeName: "닉네임을 입력하세요:",
+        user: "사용자"
       }
     };
 
-    var S = {
-      scr: 'lang',
-      lang: null,
-      nick: '',
-      nickInp: '',
-      theme: localStorage.getItem('theme') || 'dark',
-      courseOpen: false,
-      logoGlass: localStorage.getItem('logoGlass') === '1'
+    const languageNames = {
+      en: "English",
+      ru: "Русский",
+      es: "Español",
+      ja: "日本語",
+      ko: "한국어"
     };
 
-    var $ = function(id) { return document.getElementById(id); };
+    const languageScreen = document.getElementById("languageScreen");
+    const topAvatar = document.getElementById("topAvatar");
+    const bottomNav = document.getElementById("bottomNav");
 
-    var textMap = [
-      ['t-nickTitle','nickTitle'],['t-nickSub','nickSub'],['t-nickNext','nickNext'],
-      ['t-homeTitle','homeTitle'],['t-courseName','courseName'],['btn-open-course','courseAct'],
-      ['t-profTitle','profTitle'],['t-langName','langName'],
-      ['t-statMod','statMod'],['t-statCard','statCard'],['t-statStreak','statStreak'],
-      ['t-achTitle','achTitle'],['t-setTitle','setTitle'],['t-setLang','setLang'],
-      ['t-setTheme','setTheme'],['t-setLogo','setLogo'],['btn-logout','logout'],['t-ach1','ach1'],
-      ['t-ach2','ach2'],['t-ach3','ach3'],['t-ach4','ach4']
-    ];
+    let currentLang = localStorage.getItem("appLang");
+    let nickname = localStorage.getItem("appNick") || "User";
 
-    function copyProgress(oldLang, newLang) {
-      if (oldLang === newLang) return;
-      var oldKey = 'module01_progress_' + oldLang;
-      var newKey = 'module01_progress_' + newLang;
-      var oldProgress = localStorage.getItem(oldKey);
-      if (oldProgress !== null) {
-        localStorage.setItem(newKey, oldProgress);
-      }
-    }
+    function getCompletedModules() {
+      let completed = 0;
 
-    function showLangModal() {
-      var t = T[S.lang] || T.ru;
-      $('modal-lang-title').textContent = t.langModalTitle;
-      var buttons = $('modal-lang-buttons');
-      buttons.innerHTML = '';
+      for (let i = 1; i <= 52; i++) {
+        const id = String(i).padStart(2, "0");
+        const key = `progress_${currentLang}_${id}`;
+        const value = localStorage.getItem(key);
 
-      var langs = [
-        { code: 'ru', label: 'Русский' },
-        { code: 'en', label: 'English' },
-        { code: 'es', label: 'Español' },
-        { code: 'ja', label: '日本語' },
-        { code: 'ko', label: '한국어' }
-      ];
-
-      for (var i = 0; i < langs.length; i++) {
-        (function(langCode, langLabel) {
-          var btn = document.createElement('button');
-          btn.className = 'modal-btn modal-btn-primary';
-          btn.textContent = langLabel;
-          if (S.lang === langCode) {
-            btn.style.opacity = '0.5';
-            btn.style.pointerEvents = 'none';
-          }
-          btn.onclick = function() {
-            var oldLang = S.lang;
-            S.lang = langCode;
-            localStorage.setItem('appLang', S.lang);
-            copyProgress(oldLang, S.lang);
-            hideAllModals();
-            render();
-          };
-          buttons.appendChild(btn);
-        })(langs[i].code, langs[i].label);
-      }
-
-      var btnCancel = document.createElement('button');
-      btnCancel.className = 'modal-btn modal-btn-secondary';
-      btnCancel.textContent = t.cancel;
-      btnCancel.onclick = hideAllModals;
-      buttons.appendChild(btnCancel);
-
-      $('modal-lang').classList.remove('hidden');
-    }
-
-    function showDawModal() {
-      var t = T[S.lang] || T.ru;
-      $('modal-daw-title').textContent = t.soon;
-      var buttons = $('modal-daw-buttons');
-      buttons.innerHTML = '';
-
-      var btn = document.createElement('button');
-      btn.className = 'modal-btn modal-btn-primary';
-      btn.textContent = t.ok;
-      btn.onclick = hideAllModals;
-      buttons.appendChild(btn);
-
-      $('modal-daw').classList.remove('hidden');
-    }
-
-    // ===== МОДАЛКА ЛОГОТИПА =====
-    function showLogoModal() {
-      var t = T[S.lang] || T.ru;
-      $('modal-logo-title').textContent = t.logoModalTitle;
-      var buttons = $('modal-logo-buttons');
-      buttons.innerHTML = '';
-
-      var opts = [
-        { val: false, label: t.logoMin },
-        { val: true,  label: t.logoGlass }
-      ];
-
-      for (var i = 0; i < opts.length; i++) {
-        (function(glassVal, label) {
-          var btn = document.createElement('button');
-          btn.className = 'modal-btn modal-btn-primary';
-          btn.textContent = label;
-          if (S.logoGlass === glassVal) {
-            btn.style.opacity = '0.5';
-            btn.style.pointerEvents = 'none';
-          }
-          btn.onclick = function() {
-            S.logoGlass = glassVal;
-            localStorage.setItem('logoGlass', glassVal ? '1' : '0');
-            hideAllModals();
-            render();
-          };
-          buttons.appendChild(btn);
-        })(opts[i].val, opts[i].label);
-      }
-
-      var btnCancel = document.createElement('button');
-      btnCancel.className = 'modal-btn modal-btn-secondary';
-      btnCancel.textContent = t.cancel;
-      btnCancel.onclick = hideAllModals;
-      buttons.appendChild(btnCancel);
-
-      $('modal-logo').classList.remove('hidden');
-    }
-
-    function showLogoutModal() {
-      var t = T[S.lang] || T.ru;
-      $('modal-logout-title').textContent = t.confirmOut;
-      var buttons = $('modal-logout-buttons');
-      buttons.innerHTML = '';
-
-      var btnCancel = document.createElement('button');
-      btnCancel.className = 'modal-btn modal-btn-secondary';
-      btnCancel.textContent = t.cancel;
-      btnCancel.onclick = hideAllModals;
-
-      var btnOk = document.createElement('button');
-      btnOk.className = 'modal-btn modal-btn-danger';
-      btnOk.textContent = t.ok;
-      btnOk.onclick = function() {
-        S.lang = null;
-        S.nick = '';
-        S.nickInp = '';
-        S.courseOpen = false;
-        localStorage.removeItem('appLang');
-        localStorage.removeItem('appNick');
-        hideAllModals();
-        go('lang');
-      };
-
-      buttons.appendChild(btnCancel);
-      buttons.appendChild(btnOk);
-      $('modal-logout').classList.remove('hidden');
-    }
-
-    function hideAllModals() {
-      $('modal-lang').classList.add('hidden');
-      $('modal-daw').classList.add('hidden');
-      $('modal-logo').classList.add('hidden');
-      $('modal-logout').classList.add('hidden');
-    }
-
-    function render() {
-      var screens = ['lang','nick','home','prof'];
-      for (var i = 0; i < screens.length; i++) {
-        var el = $('scr-' + screens[i]);
-        if (S.scr === screens[i]) {
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
+        if (value && value !== "0" && value !== "false") {
+          completed++;
         }
       }
 
-      var t = T[S.lang] || T.ru;
-      for (var i = 0; i < textMap.length; i++) {
-        var el = $(textMap[i][0]);
-        if (el) el.textContent = t[textMap[i][1]];
-      }
-
-      $('inp-nick').placeholder = t.nickPh;
-      $('disp-nick').textContent = S.nick || 'User';
-
-      var desc = $('courseDesc');
-      desc.textContent = t.courseDesc;
-      if (S.courseOpen) {
-        desc.classList.add('visible');
-      } else {
-        desc.classList.remove('visible');
-      }
-
-      document.documentElement.className = S.theme;
-      $('t-setTheme').textContent = S.theme === 'dark' ? t.themeDark : t.themeLight;
-
-      // ===== ЛОГОТИП: превью =====
-      var img = $('logoPreviewImg');
-      if (img) {
-        img.src = S.logoGlass ? 'labglass.png' : 'Lab.png';
-      }
-
-      // ===== ЛОГОТИП: favicon =====
-      var favIcon = $('faviconIcon');
-      var favApple = $('faviconApple');
-      if (favIcon && favApple) {
-        var favFile = S.logoGlass ? 'labglass.png' : 'Lab.png';
-        favIcon.href = favFile;
-        favApple.href = favFile;
-      }
+      return completed;
     }
 
-    function updateNickButton() {
-      $('t-nickNext').disabled = S.nickInp.trim().length < 2;
+    function updateProgress() {
+      const completed = getCompletedModules();
+      const percent = Math.round((completed / 52) * 100);
+
+      document.getElementById("progressPercent").textContent = percent + "%";
+      document.getElementById("progressFill").style.width = percent + "%";
+
+      document.getElementById("activityCompleted").textContent = completed;
+      document.getElementById("activityPercent").textContent = percent + "%";
+      document.getElementById("activityProgressFill").style.width = percent + "%";
     }
 
-    function go(s) { S.scr = s; render(); }
+    function updateNickname() {
+      const firstLetter = nickname.trim().charAt(0).toUpperCase() || "U";
 
-    var langBtns = document.querySelectorAll('.choice-btn[data-lang]');
-    for (var i = 0; i < langBtns.length; i++) {
-      langBtns[i].onclick = function() {
-        S.lang = this.dataset.lang;
-        localStorage.setItem('appLang', S.lang);
-        go('nick');
-      };
+      topAvatar.textContent = firstLetter;
+      document.getElementById("profileAvatar").textContent = firstLetter;
+      document.getElementById("profileName").textContent = nickname;
     }
 
-    $('inp-nick').oninput = function(e) { S.nickInp = e.target.value; updateNickButton(); };
-    $('inp-nick').onkeypress = function(e) {
-      if (e.key === 'Enter' && S.nickInp.trim().length >= 2) {
-        S.nick = S.nickInp.trim();
-        localStorage.setItem('appNick', S.nick);
-        go('home');
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+
+      currentLang = lang;
+      localStorage.setItem("appLang", lang);
+      document.documentElement.lang = lang;
+
+      const t = translations[lang];
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (t[key]) element.textContent = t[key];
+      });
+
+      document.getElementById("welcomeTitle").textContent =
+        t.welcome + (nickname && nickname !== "User" ? ", " + nickname : "");
+
+      document.getElementById("continueButton").textContent = t.continue;
+      document.getElementById("coursesOpenButton").textContent = t.continue;
+      document.getElementById("currentLanguage").textContent = languageNames[lang];
+
+      updateNickname();
+      updateProgress();
+
+      languageScreen.classList.remove("active");
+      document.getElementById("homeScreen").classList.add("active");
+
+      topAvatar.classList.remove("hidden");
+      bottomNav.classList.remove("hidden");
+
+      showScreen("homeScreen");
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll("main .screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      document.getElementById(screenId).classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.screen === screenId
+        );
+      });
+
+      if (screenId === "activityScreen") updateProgress();
+    }
+
+    function showLanguageScreen() {
+      document.querySelectorAll("main .screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      languageScreen.classList.add("active");
+      topAvatar.classList.add("hidden");
+      bottomNav.classList.add("hidden");
+    }
+
+    function openCourse() {
+      window.location.href = "modules/map.html";
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(button => {
+      button.addEventListener("click", () => {
+        setLanguage(button.dataset.lang);
+      });
+    });
+
+    document.querySelectorAll(".nav-item").forEach(button => {
+      button.addEventListener("click", () => {
+        showScreen(button.dataset.screen);
+      });
+    });
+
+    document.getElementById("continueButton").addEventListener("click", openCourse);
+    document.getElementById("coursesOpenButton").addEventListener("click", openCourse);
+    document.getElementById("courseShortcut").addEventListener("click", openCourse);
+    document.getElementById("allCoursesButton").addEventListener("click", () => {
+      showScreen("coursesScreen");
+    });
+
+    topAvatar.addEventListener("click", () => {
+      showScreen("profileScreen");
+    });
+
+    document.getElementById("languageButton").addEventListener("click", showLanguageScreen);
+
+    document.getElementById("editNameButton").addEventListener("click", () => {
+      const t = translations[currentLang];
+      const newName = prompt(t.changeName, nickname);
+
+      if (newName !== null && newName.trim()) {
+        nickname = newName.trim();
+        localStorage.setItem("appNick", nickname);
+        updateNickname();
+
+        document.getElementById("welcomeTitle").textContent =
+          t.welcome + ", " + nickname;
       }
-    };
-    $('t-nickNext').onclick = function() {
-      S.nick = S.nickInp.trim();
-      localStorage.setItem('appNick', S.nick);
-      go('home');
-    };
+    });
 
-    $('btn-course').onclick = function() { S.courseOpen = true; render(); };
-    $('btn-open-course').onclick = function() { window.location.href = 'modules/map.html'; };
-    $('btn-daw').onclick = function() { showDawModal(); };
-    $('btn-prof').onclick = function() { go('prof'); };
-
-    $('btn-back').onclick = function() { go('home'); };
-    $('btn-lang').onclick = function() { showLangModal(); };
-    $('btn-theme').onclick = function() {
-      S.theme = S.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', S.theme);
-      render();
-    };
-    $('btn-logo').onclick = function() { showLogoModal(); };
-    $('btn-logout').onclick = function() { showLogoutModal(); };
-
-    $('modal-lang').onclick = function(e) { if (e.target === $('modal-lang')) hideAllModals(); };
-    $('modal-daw').onclick = function(e) { if (e.target === $('modal-daw')) hideAllModals(); };
-    $('modal-logo').onclick = function(e) { if (e.target === $('modal-logo')) hideAllModals(); };
-    $('modal-logout').onclick = function(e) { if (e.target === $('modal-logout')) hideAllModals(); };
-
-    var savedLang = localStorage.getItem('appLang');
-    var savedNick = localStorage.getItem('appNick');
-    if (savedLang) S.lang = savedLang;
-    if (savedNick) { S.nick = savedNick; S.nickInp = savedNick; }
-
-    if (S.lang && S.nick) {
-      S.scr = 'home';
+    // First visit: language selection.
+    // Returning visitor: open the saved language.
+    if (translations[currentLang]) {
+      setLanguage(currentLang);
+    } else {
+      showLanguageScreen();
     }
-
-    render();
   </script>
 </body>
 </html>
