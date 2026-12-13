@@ -424,103 +424,31 @@
             cursor: pointer;
         }
 
-        /* ============================================
-           ВИЗУАЛЫ КАРТОЧЕК
-           ============================================ */
-
+        /* Визуалы карточек */
         .meter-wrap { display: flex; align-items: center; gap: 16px; }
-
-        .meter {
-            width: 24px;
-            height: 120px;
-            background: var(--surface-2);
-            border-radius: 12px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .meter-fill {
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            height: 85%;
-            background: linear-gradient(to top,
-                #34C759 0%, #34C759 55%,
-                #FFD700 55%, #FFD700 75%,
-                #FF3B30 75%, #FF3B30 100%);
-            border-radius: 12px;
-        }
-
-        .meter-markers {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 120px;
-            font-size: 10px;
-            color: var(--muted);
-        }
-
+        .meter { width: 24px; height: 120px; background: var(--surface-2); border-radius: 12px; position: relative; overflow: hidden; }
+        .meter-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 85%; background: linear-gradient(to top, #34C759 0%, #34C759 55%, #FFD700 55%, #FFD700 75%, #FF3B30 75%, #FF3B30 100%); border-radius: 12px; }
+        .meter-markers { display: flex; flex-direction: column; justify-content: space-between; height: 120px; font-size: 10px; color: var(--muted); }
         .meter-markers span.top { color: var(--red); font-weight: 600; }
         .meter-markers span.mid { color: var(--gold); font-weight: 600; }
 
-        .graph-dual {
-            width: 100%;
-            height: 100px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-        }
-
-        .graph-col {
-            width: 40%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .graph-bars {
-            width: 100%;
-            display: flex;
-            flex-direction: column-reverse;
-            gap: 2px;
-        }
-
+        .graph-dual { width: 100%; height: 100px; display: flex; align-items: flex-end; justify-content: space-around; }
+        .graph-col { width: 40%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .graph-bars { width: 100%; display: flex; flex-direction: column-reverse; gap: 2px; }
         .g-bar { width: 100%; border-radius: 4px; }
         .graph-name { font-size: 10px; color: var(--muted); font-weight: 600; }
 
-        .platform-row {
-            display: flex;
-            gap: 16px;
-            align-items: flex-end;
-            height: 100px;
-        }
-
+        .platform-row { display: flex; gap: 16px; align-items: flex-end; height: 100px; }
         .plat-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
         .plat-bar { width: 44px; border-radius: 8px 8px 0 0; }
         .plat-val { font-size: 10px; color: var(--gold); font-weight: 700; }
         .plat-name { font-size: 9px; color: var(--muted); }
 
-        .timer-badge {
-            background: rgba(255,215,0,.08);
-            border: 2px solid var(--gold);
-            border-radius: 16px;
-            padding: 14px 28px;
-            font-size: 18px;
-            color: var(--gold);
-            font-weight: 700;
-        }
+        .timer-badge { background: rgba(255,215,0,.08); border: 2px solid var(--gold); border-radius: 16px; padding: 14px 28px; font-size: 18px; color: var(--gold); font-weight: 700; }
 
         .room-wrap { position: relative; width: 100px; height: 80px; margin: 0 auto; }
         .room-box { width: 100%; height: 100%; border: 2px solid var(--muted); border-radius: 8px; }
-
-        .corner-glow {
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            background: radial-gradient(circle, #FF3B30 0%, transparent 70%);
-            border-radius: 50%;
-        }
-
+        .corner-glow { position: absolute; width: 24px; height: 24px; background: radial-gradient(circle, #FF3B30 0%, transparent 70%); border-radius: 50%; }
         .corner-glow.tl { top: -12px; left: -12px; }
         .corner-glow.tr { top: -12px; right: -12px; }
         .corner-glow.bl { bottom: -12px; left: -12px; }
@@ -528,111 +456,24 @@
 
         .mode-graph { width: 100%; height: 100px; position: relative; }
         .mode-line { position: absolute; bottom: 50px; left: 0; right: 0; height: 2px; background: var(--muted); }
-
-        .mode-dip {
-            position: absolute;
-            bottom: 20px;
-            left: 35%;
-            width: 30%;
-            height: 30px;
-            border-left: 2px solid var(--red);
-            border-right: 2px solid var(--red);
-            border-bottom: 2px solid var(--red);
-            border-radius: 0 0 15px 15px;
-        }
-
-        .mode-label {
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 10px;
-            color: var(--red);
-            white-space: nowrap;
-        }
+        .mode-dip { position: absolute; bottom: 20px; left: 35%; width: 30%; height: 30px; border-left: 2px solid var(--red); border-right: 2px solid var(--red); border-bottom: 2px solid var(--red); border-radius: 0 0 15px 15px; }
+        .mode-label { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--red); white-space: nowrap; }
 
         .pink-noise { width: 100%; height: 80px; position: relative; overflow: hidden; }
+        .noise-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 100%; background: linear-gradient(to top, rgba(255,215,0,.3), transparent); clip-path: polygon(0 70%, 8% 55%, 16% 62%, 24% 48%, 32% 58%, 40% 42%, 48% 52%, 56% 38%, 64% 48%, 72% 35%, 80% 45%, 88% 32%, 96% 40%, 100% 38%, 100% 100%, 0 100%); }
+        .noise-label { position: absolute; top: 8px; left: 8px; font-size: 10px; color: var(--gold); font-weight: 600; }
 
-        .noise-fill {
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            height: 100%;
-            background: linear-gradient(to top, rgba(255,215,0,.3), transparent);
-            clip-path: polygon(0 70%, 8% 55%, 16% 62%, 24% 48%, 32% 58%, 40% 42%, 48% 52%, 56% 38%, 64% 48%, 72% 35%, 80% 45%, 88% 32%, 96% 40%, 100% 38%, 100% 100%, 0 100%);
-        }
+        .mono-pill { background: var(--gold); color: #000; padding: 12px 32px; border-radius: 20px; font-size: 14px; font-weight: 700; letter-spacing: 1px; }
 
-        .noise-label {
-            position: absolute;
-            top: 8px; left: 8px;
-            font-size: 10px;
-            color: var(--gold);
-            font-weight: 600;
-        }
+        .ref-play { width: 64px; height: 64px; border: 3px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; }
+        .ref-play::before { content: ''; width: 0; height: 0; border-left: 16px solid var(--gold); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+        .ref-ring { position: absolute; inset: -8px; border: 2px solid var(--gold); border-radius: 50%; opacity: .3; animation: ring-pulse 2s infinite; }
+        @keyframes ring-pulse { 0% { transform: scale(1); opacity: .3; } 100% { transform: scale(1.4); opacity: 0; } }
 
-        .mono-pill {
-            background: var(--gold);
-            color: #000;
-            padding: 12px 32px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .ref-play {
-            width: 64px;
-            height: 64px;
-            border: 3px solid var(--gold);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .ref-play::before {
-            content: '';
-            width: 0; height: 0;
-            border-left: 16px solid var(--gold);
-            border-top: 10px solid transparent;
-            border-bottom: 10px solid transparent;
-            margin-left: 4px;
-        }
-
-        .ref-ring {
-            position: absolute;
-            inset: -8px;
-            border: 2px solid var(--gold);
-            border-radius: 50%;
-            opacity: .3;
-            animation: ring-pulse 2s infinite;
-        }
-
-        @keyframes ring-pulse {
-            0% { transform: scale(1); opacity: .3; }
-            100% { transform: scale(1.4); opacity: 0; }
-        }
-
-        .dyn-schema {
-            width: 100%;
-            min-height: 100px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(8px, 3vw, 20px);
-        }
-
+        .dyn-schema { width: 100%; min-height: 100px; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 20px); }
         .dyn-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
         .dyn-bar { width: 40px; border-radius: 8px; flex-shrink: 0; }
-
-        .dyn-bar-label {
-            font-size: 10px;
-            color: var(--muted);
-            font-weight: 600;
-            text-align: center;
-            line-height: 1.3;
-        }
-
+        .dyn-bar-label { font-size: 10px; color: var(--muted); font-weight: 600; text-align: center; line-height: 1.3; }
         .dyn-arrow { font-size: 20px; color: var(--gold); flex-shrink: 0; }
 
         .phase-wrap { display: flex; flex-direction: column; gap: 16px; width: 100%; }
@@ -658,37 +499,9 @@
         .spectrum-axis-label.left { left: 0; }
         .spectrum-axis-label.right { right: 0; }
 
-        .correlometer {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 3px solid var(--muted);
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .correlometer-needle {
-            position: absolute;
-            bottom: 50%;
-            left: 50%;
-            width: 3px;
-            height: 40px;
-            background: var(--gold);
-            transform-origin: bottom center;
-            transform: translateX(-50%) rotate(30deg);
-            border-radius: 2px;
-        }
-
-        .correlometer-center {
-            width: 8px;
-            height: 8px;
-            background: var(--gold);
-            border-radius: 50%;
-            position: absolute;
-        }
-
+        .correlometer { width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--muted); position: relative; display: flex; align-items: center; justify-content: center; }
+        .correlometer-needle { position: absolute; bottom: 50%; left: 50%; width: 3px; height: 40px; background: var(--gold); transform-origin: bottom center; transform: translateX(-50%) rotate(30deg); border-radius: 2px; }
+        .correlometer-center { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; position: absolute; }
         .correlometer-label { position: absolute; bottom: -20px; font-size: 10px; color: var(--muted); }
         .correlometer-scale { position: absolute; font-size: 9px; color: var(--muted); }
         .correlometer-scale.left { left: -15px; top: 50%; }
@@ -696,18 +509,7 @@
         .correlometer-scale.top { top: -15px; left: 50%; transform: translateX(-50%); }
 
         .ab-switch { display: flex; gap: 12px; align-items: center; }
-
-        .ab-btn {
-            width: 60px;
-            height: 60px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 700;
-        }
-
+        .ab-btn { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; }
         .ab-btn.a { background: var(--gold); color: #000; }
         .ab-btn.b { background: var(--surface-2); color: var(--muted); }
         .ab-arrow { font-size: 24px; color: var(--gold); }
@@ -815,6 +617,9 @@
     var moduleId = new URLSearchParams(window.location.search).get('id') || '01';
     var lang = localStorage.getItem('appLang') || 'ru';
 
+    var supportedLanguages = ['ru', 'en', 'es', 'ja', 'ko'];
+    if (!supportedLanguages.includes(lang)) lang = 'ru';
+
     var PROGRESS_KEY = 'progress_' + lang + '_' + moduleId;
     var COMPLETED_KEY = 'completed_' + lang + '_' + moduleId;
 
@@ -839,7 +644,7 @@
             progress: 'Progreso de aprendizaje', loading: 'Cargando módulo...', back: 'Atrás',
             mapBtn: 'Volver al mapa del curso', restart: 'Reiniciar módulo',
             errTitle: 'No se pudo cargar el módulo', errBack: 'Volver al mapa',
-            errRegistry: 'No se encontró loadModule. Revisa registry.js.',
+            errRegistry: 'No se encontró la función loadModule. Revisa registry.js.',
             errNotFound: 'Módulo no encontrado. Revisa el archivo data.js.',
             errData: 'Ocurrió un error al procesar los datos del módulo.'
         },
@@ -847,7 +652,7 @@
             progress: '学習の進捗', loading: 'モジュールを読み込み中...', back: '戻る',
             mapBtn: 'コースマップに戻る', restart: 'もう一度学習する',
             errTitle: 'モジュールを読み込めませんでした', errBack: 'マップに戻る',
-            errRegistry: 'loadModule が見つかりません。registry.js を確認してください。',
+            errRegistry: 'loadModule 関数が見つかりません。registry.js を確認してください。',
             errNotFound: 'モジュールが見つかりません。data.js を確認してください。',
             errData: 'モジュールデータの処理中にエラーが発生しました。'
         },
@@ -877,10 +682,6 @@
     var completionRecorded = false;
     var isNavigatingBack = false;
 
-    /*
-     * Метка сессии прохода. После рестарта старые записи истории
-     * получают другую метку и больше не показывают старые карточки.
-     */
     var sessionId = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
 
     function cardState(index) {
@@ -893,37 +694,14 @@
     var progressCount = document.getElementById('progress-count');
     var optionsContainer = document.getElementById('options');
 
+    /* Всегда явный возврат в карту, без history.back() */
     function goToMap() {
-        var previousPage = document.referrer;
-        var cameFromMap = false;
-
-        if (previousPage) {
-            try {
-                var previousUrl = new URL(previousPage);
-                cameFromMap =
-                    previousUrl.origin === window.location.origin &&
-                    /\/map\.html$/.test(previousUrl.pathname);
-            } catch (e) {
-                cameFromMap = false;
-            }
-        }
-
-        if (cameFromMap && window.history.length > 1) {
-            window.history.back();
-        } else {
-            window.location.replace('map.html');
-        }
+        window.location.replace('map.html');
     }
 
     function handleBackButton() {
         if (isNavigatingBack) return;
-
-        if (currentCard > 0) {
-            isNavigatingBack = true;
-            window.history.back();
-            return;
-        }
-
+        isNavigatingBack = true;
         goToMap();
     }
 
@@ -931,13 +709,17 @@
     document.getElementById('map-btn').addEventListener('click', goToMap);
 
     /*
-     * Прогресс — самая дальняя достигнутая карточка.
-     * Листание назад не уменьшает сохранённое значение.
+     * Прогресс = количество пройденных карточек.
+     * currentCard — индекс текущей карточки (0-based).
+     * На карточке 0 пройдено 0, на карточке N пройдено N.
+     * Никогда не уменьшается.
      */
     function saveProgress() {
         var saved = parseInt(localStorage.getItem(PROGRESS_KEY), 10);
         if (isNaN(saved)) saved = 0;
-        localStorage.setItem(PROGRESS_KEY, String(Math.max(currentCard, saved)));
+
+        var passed = currentCard;
+        localStorage.setItem(PROGRESS_KEY, String(Math.max(passed, saved)));
     }
 
     function clearProgress() {
@@ -1050,7 +832,8 @@
         window.setTimeout(function () {
             currentCard++;
 
-            window.history.pushState(cardState(currentCard), '', window.location.href);
+            /* replaceState, чтобы история не росла и «назад» не листал карточки */
+            window.history.replaceState(cardState(currentCard), '', window.location.href);
 
             if (currentCard >= cards.length) {
                 showCompleteScreen();
@@ -1070,28 +853,9 @@
         }, 250);
     }
 
-    /*
-     * Системная кнопка назад.
-     * Записи своей сессии — показываем карточку.
-     * Чужие/старые записи — уходим на карту.
-     */
-    window.addEventListener('popstate', function (event) {
-        var state = event.state;
-
-        if (!state || state.sid !== sessionId || typeof state.moduleCard !== 'number') {
-            window.location.replace('map.html');
-            return;
-        }
-
-        currentCard = Math.max(0, Math.min(state.moduleCard, cards.length));
-        isNavigatingBack = false;
-
-        if (currentCard >= cards.length) {
-            showCompleteScreen();
-        } else {
-            renderCard();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+    /* Любой системный «назад» из модуля — в карту */
+    window.addEventListener('popstate', function () {
+        window.location.replace('map.html');
     });
 
     function restartModule() {
@@ -1162,12 +926,7 @@
                 currentCard = 0;
             }
 
-            window.history.replaceState(cardState(0), '', window.location.href);
-
-            for (var i = 1; i <= currentCard; i++) {
-                window.history.pushState(cardState(i), '', window.location.href);
-            }
-
+            window.history.replaceState(cardState(currentCard), '', window.location.href);
             renderCard();
 
         } catch (error) {
