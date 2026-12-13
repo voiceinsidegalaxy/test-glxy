@@ -509,7 +509,7 @@ const MODULE05_DATA = {
       },
       {
         title: "플러그인 레벨",
-        body: "대부분의 아날로그 에뮬레이터는 -18 dBFS = 0 VU로 보정됩니다<br>플러그인에 -3 dBFS를 입력하면 왜곡됩니다<br>-30 dBFS를 입력하면 둔하고 노이즈가 많습니다<br><br>평균 레벨(RMS)을 -18...-12 dBFS 정도로 유지하세요<br>피크는 더 높을 수 있지만 평균 전력이 중요합니다<br>플러그인 매뉴얼을 읽으세요 — 일부는 특정 요구사항이 있습니다",
+        body: "대부분의 아날로그 에뮬레이터는 -18 dBFS = 0 VU로 보정됩니다<br>플러그인에 -3 dBFS를 입력하면 왜곡됩니다<br>-30 dBFS를 입력하면 둔하고 노이즈가 섞여 들립니다<br><br>평균 레벨(RMS)을 -18...-12 dBFS 정도로 유지하세요<br>피크는 더 높을 수 있지만 평균 전력이 중요합니다<br>플러그인 매뉴얼을 읽으세요 — 일부는 특정 요구사항이 있습니다",
         question: "아날로그 에뮬레이터에 이상적인 레벨은?",
         options: ["0 dBFS 근처", "약 -18 dBFS", "가능한 한 조용하게"],
         correct: 1,
@@ -609,20 +609,20 @@ function getModule05Meta(lang) {
 
 function getModule05Cards(lang) {
   const data = MODULE05_DATA[lang] || MODULE05_DATA.ru;
-  
+
   return data.cards.map((card, idx) => {
     const indexedOptions = card.options.map((opt, i) => ({
       text: opt,
       isCorrect: i === card.correct
     }));
-    
+
     for (let i = indexedOptions.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
     }
-    
+
     const newCorrectIndex = indexedOptions.findIndex(o => o.isCorrect);
-    
+
     return {
       title: card.title,
       body: card.body,
