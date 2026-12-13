@@ -749,13 +749,31 @@
         document.getElementById('complete-screen').style.display = 'block';
     }
 
+    /* Безопасный показ ошибки без inline-обработчиков и экранирования */
     function showError(message) {
-        document.querySelector('.app-container').innerHTML =
-            '<div class="error-state">' +
-                '<strong>' + ui.errTitle + '</strong>' +
-                '<div>' + message + '</div>' +
-                '<button type="button" onclick="window.location.href=\'map.html\'">' + ui.errBack + '</button>' +
-            '</div>';
+        var container = document.querySelector('.app-container');
+        container.innerHTML = '';
+
+        var wrap = document.createElement('div');
+        wrap.className = 'error-state';
+
+        var title = document.createElement('strong');
+        title.textContent = ui.errTitle;
+
+        var text = document.createElement('div');
+        text.textContent = message;
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = ui.errBack;
+        btn.addEventListener('click', function () {
+            window.location.href = 'map.html';
+        });
+
+        wrap.appendChild(title);
+        wrap.appendChild(text);
+        wrap.appendChild(btn);
+        container.appendChild(wrap);
     }
 
     function renderCard() {
@@ -832,7 +850,6 @@
         window.setTimeout(function () {
             currentCard++;
 
-            /* replaceState, чтобы история не росла и «назад» не листал карточки */
             window.history.replaceState(cardState(currentCard), '', window.location.href);
 
             if (currentCard >= cards.length) {
@@ -853,7 +870,6 @@
         }, 250);
     }
 
-    /* Любой системный «назад» из модуля — в карту */
     window.addEventListener('popstate', function () {
         window.location.replace('map.html');
     });
