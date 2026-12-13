@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#090711">
+    <meta name="theme-color" content="#000000">
     <title>Labs — Course Map</title>
 
+    <link rel="icon" href="../Lab.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,16 +14,17 @@
     <style>
         :root {
             color-scheme: dark;
-            --bg: #090711;
-            --surface: #14111f;
-            --surface-hover: #1c172b;
-            --border: rgba(190, 160, 255, .13);
-            --border-active: rgba(169, 112, 255, .65);
-            --text: #f7f3ff;
-            --muted: #89839b;
-            --purple: #a66cff;
-            --purple-light: #c5a1ff;
-            --green: #67d9a1;
+            --bg: #000000;
+            --surface: #1C1C1E;
+            --surface-hover: #2C2C2E;
+            --border: rgba(255, 255, 255, .10);
+            --border-active: rgba(255, 215, 0, .65);
+            --text: #ffffff;
+            --muted: #8E8E93;
+            --gold: #FFD700;
+            --gold-light: #FFE55C;
+            --gold-deep: #B8860B;
+            --green: #34C759;
             --radius: 19px;
         }
 
@@ -49,13 +51,22 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             color: var(--text);
             background:
-                radial-gradient(ellipse at 50% -15%, rgba(116, 65, 190, .22), transparent 55%),
-                radial-gradient(ellipse at 100% 55%, rgba(79, 45, 130, .09), transparent 45%),
+                radial-gradient(ellipse at 50% -15%, rgba(255, 215, 0, .10), transparent 55%),
+                radial-gradient(ellipse at 100% 55%, rgba(184, 134, 11, .06), transparent 45%),
                 var(--bg);
         }
 
-        button {
-            font: inherit;
+        button { font: inherit; }
+
+        ::-webkit-scrollbar { width: 9px; height: 9px; }
+        ::-webkit-scrollbar-track { background: #0d0d0f; }
+        ::-webkit-scrollbar-thumb { background: #3A3A3C; border-radius: 9px; border: 2px solid #0d0d0f; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold-deep); }
+
+        .back-btn:focus-visible,
+        .module-card:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
         }
 
         .app-container {
@@ -81,10 +92,15 @@
             justify-content: center;
             border: 1px solid var(--border);
             border-radius: 15px;
-            background: rgba(255,255,255,.045);
+            background: var(--surface);
             color: var(--text);
             cursor: pointer;
             transition: .2s ease;
+        }
+
+        .back-btn:hover {
+            border-color: rgba(255,215,0,.30);
+            background: var(--surface-hover);
         }
 
         .back-btn:active {
@@ -92,18 +108,12 @@
             background: var(--surface-hover);
         }
 
-        .back-btn svg {
-            width: 19px;
-            height: 19px;
-        }
+        .back-btn svg { width: 19px; height: 19px; }
 
-        .header-content {
-            min-width: 0;
-            flex: 1;
-        }
+        .header-content { min-width: 0; flex: 1; }
 
         .brand {
-            color: var(--purple-light);
+            color: var(--gold);
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 2.8px;
@@ -130,7 +140,7 @@
             padding: 17px;
             border: 1px solid var(--border);
             border-radius: 19px;
-            background: linear-gradient(135deg, rgba(151, 94, 255, .13), rgba(31, 23, 48, .72));
+            background: linear-gradient(135deg, rgba(255, 215, 0, .10), rgba(28, 28, 30, .72));
         }
 
         .overview-top {
@@ -142,13 +152,13 @@
         }
 
         .overview-label {
-            color: #c9c0d9;
+            color: #c9c9d1;
             font-size: 12px;
             font-weight: 600;
         }
 
         .overview-value {
-            color: var(--purple-light);
+            color: var(--gold);
             font-size: 13px;
             font-weight: 800;
             font-variant-numeric: tabular-nums;
@@ -165,8 +175,8 @@
             height: 100%;
             width: 0%;
             border-radius: inherit;
-            background: linear-gradient(90deg, #8050d8, #c19aff);
-            box-shadow: 0 0 12px rgba(166,108,255,.4);
+            background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+            box-shadow: 0 0 12px rgba(255,215,0,.40);
             transition: width .35s ease;
         }
 
@@ -206,37 +216,33 @@
             text-align: left;
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            background: linear-gradient(145deg, rgba(30, 25, 43, .96), rgba(17, 14, 26, .98));
+            background: linear-gradient(145deg, #202023, #141416 78%);
             cursor: pointer;
             transition: transform .2s ease, border-color .2s ease, background .2s ease;
         }
 
-        .module-card:active {
-            transform: scale(.975);
-        }
+        .module-card:active { transform: scale(.975); }
 
-        .module-card.active {
-            border-color: rgba(166,108,255,.35);
-        }
+        .module-card.active { border-color: rgba(255,215,0,.35); }
 
         .module-card.active:hover {
             border-color: var(--border-active);
-            background: linear-gradient(145deg, rgba(43, 31, 64, .98), rgba(22, 17, 34, .98));
+            background: linear-gradient(145deg, #2a2a2e, #1a1a1d 78%);
         }
 
         .module-card.completed {
-            border-color: rgba(103,217,161,.35);
-            background: linear-gradient(145deg, rgba(22, 49, 42, .52), rgba(17, 23, 27, .98));
+            border-color: rgba(52,199,89,.35);
+            background: linear-gradient(145deg, rgba(20, 45, 30, .55), #141416 78%);
         }
+
+        .module-card.completed:hover { border-color: rgba(52,199,89,.65); }
 
         .module-card.locked {
             opacity: .43;
             cursor: not-allowed;
         }
 
-        .module-card.locked:active {
-            transform: none;
-        }
+        .module-card.locked:active { transform: none; }
 
         .module-top {
             width: 100%;
@@ -247,7 +253,7 @@
         }
 
         .module-number {
-            color: #a69ab9;
+            color: #a0a0a8;
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 1.1px;
@@ -257,17 +263,17 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--purple);
-            box-shadow: 0 0 9px rgba(166,108,255,.5);
+            background: var(--gold);
+            box-shadow: 0 0 9px rgba(255,215,0,.5);
         }
 
         .completed .module-indicator {
             background: var(--green);
-            box-shadow: 0 0 9px rgba(103,217,161,.4);
+            box-shadow: 0 0 9px rgba(52,199,89,.4);
         }
 
         .locked .module-indicator {
-            background: #777181;
+            background: #6E6E73;
             box-shadow: none;
         }
 
@@ -296,20 +302,12 @@
             line-height: 1.3;
         }
 
-        .module-status.ready {
-            color: var(--purple-light);
-        }
-
-        .module-status.done {
-            color: var(--green);
-        }
-
-        .module-status.soon {
-            color: #938da0;
-        }
+        .module-status.ready { color: var(--gold); }
+        .module-status.done { color: var(--green); }
+        .module-status.soon { color: var(--muted); }
 
         .module-progress {
-            color: #8e849f;
+            color: var(--muted);
             font-size: 9px;
             white-space: nowrap;
             font-variant-numeric: tabular-nums;
@@ -324,35 +322,18 @@
         }
 
         @media (max-width: 360px) {
-            body {
-                padding-left: 13px;
-                padding-right: 13px;
-            }
-
-            .modules-grid {
-                gap: 9px;
-            }
-
-            .module-card {
-                min-height: 112px;
-                padding: 13px 11px;
-            }
-
-            .module-title {
-                font-size: 12px;
-            }
+            body { padding-left: 13px; padding-right: 13px; }
+            .modules-grid { gap: 9px; }
+            .module-card { min-height: 112px; padding: 13px 11px; }
+            .module-title { font-size: 12px; }
         }
 
         @media (min-width: 520px) {
-            .modules-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
+            .modules-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                transition-duration: .01ms !important;
-            }
+            *, *::before, *::after { transition-duration: .01ms !important; }
         }
     </style>
 </head>
@@ -361,7 +342,7 @@
 <div class="app-container">
 
     <header class="header">
-        <button class="back-btn" type="button" onclick="goBack()" aria-label="Назад">
+        <button class="back-btn" type="button" onclick="goBack()" aria-label="Назад" id="back-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19 12H5"></path>
                 <path d="m12 19-7-7 7-7"></path>
@@ -446,12 +427,20 @@ var moduleCountLabels = {
     ko: '52개 모듈'
 };
 
-var progressLabels = {
-    ru: 'карточек',
-    en: 'cards',
-    es: 'tarjetas',
-    ja: 'カード',
-    ko: '카드'
+var modulePrefix = {
+    ru: 'МОДУЛЬ',
+    en: 'MODULE',
+    es: 'MÓDULO',
+    ja: 'モジュール',
+    ko: '모듈'
+};
+
+var backLabels = {
+    ru: 'Назад',
+    en: 'Back',
+    es: 'Atrás',
+    ja: '戻る',
+    ko: '뒤로'
 };
 
 var emptyLabels = {
@@ -460,6 +449,14 @@ var emptyLabels = {
     es: 'Los módulos aún no están disponibles.',
     ja: 'モジュールはまだ利用できません。',
     ko: '아직 모듈을 사용할 수 없습니다.'
+};
+
+var registryErrorLabels = {
+    ru: 'Не удалось загрузить registry.js',
+    en: 'Could not load registry.js',
+    es: 'No se pudo cargar registry.js',
+    ja: 'registry.js を読み込めませんでした',
+    ko: 'registry.js를 불러올 수 없습니다'
 };
 
 var moduleNames = {
@@ -580,10 +577,15 @@ function goBack() {
     if (previousPage) {
         try {
             var previousUrl = new URL(previousPage);
+            var path = previousUrl.pathname;
 
             canReturnToIndex =
                 previousUrl.origin === window.location.origin &&
-                /\/index\.html$/.test(previousUrl.pathname);
+                (
+                    /\/index\.html$/.test(path) ||
+                    /\/$/.test(path) ||
+                    /\/test-glxy$/.test(path)
+                );
         } catch (e) {
             canReturnToIndex = false;
         }
@@ -614,6 +616,7 @@ function renderMap() {
     grid.innerHTML = '';
 
     var names = moduleNames[lang] || moduleNames.ru;
+    var prefix = modulePrefix[lang] || modulePrefix.en;
     var completedCount = 0;
     var availableCount = 0;
 
@@ -630,7 +633,7 @@ function renderMap() {
 
         var number = document.createElement('div');
         number.className = 'module-number';
-        number.textContent = 'MODULE ' + id;
+        number.textContent = prefix + ' ' + id;
 
         var indicator = document.createElement('div');
         indicator.className = 'module-indicator';
@@ -672,14 +675,12 @@ function renderMap() {
                 status.textContent = continueLabels[lang] || continueLabels.ru;
                 status.classList.add('ready');
 
-                progressText.textContent =
-                    savedProgress + ' / ' + totalCards;
+                progressText.textContent = savedProgress + ' / ' + totalCards;
             } else {
                 status.textContent = startLabels[lang] || startLabels.ru;
                 status.classList.add('ready');
 
-                progressText.textContent =
-                    '0 / ' + totalCards;
+                progressText.textContent = '0 / ' + totalCards;
             }
 
             (function(moduleId) {
@@ -732,13 +733,16 @@ function initializePage() {
     document.getElementById('modules-count').textContent =
         moduleCountLabels[lang] || moduleCountLabels.ru;
 
+    document.getElementById('back-btn').setAttribute('aria-label',
+        backLabels[lang] || backLabels.ru);
+
     document.getElementById('empty-state').textContent =
         emptyLabels[lang] || emptyLabels.ru;
 
     if (typeof loadAllModules !== 'function') {
         document.getElementById('empty-state').style.display = 'block';
         document.getElementById('empty-state').textContent =
-            'Could not load registry.js';
+            registryErrorLabels[lang] || registryErrorLabels.en;
         console.error('loadAllModules() not found. Check registry.js path.');
         return;
     }
