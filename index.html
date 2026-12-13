@@ -3,24 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#090711">
+  <meta name="theme-color" content="#000000">
   <title>Labs</title>
 
+  <link rel="icon" href="Lab.png">
+  <link rel="apple-touch-icon" href="Lab.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #090711;
-      --surface: #14111e;
-      --surface-2: #1c1729;
-      --surface-3: #251b36;
-      --text: #f7f3ff;
-      --muted: #9c91ae;
-      --accent: #ad82ff;
-      --accent-2: #8050d5;
-      --line: rgba(195,165,255,.13);
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #1C1C1E;
+      --surface-2: #2C2C2E;
+      --surface-3: #3A3A3C;
+      --text: #ffffff;
+      --body: #b6b6bd;
+      --muted: #8E8E93;
+      --accent: #FFD700;
+      --accent-2: #B8860B;
+      --line: rgba(255,255,255,.10);
+      --line-gold: rgba(255,215,0,.30);
+      --green: #34C759;
+      --red: #FF6B6B;
       --radius: 22px;
     }
 
@@ -33,7 +40,7 @@
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(ellipse at 50% -20%, rgba(116,65,190,.16), transparent 55%),
+        radial-gradient(ellipse at 50% -20%, rgba(255,215,0,.10), transparent 55%),
         var(--bg);
       color: var(--text);
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
@@ -45,10 +52,16 @@
       cursor: pointer;
     }
 
-    button:focus-visible {
+    button:focus-visible,
+    input:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
+
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: #0d0d0f; }
+    ::-webkit-scrollbar-thumb { background: #3A3A3C; border-radius: 9px; border: 2px solid #0d0d0f; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-2); }
 
     .app {
       width: 100%;
@@ -77,24 +90,20 @@
     .brand span {
       color: var(--accent);
       text-shadow:
-        0 0 5px rgba(173,130,255,.95),
-        0 0 12px rgba(173,130,255,.8),
-        0 0 23px rgba(151,103,255,.65),
-        0 0 36px rgba(151,103,255,.35);
+        0 0 5px rgba(255,215,0,.95),
+        0 0 12px rgba(255,215,0,.8),
+        0 0 23px rgba(255,196,0,.6),
+        0 0 36px rgba(184,134,11,.35);
     }
 
-    main {
-      padding: 18px 20px 30px;
-    }
+    main { padding: 18px 20px 30px; }
 
     .screen {
       display: none;
       animation: appear .25s ease;
     }
 
-    .screen.active {
-      display: block;
-    }
+    .screen.active { display: block; }
 
     @keyframes appear {
       from { opacity: 0; transform: translateY(7px); }
@@ -136,9 +145,7 @@
       justify-content: space-between;
     }
 
-    .section-heading h2 {
-      font-size: 17px;
-    }
+    .section-heading h2 { font-size: 17px; }
 
     .text-button {
       padding: 5px 0;
@@ -181,6 +188,11 @@
       transition: .2s;
     }
 
+    .language-option:hover {
+      border-color: var(--line-gold);
+      background: var(--surface-2);
+    }
+
     .language-option:active {
       transform: scale(.98);
       background: var(--surface-3);
@@ -194,19 +206,17 @@
 
     /* Home */
 
-    .welcome-block {
-      padding: 14px 2px 24px;
-    }
+    .welcome-block { padding: 14px 2px 24px; }
 
     .course-card {
       position: relative;
       overflow: hidden;
       padding: 23px;
-      border: 1px solid rgba(174,132,255,.28);
+      border: 1px solid rgba(255,215,0,.28);
       border-radius: 25px;
       background:
-        radial-gradient(ellipse at 100% 0%, rgba(166,112,255,.25), transparent 48%),
-        linear-gradient(145deg, #251936, #171222 75%);
+        radial-gradient(ellipse at 100% 0%, rgba(255,215,0,.18), transparent 48%),
+        linear-gradient(145deg, #26200f, #16161a 75%);
     }
 
     .course-card::after {
@@ -217,10 +227,10 @@
       right: -80px;
       bottom: -100px;
       border-radius: 50%;
-      border: 1px solid rgba(190,155,255,.16);
+      border: 1px solid rgba(255,215,0,.16);
       box-shadow:
-        0 0 0 18px rgba(190,155,255,.025),
-        0 0 0 38px rgba(190,155,255,.02);
+        0 0 0 18px rgba(255,215,0,.025),
+        0 0 0 38px rgba(255,215,0,.02);
       pointer-events: none;
     }
 
@@ -233,16 +243,16 @@
 
     .course-tag {
       padding: 7px 10px;
-      border: 1px solid rgba(190,155,255,.2);
+      border: 1px solid rgba(255,215,0,.25);
       border-radius: 30px;
-      color: #d3baff;
+      color: var(--accent);
       font-size: 9px;
       font-weight: 800;
       letter-spacing: 1.2px;
     }
 
     .module-count {
-      color: #c3b4d7;
+      color: #c9c9d1;
       font-size: 10px;
       font-weight: 700;
       white-space: nowrap;
@@ -261,7 +271,7 @@
       z-index: 1;
       max-width: 290px;
       margin: 0;
-      color: #c2b5d3;
+      color: var(--body);
       font-size: 13px;
       line-height: 1.55;
     }
@@ -276,7 +286,7 @@
       display: flex;
       justify-content: space-between;
       margin-bottom: 9px;
-      color: #c9bdd9;
+      color: #c9c9d1;
       font-size: 11px;
     }
 
@@ -291,7 +301,8 @@
       height: 100%;
       width: 0%;
       border-radius: inherit;
-      background: linear-gradient(90deg, #9865ef, #c7a6ff);
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      box-shadow: 0 0 12px rgba(255,215,0,.35);
       transition: width .3s ease;
     }
 
@@ -303,16 +314,16 @@
       margin-top: 22px;
       border: 0;
       border-radius: 14px;
-      background: linear-gradient(110deg, #c19aff, #9d6bed);
-      color: #1b102b;
+      background: linear-gradient(110deg, var(--accent), #FFC400);
+      color: #000000;
       font-size: 13px;
-      font-weight: 850;
-      box-shadow: 0 7px 24px rgba(142,91,221,.16);
+      font-weight: 800;
+      box-shadow: 0 7px 24px rgba(255,215,0,.18);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
 
-    .primary-button:active {
-      transform: scale(.985);
-    }
+    .primary-button:hover { box-shadow: 0 10px 30px rgba(255,215,0,.30); }
+    .primary-button:active { transform: scale(.985); }
 
     .stats-grid {
       display: grid;
@@ -341,6 +352,7 @@
     }
 
     .small-course-card {
+      width: 100%;
       padding: 17px;
       display: flex;
       align-items: center;
@@ -348,7 +360,14 @@
       border: 1px solid var(--line);
       border-radius: 18px;
       background: var(--surface);
+      text-align: left;
       cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .small-course-card:hover {
+      border-color: var(--line-gold);
+      background: var(--surface-2);
     }
 
     .course-symbol {
@@ -357,23 +376,16 @@
       flex: 0 0 48px;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(185,147,255,.2);
+      border: 1px solid rgba(255,215,0,.22);
       border-radius: 15px;
       background: var(--surface-3);
-      color: #c7a5ff;
+      color: var(--accent);
       font-size: 20px;
       font-weight: 800;
     }
 
-    .small-course-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .small-course-info strong {
-      display: block;
-      font-size: 14px;
-    }
+    .small-course-info { min-width: 0; flex: 1; }
+    .small-course-info strong { display: block; font-size: 14px; }
 
     .small-course-info span {
       display: block;
@@ -384,9 +396,7 @@
 
     /* Other screens */
 
-    .page-heading {
-      padding: 15px 2px 23px;
-    }
+    .page-heading { padding: 15px 2px 23px; }
 
     .info-card {
       padding: 20px;
@@ -401,6 +411,13 @@
       color: var(--muted);
       font-size: 13px;
       line-height: 1.6;
+    }
+
+    .in-progress-line {
+      margin-top: 12px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .profile-card {
@@ -419,15 +436,13 @@
       display: grid;
       place-items: center;
       border-radius: 50%;
-      background: linear-gradient(145deg, #c29aff, #7041c8);
+      background: linear-gradient(145deg, var(--accent), var(--accent-2));
+      color: #000;
       font-size: 21px;
       font-weight: 800;
     }
 
-    .profile-name {
-      font-size: 17px;
-      font-weight: 750;
-    }
+    .profile-name { font-size: 17px; font-weight: 700; }
 
     .profile-caption {
       margin-top: 4px;
@@ -455,11 +470,11 @@
       background: transparent;
       text-align: left;
       font-size: 13px;
+      transition: background .2s ease;
     }
 
-    .setting-row:last-child {
-      border-bottom: 0;
-    }
+    .setting-row:hover { background: var(--surface-2); }
+    .setting-row:last-child { border-bottom: 0; }
 
     .setting-value {
       color: var(--muted);
@@ -475,15 +490,110 @@
       justify-content: space-between;
       border: 0;
       background: transparent;
-      color: #ff7777;
+      color: var(--red);
       text-align: left;
       font-size: 13px;
       font-weight: 700;
+      transition: background .2s ease;
     }
 
-    .reset-row:active {
-      background: rgba(255, 90, 90, .08);
+    .reset-row:hover,
+    .reset-row:active { background: rgba(255,107,107,.08); }
+
+    /* Modals */
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: rgba(0,0,0,.74);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      animation: appear .2s ease;
     }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      padding: 22px;
+      border: 1px solid var(--line-gold);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #202023, #141416 78%);
+      box-shadow: 0 24px 70px rgba(0,0,0,.7);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.4px;
+    }
+
+    .modal-text {
+      margin: 10px 0 0;
+      color: var(--body);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .modal-input {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 16px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .modal-input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .modal-btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform .15s ease, background .2s ease;
+    }
+
+    .modal-btn:active { transform: scale(.97); }
+
+    .modal-btn.ghost {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .modal-btn.ghost:hover { background: var(--surface-3); }
+
+    .modal-btn.gold {
+      background: linear-gradient(110deg, var(--accent), #FFC400);
+      color: #000;
+    }
+
+    .modal-btn.danger {
+      background: rgba(255,107,107,.14);
+      border: 1px solid rgba(255,107,107,.45);
+      color: var(--red);
+    }
+
+    .modal-btn.danger:hover { background: rgba(255,107,107,.22); }
 
     /* Bottom navigation */
 
@@ -499,8 +609,9 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--line);
-      background: rgba(13,10,21,.94);
+      background: rgba(10,10,12,.94);
       backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       transform: translateX(-50%);
     }
 
@@ -512,9 +623,9 @@
       gap: 5px;
       border: 0;
       background: transparent;
-      color: #82778f;
+      color: var(--muted);
       font-size: 10px;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .nav-icon {
@@ -526,29 +637,24 @@
       line-height: 1;
     }
 
-    .nav-item.active {
-      color: #c5a5ff;
-    }
+    .nav-item.active { color: var(--accent); }
 
     .nav-item.active .nav-icon {
-      filter: drop-shadow(0 0 7px rgba(173,130,255,.4));
+      filter: drop-shadow(0 0 7px rgba(255,215,0,.45));
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     @media (min-width: 700px) {
-      body {
-        padding: 24px 0;
-      }
+      body { padding: 24px 0; }
 
       .app {
         min-height: calc(100vh - 48px);
         border: 1px solid var(--line);
         border-radius: 28px;
         overflow: hidden;
-        background: rgba(12,9,19,.65);
+        background: rgba(10,10,12,.65);
+        padding-bottom: 100px;
       }
 
       .bottom-nav {
@@ -556,9 +662,12 @@
         border: 1px solid var(--line);
         border-radius: 0 0 27px 27px;
       }
+    }
 
-      .app {
-        padding-bottom: 100px;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
@@ -637,12 +746,12 @@
 
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="stat-number">52</div>
-            <div class="stat-label" data-i18n="totalModules">Total modules</div>
+            <div class="stat-number" id="homeCompleted">0</div>
+            <div class="stat-label" data-i18n="completedModules">Completed modules</div>
           </div>
           <div class="stat-card">
-            <div class="stat-number">01</div>
-            <div class="stat-label" data-i18n="activeCourses">Active course</div>
+            <div class="stat-number">52</div>
+            <div class="stat-label" data-i18n="totalModules">Total modules</div>
           </div>
         </div>
 
@@ -651,14 +760,14 @@
           <button class="text-button" id="allCoursesButton" data-i18n="viewAll">View all</button>
         </div>
 
-        <div class="small-course-card" id="courseShortcut">
+        <button class="small-course-card" id="courseShortcut" type="button">
           <div class="course-symbol">L</div>
           <div class="small-course-info">
             <strong data-i18n="courseTitle">Vocal Mixing</strong>
             <span>52 <span data-i18n="modulesLower">modules</span></span>
           </div>
           <span class="language-arrow">›</span>
-        </div>
+        </button>
       </section>
 
       <section class="screen" id="coursesScreen">
@@ -710,6 +819,7 @@
           <div class="progress-track" style="margin-top:18px">
             <div class="progress-fill" id="activityProgressFill"></div>
           </div>
+          <div class="in-progress-line" id="activityInProgress"></div>
         </div>
       </section>
 
@@ -770,7 +880,31 @@
     </nav>
   </div>
 
+  <div class="modal-overlay hidden" id="nameModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-title" data-i18n="nickTitle">Your nickname</div>
+      <input class="modal-input" id="nameInput" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+      <div class="modal-actions">
+        <button class="modal-btn ghost" id="nameCancel" data-i18n="cancel">Cancel</button>
+        <button class="modal-btn gold" id="nameSave" data-i18n="save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="resetModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-title" data-i18n="resetTitle">Reset everything?</div>
+      <p class="modal-text" data-i18n="resetWarning">Your language, nickname and all learning progress will be deleted.</p>
+      <div class="modal-actions">
+        <button class="modal-btn ghost" id="resetCancel" data-i18n="cancel">Cancel</button>
+        <button class="modal-btn danger" id="resetConfirm" data-i18n="resetConfirmBtn">Reset</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const TOTAL_MODULES = 52;
+
     const translations = {
       en: {
         space: "YOUR LEARNING SPACE",
@@ -785,7 +919,7 @@
         continue: "Continue learning",
         overview: "Overview",
         totalModules: "Total modules",
-        activeCourses: "Active course",
+        completedModules: "Completed modules",
         yourCourse: "Your course",
         viewAll: "View all",
         coursesTitle: "Courses",
@@ -795,9 +929,9 @@
         comingSoonDescription: "New learning paths will appear here.",
         activityTitle: "Activity",
         activitySubtitle: "Your learning progress in one place.",
-        completedModules: "Completed modules",
         learningStatus: "LEARNING STATUS",
         activityDescription: "Keep learning to make progress.",
+        inProgress: "In progress: {n}",
         profileTitle: "Profile",
         profileSubtitle: "Your personal learning space.",
         labsMember: "Labs member",
@@ -807,10 +941,15 @@
         navCourses: "Courses",
         navActivity: "Activity",
         navProfile: "Profile",
-        changeName: "Enter your nickname:",
         user: "User",
         resetAll: "Reset everything",
-        resetConfirm: "Are you sure you want to reset everything? Your language, nickname and all learning progress will be deleted."
+        nickTitle: "Your nickname",
+        nickPlaceholder: "Enter nickname",
+        save: "Save",
+        cancel: "Cancel",
+        resetTitle: "Reset everything?",
+        resetWarning: "Your language, nickname and all learning progress will be deleted. This cannot be undone.",
+        resetConfirmBtn: "Reset"
       },
 
       ru: {
@@ -826,7 +965,7 @@
         continue: "Продолжить обучение",
         overview: "Обзор",
         totalModules: "Всего модулей",
-        activeCourses: "Активный курс",
+        completedModules: "Пройдено модулей",
         yourCourse: "Твой курс",
         viewAll: "Все курсы",
         coursesTitle: "Курсы",
@@ -836,9 +975,9 @@
         comingSoonDescription: "Здесь будут доступны новые направления обучения.",
         activityTitle: "Активность",
         activitySubtitle: "Весь твой прогресс в одном месте.",
-        completedModules: "Пройдено модулей",
         learningStatus: "СТАТУС ОБУЧЕНИЯ",
         activityDescription: "Продолжай учиться и двигайся вперёд.",
+        inProgress: "В процессе: {n}",
         profileTitle: "Профиль",
         profileSubtitle: "Твоё личное пространство обучения.",
         labsMember: "Участник Labs",
@@ -848,10 +987,15 @@
         navCourses: "Курсы",
         navActivity: "Активность",
         navProfile: "Профиль",
-        changeName: "Введи свой никнейм:",
         user: "Пользователь",
         resetAll: "Сбросить всё",
-        resetConfirm: "Вы уверены, что хотите сбросить всё? Язык, никнейм и весь прогресс обучения будут удалены."
+        nickTitle: "Твой никнейм",
+        nickPlaceholder: "Введи никнейм",
+        save: "Сохранить",
+        cancel: "Отмена",
+        resetTitle: "Сбросить всё?",
+        resetWarning: "Язык, никнейм и весь прогресс обучения будут удалены. Это действие нельзя отменить.",
+        resetConfirmBtn: "Сбросить"
       },
 
       es: {
@@ -867,7 +1011,7 @@
         continue: "Continuar aprendiendo",
         overview: "Resumen",
         totalModules: "Módulos totales",
-        activeCourses: "Curso activo",
+        completedModules: "Módulos completados",
         yourCourse: "Tu curso",
         viewAll: "Ver todos",
         coursesTitle: "Cursos",
@@ -877,9 +1021,9 @@
         comingSoonDescription: "Aquí aparecerán nuevos cursos.",
         activityTitle: "Actividad",
         activitySubtitle: "Tu progreso de aprendizaje en un solo lugar.",
-        completedModules: "Módulos completados",
         learningStatus: "ESTADO DE APRENDIZAJE",
         activityDescription: "Sigue aprendiendo para avanzar.",
+        inProgress: "En curso: {n}",
         profileTitle: "Perfil",
         profileSubtitle: "Tu espacio personal de aprendizaje.",
         labsMember: "Miembro de Labs",
@@ -889,10 +1033,15 @@
         navCourses: "Cursos",
         navActivity: "Actividad",
         navProfile: "Perfil",
-        changeName: "Introduce tu apodo:",
         user: "Usuario",
         resetAll: "Restablecer todo",
-        resetConfirm: "¿Seguro que quieres restablecer todo? Se eliminarán el idioma, el apodo y todo el progreso de aprendizaje."
+        nickTitle: "Tu apodo",
+        nickPlaceholder: "Introduce tu apodo",
+        save: "Guardar",
+        cancel: "Cancelar",
+        resetTitle: "¿Restablecer todo?",
+        resetWarning: "Se eliminarán el idioma, el apodo y todo el progreso de aprendizaje. Esta acción no se puede deshacer.",
+        resetConfirmBtn: "Restablecer"
       },
 
       ja: {
@@ -908,7 +1057,7 @@
         continue: "学習を続ける",
         overview: "概要",
         totalModules: "全モジュール数",
-        activeCourses: "受講中のコース",
+        completedModules: "完了したモジュール",
         yourCourse: "あなたのコース",
         viewAll: "すべて見る",
         coursesTitle: "コース",
@@ -918,9 +1067,9 @@
         comingSoonDescription: "新しいコースがここに追加されます。",
         activityTitle: "アクティビティ",
         activitySubtitle: "学習の進捗をまとめて確認できます。",
-        completedModules: "完了したモジュール",
         learningStatus: "学習状況",
         activityDescription: "学習を続けて進歩しましょう。",
+        inProgress: "学習中: {n}",
         profileTitle: "プロフィール",
         profileSubtitle: "あなた専用の学習スペース。",
         labsMember: "Labs メンバー",
@@ -930,10 +1079,15 @@
         navCourses: "コース",
         navActivity: "履歴",
         navProfile: "プロフィール",
-        changeName: "ニックネームを入力してください:",
         user: "ユーザー",
         resetAll: "すべてリセット",
-        resetConfirm: "すべてリセットしますか？言語、ニックネーム、学習進捗がすべて削除されます。"
+        nickTitle: "ニックネーム",
+        nickPlaceholder: "ニックネームを入力",
+        save: "保存",
+        cancel: "キャンセル",
+        resetTitle: "すべてリセットしますか？",
+        resetWarning: "言語、ニックネーム、学習進捗がすべて削除されます。この操作は元に戻せません。",
+        resetConfirmBtn: "リセット"
       },
 
       ko: {
@@ -949,7 +1103,7 @@
         continue: "학습 계속하기",
         overview: "개요",
         totalModules: "전체 모듈",
-        activeCourses: "수강 중인 강좌",
+        completedModules: "완료한 모듈",
         yourCourse: "내 강좌",
         viewAll: "모두 보기",
         coursesTitle: "강좌",
@@ -959,9 +1113,9 @@
         comingSoonDescription: "새로운 학습 과정이 여기에 추가됩니다.",
         activityTitle: "활동",
         activitySubtitle: "학습 진행 상황을 한곳에서 확인하세요.",
-        completedModules: "완료한 모듈",
         learningStatus: "학습 상태",
         activityDescription: "계속 학습하며 실력을 키워보세요.",
+        inProgress: "진행 중: {n}",
         profileTitle: "프로필",
         profileSubtitle: "나만의 학습 공간입니다.",
         labsMember: "Labs 회원",
@@ -971,10 +1125,15 @@
         navCourses: "강좌",
         navActivity: "활동",
         navProfile: "프로필",
-        changeName: "닉네임을 입력하세요:",
         user: "사용자",
         resetAll: "전체 초기화",
-        resetConfirm: "모든 항목을 초기화할까요? 언어, 닉네임 및 모든 학습 진행 상황이 삭제됩니다."
+        nickTitle: "닉네임",
+        nickPlaceholder: "닉네임 입력",
+        save: "저장",
+        cancel: "취소",
+        resetTitle: "전체 초기화할까요?",
+        resetWarning: "언어, 닉네임 및 모든 학습 진행 상황이 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+        resetConfirmBtn: "초기화"
       }
     };
 
@@ -988,41 +1147,106 @@
 
     const languageScreen = document.getElementById("languageScreen");
     const bottomNav = document.getElementById("bottomNav");
+    const nameModal = document.getElementById("nameModal");
+    const resetModal = document.getElementById("resetModal");
+    const nameInput = document.getElementById("nameInput");
 
     let currentLang = localStorage.getItem("appLang");
     let nickname = localStorage.getItem("appNick") || "User";
 
+    function moduleId(i) {
+      return String(i).padStart(2, "0");
+    }
+
+    function t() {
+      return translations[currentLang] || translations.en;
+    }
+
+    /* Перенос старых ключей прогресса в новый формат */
+    function migrateLegacyProgress() {
+      if (!currentLang) return;
+
+      for (let i = 1; i <= TOTAL_MODULES; i++) {
+        const id = moduleId(i);
+        const target = "progress_" + currentLang + "_" + id;
+
+        if (localStorage.getItem(target) !== null) continue;
+
+        const legacy = ["module" + id + "_progress", "module" + id + "_progress_" + currentLang];
+
+        for (const key of legacy) {
+          const value = localStorage.getItem(key);
+          if (value !== null) {
+            localStorage.setItem(target, value);
+            break;
+          }
+        }
+      }
+    }
+
+    /* Прогресс не теряется при смене языка */
+    function carryProgress(from, to) {
+      if (!from || !to || from === to) return;
+
+      for (let i = 1; i <= TOTAL_MODULES; i++) {
+        const id = moduleId(i);
+
+        ["progress_", "completed_"].forEach(prefix => {
+          const src = prefix + from + "_" + id;
+          const dst = prefix + to + "_" + id;
+          const value = localStorage.getItem(src);
+
+          if (value !== null && localStorage.getItem(dst) === null) {
+            localStorage.setItem(dst, value);
+          }
+        });
+      }
+    }
+
+    function isModuleCompleted(id) {
+      return localStorage.getItem("completed_" + currentLang + "_" + id) === "1";
+    }
+
+    function moduleProgress(id) {
+      const value = parseInt(localStorage.getItem("progress_" + currentLang + "_" + id), 10);
+      return isNaN(value) ? 0 : value;
+    }
+
     function getCompletedModules() {
       let completed = 0;
 
-      for (let i = 1; i <= 52; i++) {
-        const id = String(i).padStart(2, "0");
-        const completedKey = `completed_${currentLang}_${id}`;
-        const progressKey = `progress_${currentLang}_${id}`;
-
-        const isCompleted = localStorage.getItem(completedKey) === "true";
-        const progress = localStorage.getItem(progressKey);
-
-        if (
-          isCompleted ||
-          (progress && progress !== "0" && progress !== "false")
-        ) {
-          completed++;
-        }
+      for (let i = 1; i <= TOTAL_MODULES; i++) {
+        if (isModuleCompleted(moduleId(i))) completed++;
       }
 
       return completed;
     }
 
+    function getInProgressModules() {
+      let count = 0;
+
+      for (let i = 1; i <= TOTAL_MODULES; i++) {
+        const id = moduleId(i);
+        if (isModuleCompleted(id)) continue;
+        if (moduleProgress(id) > 0) count++;
+      }
+
+      return count;
+    }
+
     function updateProgress() {
       const completed = getCompletedModules();
-      const percent = Math.round((completed / 52) * 100);
+      const inProgress = getInProgressModules();
+      const percent = Math.round((completed / TOTAL_MODULES) * 100);
 
       document.getElementById("progressPercent").textContent = percent + "%";
       document.getElementById("progressFill").style.width = percent + "%";
+      document.getElementById("homeCompleted").textContent = completed;
       document.getElementById("activityCompleted").textContent = completed;
       document.getElementById("activityPercent").textContent = percent + "%";
       document.getElementById("activityProgressFill").style.width = percent + "%";
+      document.getElementById("activityInProgress").textContent =
+        t().inProgress.replace("{n}", inProgress);
     }
 
     function updateNickname() {
@@ -1032,35 +1256,42 @@
       document.getElementById("profileName").textContent = nickname;
     }
 
+    function updateWelcome() {
+      const tr = t();
+      document.getElementById("welcomeTitle").textContent =
+        tr.welcome + (nickname && nickname !== "User" ? ", " + nickname : "");
+    }
+
     function setLanguage(lang) {
       if (!translations[lang]) return;
+
+      carryProgress(currentLang, lang);
 
       currentLang = lang;
       localStorage.setItem("appLang", lang);
       document.documentElement.lang = lang;
 
-      const t = translations[lang];
+      migrateLegacyProgress();
+
+      const tr = translations[lang];
 
       document.querySelectorAll("[data-i18n]").forEach(element => {
         const key = element.dataset.i18n;
-
-        if (t[key]) {
-          element.textContent = t[key];
-        }
+        if (tr[key]) element.textContent = tr[key];
       });
 
-      document.getElementById("welcomeTitle").textContent =
-        t.welcome + (nickname && nickname !== "User" ? ", " + nickname : "");
+      nameInput.placeholder = tr.nickPlaceholder;
 
-      document.getElementById("continueButton").textContent = t.continue;
-      document.getElementById("coursesOpenButton").textContent = t.continue;
+      updateWelcome();
+
+      document.getElementById("continueButton").textContent = tr.continue;
+      document.getElementById("coursesOpenButton").textContent = tr.continue;
       document.getElementById("currentLanguage").textContent = languageNames[lang];
 
       updateNickname();
       updateProgress();
 
       languageScreen.classList.remove("active");
-      document.getElementById("homeScreen").classList.add("active");
       bottomNav.classList.remove("hidden");
 
       showScreen("homeScreen");
@@ -1074,15 +1305,14 @@
       document.getElementById(screenId).classList.add("active");
 
       document.querySelectorAll(".nav-item").forEach(button => {
-        button.classList.toggle(
-          "active",
-          button.dataset.screen === screenId
-        );
+        button.classList.toggle("active", button.dataset.screen === screenId);
       });
 
-      if (screenId === "activityScreen") {
+      if (screenId === "activityScreen" || screenId === "homeScreen") {
         updateProgress();
       }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function showLanguageScreen() {
@@ -1098,13 +1328,49 @@
       window.location.href = "modules/map.html";
     }
 
-    function resetEverything() {
-      const t = translations[currentLang] || translations.en;
+    /* Продолжить — с первого незавершённого начатого модуля */
+    function resumeLearning() {
+      for (let i = 1; i <= TOTAL_MODULES; i++) {
+        const id = moduleId(i);
+        if (isModuleCompleted(id)) continue;
 
-      if (!window.confirm(t.resetConfirm)) {
-        return;
+        if (moduleProgress(id) > 0) {
+          window.location.href = "modules/module.html?id=" + id;
+          return;
+        }
       }
 
+      openCourse();
+    }
+
+    function openModal(modal) {
+      modal.classList.remove("hidden");
+    }
+
+    function closeModal(modal) {
+      modal.classList.add("hidden");
+    }
+
+    function openNameModal() {
+      nameInput.value = nickname === "User" ? "" : nickname;
+      openModal(nameModal);
+      window.setTimeout(() => nameInput.focus(), 60);
+    }
+
+    function saveNickname() {
+      const value = nameInput.value.trim();
+
+      if (value) {
+        nickname = value;
+        localStorage.setItem("appNick", nickname);
+        updateNickname();
+        updateWelcome();
+      }
+
+      closeModal(nameModal);
+    }
+
+    function resetEverything() {
       localStorage.removeItem("appLang");
       localStorage.removeItem("appNick");
 
@@ -1113,78 +1379,63 @@
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
 
-        if (
-          key &&
-          (
-            key.startsWith("progress_") ||
-            key.startsWith("completed_")
-          )
-        ) {
+        if (key && (
+          key.startsWith("progress_") ||
+          key.startsWith("completed_") ||
+          /^module\d+_progress/.test(key)
+        )) {
           keysToRemove.push(key);
         }
       }
 
-      keysToRemove.forEach(key => {
-        localStorage.removeItem(key);
-      });
+      keysToRemove.forEach(key => localStorage.removeItem(key));
 
       window.location.replace(window.location.pathname);
     }
 
     document.querySelectorAll("[data-lang]").forEach(button => {
-      button.addEventListener("click", () => {
-        setLanguage(button.dataset.lang);
-      });
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
     });
 
     document.querySelectorAll(".nav-item").forEach(button => {
-      button.addEventListener("click", () => {
-        showScreen(button.dataset.screen);
+      button.addEventListener("click", () => showScreen(button.dataset.screen));
+    });
+
+    document.getElementById("continueButton").addEventListener("click", resumeLearning);
+    document.getElementById("coursesOpenButton").addEventListener("click", resumeLearning);
+    document.getElementById("courseShortcut").addEventListener("click", openCourse);
+
+    document.getElementById("allCoursesButton").addEventListener("click", () => {
+      showScreen("coursesScreen");
+    });
+
+    document.getElementById("languageButton").addEventListener("click", showLanguageScreen);
+    document.getElementById("editNameButton").addEventListener("click", openNameModal);
+    document.getElementById("resetButton").addEventListener("click", () => openModal(resetModal));
+
+    document.getElementById("nameCancel").addEventListener("click", () => closeModal(nameModal));
+    document.getElementById("nameSave").addEventListener("click", saveNickname);
+    document.getElementById("resetCancel").addEventListener("click", () => closeModal(resetModal));
+    document.getElementById("resetConfirm").addEventListener("click", resetEverything);
+
+    nameInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") saveNickname();
+    });
+
+    [nameModal, resetModal].forEach(modal => {
+      modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal(modal);
       });
     });
 
-    document.getElementById("continueButton").addEventListener(
-      "click",
-      openCourse
-    );
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      closeModal(nameModal);
+      closeModal(resetModal);
+    });
 
-    document.getElementById("coursesOpenButton").addEventListener(
-      "click",
-      openCourse
-    );
-
-    document.getElementById("courseShortcut").addEventListener(
-      "click",
-      openCourse
-    );
-
-    document.getElementById("allCoursesButton").addEventListener(
-      "click",
-      () => showScreen("coursesScreen")
-    );
-
-    document.getElementById("languageButton").addEventListener(
-      "click",
-      showLanguageScreen
-    );
-
-    document.getElementById("resetButton").addEventListener(
-      "click",
-      resetEverything
-    );
-
-    document.getElementById("editNameButton").addEventListener("click", () => {
-      const t = translations[currentLang] || translations.en;
-      const newName = prompt(t.changeName, nickname);
-
-      if (newName !== null && newName.trim()) {
-        nickname = newName.trim();
-        localStorage.setItem("appNick", nickname);
-        updateNickname();
-
-        document.getElementById("welcomeTitle").textContent =
-          t.welcome + ", " + nickname;
-      }
+    window.addEventListener("pageshow", () => {
+      if (translations[currentLang]) updateProgress();
     });
 
     if (translations[currentLang]) {
