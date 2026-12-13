@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#090711">
+    <meta name="theme-color" content="#000000">
     <title>Labs — Module</title>
 
+    <link rel="icon" href="../Lab.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,18 +14,20 @@
     <style>
         :root {
             color-scheme: dark;
-            --bg: #090711;
-            --surface: #14111f;
-            --surface-2: #1c182a;
-            --surface-3: #252036;
-            --purple: #9870ff;
-            --purple-light: #b69aff;
-            --purple-dark: #7045d8;
-            --text: #f5f1ff;
-            --muted: #a49bb8;
-            --border: rgba(183, 153, 255, .13);
-            --green: #55d69a;
-            --red: #ff6d82;
+            --bg: #000000;
+            --surface: #1C1C1E;
+            --surface-2: #2C2C2E;
+            --surface-3: #3A3A3C;
+            --gold: #FFD700;
+            --gold-soft: #FFE55C;
+            --gold-deep: #B8860B;
+            --text: #ffffff;
+            --body: #b6b6bd;
+            --muted: #8E8E93;
+            --border: rgba(255,255,255,.10);
+            --border-gold: rgba(255,215,0,.30);
+            --green: #34C759;
+            --red: #FF3B30;
         }
 
         * {
@@ -51,14 +54,17 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             color: var(--text);
             background:
-                radial-gradient(ellipse at 50% -15%, rgba(119, 73, 220, .22), transparent 55%),
-                radial-gradient(ellipse at 100% 55%, rgba(88, 52, 153, .10), transparent 45%),
+                radial-gradient(ellipse at 50% -15%, rgba(255,215,0,.10), transparent 55%),
+                radial-gradient(ellipse at 100% 55%, rgba(184,134,11,.06), transparent 45%),
                 var(--bg);
         }
 
-        button {
-            font-family: inherit;
-        }
+        button { font-family: inherit; }
+
+        ::-webkit-scrollbar { width: 9px; height: 9px; }
+        ::-webkit-scrollbar-track { background: #0d0d0f; }
+        ::-webkit-scrollbar-thumb { background: #3A3A3C; border-radius: 9px; border: 2px solid #0d0d0f; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold-deep); }
 
         .app-container {
             width: 100%;
@@ -83,24 +89,32 @@
             justify-content: center;
             border: 1px solid var(--border);
             border-radius: 15px;
-            background: rgba(255,255,255,.045);
+            background: var(--surface);
             color: var(--text);
-            font-size: 23px;
             cursor: pointer;
             transition: .2s ease;
         }
 
-        .back-btn:active {
-            transform: scale(.94);
+        .back-btn:hover {
+            border-color: var(--border-gold);
+            background: var(--surface-2);
         }
 
-        .header-info {
-            flex: 1;
-            min-width: 0;
+        .back-btn:active { transform: scale(.94); }
+
+        .back-btn:focus-visible,
+        .option:focus-visible,
+        .next-btn:focus-visible,
+        .restart-btn:focus-visible,
+        .map-btn:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
         }
+
+        .header-info { flex: 1; min-width: 0; }
 
         .brand-label {
-            color: var(--purple-light);
+            color: var(--gold);
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 2px;
@@ -115,9 +129,7 @@
             overflow-wrap: anywhere;
         }
 
-        .progress-section {
-            margin-bottom: 23px;
-        }
+        .progress-section { margin-bottom: 23px; }
 
         .progress-meta {
             display: flex;
@@ -135,15 +147,15 @@
             height: 6px;
             overflow: hidden;
             border-radius: 20px;
-            background: var(--surface-3);
+            background: var(--surface-2);
         }
 
         .progress-fill {
             height: 100%;
             width: 0;
             border-radius: inherit;
-            background: linear-gradient(90deg, #7147d8, #b69aff);
-            box-shadow: 0 0 14px rgba(152,112,255,.5);
+            background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+            box-shadow: 0 0 14px rgba(255,215,0,.45);
             transition: width .4s ease;
         }
 
@@ -152,33 +164,21 @@
             overflow: hidden;
             border: 1px solid var(--border);
             border-radius: 25px;
-            background: linear-gradient(145deg, rgba(28,24,42,.98), rgba(17,14,27,.98));
-            box-shadow: 0 18px 55px rgba(0,0,0,.25);
+            background: linear-gradient(145deg, #202023, #141416 78%);
+            box-shadow: 0 18px 55px rgba(0,0,0,.55);
             transition: opacity .3s ease, transform .3s ease;
         }
 
-        .card.fade-out {
-            opacity: 0;
-            transform: translateY(-12px);
-        }
-
-        .card.fade-in {
-            animation: slideIn .4s ease forwards;
-        }
+        .card.fade-out { opacity: 0; transform: translateY(-12px); }
+        .card.fade-in { animation: slideIn .4s ease forwards; }
 
         @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .card-label {
-            color: var(--purple-light);
+            color: var(--gold);
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 1.6px;
@@ -197,35 +197,18 @@
         }
 
         .card-body {
-            color: #c3bbd2;
+            color: var(--body);
             font-size: 14px;
             line-height: 1.75;
             margin-bottom: 22px;
             overflow-wrap: anywhere;
         }
 
-        .card-body p {
-            margin-bottom: 12px;
-        }
-
-        .card-body p:last-child {
-            margin-bottom: 0;
-        }
-
-        .card-body strong,
-        .card-body b {
-            color: var(--purple-light);
-        }
-
-        .card-body ul,
-        .card-body ol {
-            padding-left: 21px;
-            margin: 12px 0;
-        }
-
-        .card-body li {
-            margin-bottom: 7px;
-        }
+        .card-body p { margin-bottom: 12px; }
+        .card-body p:last-child { margin-bottom: 0; }
+        .card-body strong, .card-body b { color: var(--gold); }
+        .card-body ul, .card-body ol { padding-left: 21px; margin: 12px 0; }
+        .card-body li { margin-bottom: 7px; }
 
         .visual {
             min-height: 120px;
@@ -234,22 +217,17 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            padding: 20px;
+            padding: 22px 20px;
             margin-bottom: 23px;
-            border: 1px solid rgba(183,153,255,.12);
+            border: 1px solid rgba(255,215,0,.12);
             border-radius: 19px;
             background:
-                radial-gradient(ellipse at center, rgba(117,76,196,.16), transparent 75%),
-                #100d19;
+                radial-gradient(ellipse at center, rgba(255,215,0,.07), transparent 75%),
+                #0a0a0c;
         }
 
-        .visual:empty {
-            display: none;
-        }
-
-        .visual svg {
-            max-width: 100%;
-        }
+        .visual:empty { display: none; }
+        .visual svg { max-width: 100%; }
 
         .divider {
             height: 1px;
@@ -265,45 +243,43 @@
             margin-bottom: 15px;
         }
 
-        #options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        #options { display: flex; flex-direction: column; gap: 10px; }
 
         .option {
             position: relative;
             padding: 15px 16px;
-            border: 1px solid rgba(183,153,255,.13);
+            border: 1px solid var(--border);
             border-radius: 15px;
-            background: rgba(255,255,255,.035);
-            color: #c7bfd7;
+            background: var(--surface-2);
+            color: #c9c9d1;
             font-size: 13px;
             line-height: 1.55;
+            text-align: left;
             cursor: pointer;
             transition: background .2s ease, border-color .2s ease, color .2s ease;
             overflow-wrap: anywhere;
         }
 
-        .option:hover {
-            background: rgba(152,112,255,.09);
-            border-color: rgba(152,112,255,.35);
+        .option:hover:not(:disabled) {
+            background: rgba(255,215,0,.08);
+            border-color: var(--border-gold);
         }
 
-        .option:active {
-            transform: scale(.99);
-        }
+        .option:active:not(:disabled) { transform: scale(.99); }
+        .option:disabled { cursor: default; }
 
         .option.correct {
             color: var(--green);
-            border-color: rgba(85,214,154,.5);
-            background: rgba(85,214,154,.10);
+            border-color: rgba(52,199,89,.5);
+            background: rgba(52,199,89,.12);
+            font-weight: 600;
         }
 
         .option.wrong {
             color: var(--red);
-            border-color: rgba(255,109,130,.4);
-            background: rgba(255,109,130,.08);
+            border-color: rgba(255,59,48,.45);
+            background: rgba(255,59,48,.10);
+            font-weight: 600;
         }
 
         .solution-box {
@@ -312,10 +288,10 @@
             max-height: 0;
             overflow: hidden;
             opacity: 0;
-            border-left: 3px solid var(--purple);
+            border-left: 3px solid var(--gold);
             border-radius: 0 13px 13px 0;
-            background: rgba(152,112,255,.07);
-            color: #c8bfd8;
+            background: rgba(255,215,0,.06);
+            color: var(--body);
             font-size: 13px;
             line-height: 1.7;
             transition: all .35s ease;
@@ -328,7 +304,7 @@
         }
 
         .solution-label {
-            color: var(--purple-light);
+            color: var(--gold);
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 1.2px;
@@ -336,13 +312,9 @@
             margin-bottom: 8px;
         }
 
-        .solution-box strong,
-        .solution-box b {
-            color: var(--purple-light);
-        }
+        .solution-box strong, .solution-box b { color: var(--gold); }
 
-        .next-btn,
-        .restart-btn {
+        .next-btn, .restart-btn {
             width: 100%;
             min-height: 55px;
             padding: 16px 20px;
@@ -352,43 +324,29 @@
             font-size: 14px;
             font-weight: 800;
             cursor: pointer;
+            color: #000;
+            background: linear-gradient(110deg, var(--gold), #FFC400);
+            box-shadow: 0 8px 25px rgba(255,215,0,.20);
             transition: transform .2s ease, opacity .2s ease, box-shadow .2s ease;
         }
 
-        .next-btn {
-            color: white;
-            background: linear-gradient(110deg, #7045d8, #a17bff);
-            box-shadow: 0 8px 25px rgba(112,69,216,.25);
-            opacity: 0;
-            pointer-events: none;
+        .next-btn { opacity: 0; pointer-events: none; }
+        .next-btn.visible { opacity: 1; pointer-events: auto; }
+        .next-btn:active, .restart-btn:active { transform: scale(.98); }
+
+        .next-btn:hover, .restart-btn:hover {
+            box-shadow: 0 10px 30px rgba(255,215,0,.32);
         }
 
-        .next-btn.visible {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .next-btn:active,
-        .restart-btn:active {
-            transform: scale(.98);
-        }
-
-        .next-btn:hover,
-        .restart-btn:hover {
-            box-shadow: 0 10px 30px rgba(112,69,216,.35);
-        }
-
-        .complete-screen {
-            animation: slideIn .4s ease;
-        }
+        .complete-screen { animation: slideIn .4s ease; }
 
         .complete-badge {
             padding: 30px 22px;
             text-align: center;
-            border: 1px solid rgba(85,214,154,.25);
+            border: 1px solid rgba(52,199,89,.28);
             border-radius: 24px;
             background:
-                radial-gradient(ellipse at 50% 0%, rgba(85,214,154,.12), transparent 70%),
+                radial-gradient(ellipse at 50% 0%, rgba(52,199,89,.12), transparent 70%),
                 var(--surface);
         }
 
@@ -399,16 +357,13 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 20px;
-            border: 1px solid rgba(85,214,154,.35);
+            border: 1px solid rgba(52,199,89,.35);
             border-radius: 22px;
-            background: rgba(85,214,154,.10);
+            background: rgba(52,199,89,.10);
             color: var(--green);
         }
 
-        .complete-icon svg {
-            width: 30px;
-            height: 30px;
-        }
+        .complete-icon svg { width: 30px; height: 30px; }
 
         .complete-badge h2 {
             color: var(--green);
@@ -424,26 +379,26 @@
             margin-bottom: 10px;
         }
 
-        .restart-btn {
-            color: white;
-            background: linear-gradient(110deg, #7045d8, #a17bff);
-        }
-
         .map-btn {
             width: 100%;
             min-height: 50px;
             margin-top: 10px;
             border: 1px solid var(--border);
             border-radius: 16px;
-            background: rgba(255,255,255,.04);
+            background: var(--surface-2);
             color: var(--text);
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
+            transition: .2s ease;
         }
 
-        .loading-state,
-        .error-state {
+        .map-btn:hover {
+            border-color: var(--border-gold);
+            background: var(--surface-3);
+        }
+
+        .loading-state, .error-state {
             padding: 45px 20px;
             text-align: center;
             color: var(--muted);
@@ -466,46 +421,318 @@
             background: var(--surface-2);
             color: var(--text);
             font-weight: 700;
+            cursor: pointer;
         }
 
+        /* ============================================
+           ВИЗУАЛЫ КАРТОЧЕК
+           ============================================ */
+
+        .meter-wrap { display: flex; align-items: center; gap: 16px; }
+
+        .meter {
+            width: 24px;
+            height: 120px;
+            background: var(--surface-2);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 85%;
+            background: linear-gradient(to top,
+                #34C759 0%, #34C759 55%,
+                #FFD700 55%, #FFD700 75%,
+                #FF3B30 75%, #FF3B30 100%);
+            border-radius: 12px;
+        }
+
+        .meter-markers {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 120px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .meter-markers span.top { color: var(--red); font-weight: 600; }
+        .meter-markers span.mid { color: var(--gold); font-weight: 600; }
+
+        .graph-dual {
+            width: 100%;
+            height: 100px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+        }
+
+        .graph-col {
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .graph-bars {
+            width: 100%;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 2px;
+        }
+
+        .g-bar { width: 100%; border-radius: 4px; }
+        .graph-name { font-size: 10px; color: var(--muted); font-weight: 600; }
+
+        .platform-row {
+            display: flex;
+            gap: 16px;
+            align-items: flex-end;
+            height: 100px;
+        }
+
+        .plat-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .plat-bar { width: 44px; border-radius: 8px 8px 0 0; }
+        .plat-val { font-size: 10px; color: var(--gold); font-weight: 700; }
+        .plat-name { font-size: 9px; color: var(--muted); }
+
+        .timer-badge {
+            background: rgba(255,215,0,.08);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 14px 28px;
+            font-size: 18px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .room-wrap { position: relative; width: 100px; height: 80px; margin: 0 auto; }
+        .room-box { width: 100%; height: 100%; border: 2px solid var(--muted); border-radius: 8px; }
+
+        .corner-glow {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle, #FF3B30 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .corner-glow.tl { top: -12px; left: -12px; }
+        .corner-glow.tr { top: -12px; right: -12px; }
+        .corner-glow.bl { bottom: -12px; left: -12px; }
+        .corner-glow.br { bottom: -12px; right: -12px; }
+
+        .mode-graph { width: 100%; height: 100px; position: relative; }
+        .mode-line { position: absolute; bottom: 50px; left: 0; right: 0; height: 2px; background: var(--muted); }
+
+        .mode-dip {
+            position: absolute;
+            bottom: 20px;
+            left: 35%;
+            width: 30%;
+            height: 30px;
+            border-left: 2px solid var(--red);
+            border-right: 2px solid var(--red);
+            border-bottom: 2px solid var(--red);
+            border-radius: 0 0 15px 15px;
+        }
+
+        .mode-label {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: var(--red);
+            white-space: nowrap;
+        }
+
+        .pink-noise { width: 100%; height: 80px; position: relative; overflow: hidden; }
+
+        .noise-fill {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 100%;
+            background: linear-gradient(to top, rgba(255,215,0,.3), transparent);
+            clip-path: polygon(0 70%, 8% 55%, 16% 62%, 24% 48%, 32% 58%, 40% 42%, 48% 52%, 56% 38%, 64% 48%, 72% 35%, 80% 45%, 88% 32%, 96% 40%, 100% 38%, 100% 100%, 0 100%);
+        }
+
+        .noise-label {
+            position: absolute;
+            top: 8px; left: 8px;
+            font-size: 10px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .mono-pill {
+            background: var(--gold);
+            color: #000;
+            padding: 12px 32px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .ref-play {
+            width: 64px;
+            height: 64px;
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .ref-play::before {
+            content: '';
+            width: 0; height: 0;
+            border-left: 16px solid var(--gold);
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            margin-left: 4px;
+        }
+
+        .ref-ring {
+            position: absolute;
+            inset: -8px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            opacity: .3;
+            animation: ring-pulse 2s infinite;
+        }
+
+        @keyframes ring-pulse {
+            0% { transform: scale(1); opacity: .3; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        .dyn-schema {
+            width: 100%;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(8px, 3vw, 20px);
+        }
+
+        .dyn-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .dyn-bar { width: 40px; border-radius: 8px; flex-shrink: 0; }
+
+        .dyn-bar-label {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .dyn-arrow { font-size: 20px; color: var(--gold); flex-shrink: 0; }
+
+        .phase-wrap { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+        .phase-row { display: flex; align-items: center; gap: 12px; }
+        .phase-label { font-size: 10px; color: var(--muted); width: 70px; }
+        .phase-sine { flex: 1; height: 30px; }
+        .phase-sine svg { width: 100%; height: 100%; }
+
+        .silence-wrap { width: 100%; height: 80px; display: flex; align-items: center; }
+        .silence-line { width: 45%; height: 2px; background: var(--gold); }
+        .silence-cut { width: 2px; height: 60px; background: var(--red); margin: 0 4px; }
+        .silence-flat { width: 45%; height: 2px; background: var(--muted); }
+
+        .spectrum-compare { width: 100%; height: 100px; position: relative; }
+        .spectrum-line { position: absolute; left: 0; right: 0; height: 2px; }
+        .spectrum-line.ref { bottom: 60px; background: var(--gold); }
+        .spectrum-line.mix { bottom: 40px; background: #007AFF; }
+        .spectrum-label { position: absolute; font-size: 10px; font-weight: 600; }
+        .spectrum-label.ref { bottom: 65px; right: 0; color: var(--gold); }
+        .spectrum-label.mix { bottom: 45px; right: 0; color: #007AFF; }
+        .spectrum-axis { position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: var(--muted); }
+        .spectrum-axis-label { position: absolute; bottom: -15px; font-size: 9px; color: var(--muted); }
+        .spectrum-axis-label.left { left: 0; }
+        .spectrum-axis-label.right { right: 0; }
+
+        .correlometer {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid var(--muted);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .correlometer-needle {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            width: 3px;
+            height: 40px;
+            background: var(--gold);
+            transform-origin: bottom center;
+            transform: translateX(-50%) rotate(30deg);
+            border-radius: 2px;
+        }
+
+        .correlometer-center {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .correlometer-label { position: absolute; bottom: -20px; font-size: 10px; color: var(--muted); }
+        .correlometer-scale { position: absolute; font-size: 9px; color: var(--muted); }
+        .correlometer-scale.left { left: -15px; top: 50%; }
+        .correlometer-scale.right { right: -15px; top: 50%; }
+        .correlometer-scale.top { top: -15px; left: 50%; transform: translateX(-50%); }
+
+        .ab-switch { display: flex; gap: 12px; align-items: center; }
+
+        .ab-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .ab-btn.a { background: var(--gold); color: #000; }
+        .ab-btn.b { background: var(--surface-2); color: var(--muted); }
+        .ab-arrow { font-size: 24px; color: var(--gold); }
+
+        .check-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .check-text { font-size: 13px; color: var(--body); }
+
         @media (max-width: 380px) {
-            body {
-                padding-left: 13px;
-                padding-right: 13px;
-            }
-
-            .card {
-                padding: 21px 17px;
-                border-radius: 21px;
-            }
-
-            .card-title {
-                font-size: 23px;
-            }
-
-            .card-body {
-                font-size: 13px;
-            }
+            body { padding-left: 13px; padding-right: 13px; }
+            .card { padding: 21px 17px; border-radius: 21px; }
+            .card-title { font-size: 23px; }
+            .card-body { font-size: 13px; }
+            .visual { padding: 18px 14px; }
+            .dyn-bar { width: 34px; }
+            .plat-bar { width: 38px; }
         }
 
         @media (min-width: 700px) {
-            body {
-                padding-top: max(35px, env(safe-area-inset-top));
-            }
-
-            .app-container {
-                max-width: 540px;
-            }
-
-            .card {
-                padding: 32px;
-            }
+            body { padding-top: max(35px, env(safe-area-inset-top)); }
+            .app-container { max-width: 540px; }
+            .card { padding: 32px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
+            *, *::before, *::after {
                 scroll-behavior: auto !important;
                 animation-duration: .01ms !important;
                 transition-duration: .01ms !important;
@@ -572,13 +799,8 @@
             <h2 id="comp-title">Модуль пройден</h2>
             <p id="comp-text">Отличная работа!</p>
 
-            <button class="restart-btn" id="restart-btn" type="button">
-                Пройти заново
-            </button>
-
-            <button class="map-btn" id="map-btn" type="button">
-                Вернуться к карте курса
-            </button>
+            <button class="restart-btn" id="restart-btn" type="button">Пройти заново</button>
+            <button class="map-btn" id="map-btn" type="button">Вернуться к карте курса</button>
         </div>
     </div>
 
@@ -591,11 +813,62 @@
     'use strict';
 
     var moduleId = new URLSearchParams(window.location.search).get('id') || '01';
-
     var lang = localStorage.getItem('appLang') || 'ru';
 
     var PROGRESS_KEY = 'progress_' + lang + '_' + moduleId;
     var COMPLETED_KEY = 'completed_' + lang + '_' + moduleId;
+
+    var UI = {
+        ru: {
+            progress: 'Прогресс обучения', loading: 'Загрузка модуля...', back: 'Назад',
+            mapBtn: 'Вернуться к карте курса', restart: 'Пройти заново',
+            errTitle: 'Не удалось загрузить модуль', errBack: 'Вернуться к карте',
+            errRegistry: 'Функция loadModule не найдена. Проверьте подключение registry.js.',
+            errNotFound: 'Модуль не найден. Проверьте файл data.js.',
+            errData: 'Произошла ошибка при обработке данных модуля.'
+        },
+        en: {
+            progress: 'Learning progress', loading: 'Loading module...', back: 'Back',
+            mapBtn: 'Back to course map', restart: 'Restart module',
+            errTitle: 'Failed to load module', errBack: 'Back to map',
+            errRegistry: 'loadModule function not found. Check registry.js.',
+            errNotFound: 'Module not found. Check data.js file.',
+            errData: 'An error occurred while processing module data.'
+        },
+        es: {
+            progress: 'Progreso de aprendizaje', loading: 'Cargando módulo...', back: 'Atrás',
+            mapBtn: 'Volver al mapa del curso', restart: 'Reiniciar módulo',
+            errTitle: 'No se pudo cargar el módulo', errBack: 'Volver al mapa',
+            errRegistry: 'No se encontró loadModule. Revisa registry.js.',
+            errNotFound: 'Módulo no encontrado. Revisa el archivo data.js.',
+            errData: 'Ocurrió un error al procesar los datos del módulo.'
+        },
+        ja: {
+            progress: '学習の進捗', loading: 'モジュールを読み込み中...', back: '戻る',
+            mapBtn: 'コースマップに戻る', restart: 'もう一度学習する',
+            errTitle: 'モジュールを読み込めませんでした', errBack: 'マップに戻る',
+            errRegistry: 'loadModule が見つかりません。registry.js を確認してください。',
+            errNotFound: 'モジュールが見つかりません。data.js を確認してください。',
+            errData: 'モジュールデータの処理中にエラーが発生しました。'
+        },
+        ko: {
+            progress: '학습 진행률', loading: '모듈 불러오는 중...', back: '뒤로',
+            mapBtn: '코스 맵으로 돌아가기', restart: '다시 학습하기',
+            errTitle: '모듈을 불러올 수 없습니다', errBack: '맵으로 돌아가기',
+            errRegistry: 'loadModule 함수를 찾을 수 없습니다. registry.js를 확인하세요.',
+            errNotFound: '모듈을 찾을 수 없습니다. data.js 파일을 확인하세요.',
+            errData: '모듈 데이터를 처리하는 중 오류가 발생했습니다.'
+        }
+    };
+
+    var ui = UI[lang] || UI.ru;
+
+    document.documentElement.lang = lang;
+    document.getElementById('progress-label').innerText = ui.progress;
+    document.getElementById('module-id-display').innerText = ui.loading;
+    document.getElementById('back-btn').setAttribute('aria-label', ui.back);
+    document.getElementById('map-btn').innerText = ui.mapBtn;
+    document.getElementById('restart-btn').innerText = ui.restart;
 
     var currentCard = 0;
     var answered = false;
@@ -604,17 +877,22 @@
     var completionRecorded = false;
     var isNavigatingBack = false;
 
+    /*
+     * Метка сессии прохода. После рестарта старые записи истории
+     * получают другую метку и больше не показывают старые карточки.
+     */
+    var sessionId = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+
+    function cardState(index) {
+        return { moduleCard: index, sid: sessionId };
+    }
+
     var cardElement = document.getElementById('card');
     var nextButton = document.getElementById('next-btn');
     var progressElement = document.getElementById('progress');
     var progressCount = document.getElementById('progress-count');
     var optionsContainer = document.getElementById('options');
 
-    /*
-     * Возврат на карту курса.
-     * Если модуль был открыт с карты, используем предыдущую запись истории.
-     * Если модуль открыт напрямую, открываем карту явно.
-     */
     function goToMap() {
         var previousPage = document.referrer;
         var cameFromMap = false;
@@ -622,7 +900,6 @@
         if (previousPage) {
             try {
                 var previousUrl = new URL(previousPage);
-
                 cameFromMap =
                     previousUrl.origin === window.location.origin &&
                     /\/map\.html$/.test(previousUrl.pathname);
@@ -638,11 +915,6 @@
         }
     }
 
-    /*
-     * Кнопка назад:
-     * предыдущая карточка — если мы не на первой;
-     * карта курса — если мы на первой.
-     */
     function handleBackButton() {
         if (isNavigatingBack) return;
 
@@ -658,8 +930,14 @@
     document.getElementById('back-btn').addEventListener('click', handleBackButton);
     document.getElementById('map-btn').addEventListener('click', goToMap);
 
+    /*
+     * Прогресс — самая дальняя достигнутая карточка.
+     * Листание назад не уменьшает сохранённое значение.
+     */
     function saveProgress() {
-        localStorage.setItem(PROGRESS_KEY, String(currentCard));
+        var saved = parseInt(localStorage.getItem(PROGRESS_KEY), 10);
+        if (isNaN(saved)) saved = 0;
+        localStorage.setItem(PROGRESS_KEY, String(Math.max(currentCard, saved)));
     }
 
     function clearProgress() {
@@ -672,7 +950,6 @@
             : 0;
 
         progressElement.style.width = percentage + '%';
-
         progressCount.textContent =
             Math.min(currentCard + 1, cards.length) + ' / ' + cards.length;
     }
@@ -693,9 +970,9 @@
     function showError(message) {
         document.querySelector('.app-container').innerHTML =
             '<div class="error-state">' +
-                '<strong>Не удалось загрузить модуль</strong>' +
+                '<strong>' + ui.errTitle + '</strong>' +
                 '<div>' + message + '</div>' +
-                '<button type="button" onclick="window.location.href=\'map.html\'">Вернуться к карте</button>' +
+                '<button type="button" onclick="window.location.href=\'map.html\'">' + ui.errBack + '</button>' +
             '</div>';
     }
 
@@ -727,22 +1004,16 @@
 
         (c.options || []).forEach(function (option, index) {
             var element = document.createElement('button');
-
             element.type = 'button';
             element.className = 'option';
             element.innerText = option;
             element.setAttribute('aria-label', option);
-
-            element.addEventListener('click', function () {
-                selectOption(index);
-            });
-
+            element.addEventListener('click', function () { selectOption(index); });
             optionsContainer.appendChild(element);
         });
 
         document.getElementById('solution-text').innerHTML = c.solution || '';
         document.getElementById('solution').classList.remove('visible');
-
         nextButton.classList.remove('visible');
 
         updateProgress();
@@ -751,7 +1022,6 @@
 
     function selectOption(index) {
         if (answered) return;
-
         answered = true;
 
         var c = cards[currentCard];
@@ -759,7 +1029,6 @@
 
         optionElements.forEach(function (element, i) {
             element.disabled = true;
-
             if (i === c.correct) {
                 element.classList.add('correct');
             } else if (i === index) {
@@ -781,15 +1050,7 @@
         window.setTimeout(function () {
             currentCard++;
 
-            /*
-             * Создаём отдельную запись истории для каждой следующей карточки.
-             * Благодаря этому системная кнопка назад возвращает на предыдущую.
-             */
-            window.history.pushState(
-                { moduleCard: currentCard },
-                '',
-                window.location.href
-            );
+            window.history.pushState(cardState(currentCard), '', window.location.href);
 
             if (currentCard >= cards.length) {
                 showCompleteScreen();
@@ -797,11 +1058,7 @@
             }
 
             renderCard();
-
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
 
             cardElement.classList.remove('fade-out');
             cardElement.classList.add('fade-in');
@@ -814,28 +1071,26 @@
     }
 
     /*
-     * Обработка системной кнопки назад браузера или телефона.
-     * Если предыдущая запись относится к карточке этого модуля,
-     * показываем именно её, не перезагружая страницу.
+     * Системная кнопка назад.
+     * Записи своей сессии — показываем карточку.
+     * Чужие/старые записи — уходим на карту.
      */
     window.addEventListener('popstate', function (event) {
         var state = event.state;
 
-        if (state && typeof state.moduleCard === 'number') {
-            currentCard = Math.max(0, Math.min(state.moduleCard, cards.length));
+        if (!state || state.sid !== sessionId || typeof state.moduleCard !== 'number') {
+            window.location.replace('map.html');
+            return;
+        }
 
-            isNavigatingBack = false;
+        currentCard = Math.max(0, Math.min(state.moduleCard, cards.length));
+        isNavigatingBack = false;
 
-            if (currentCard >= cards.length) {
-                showCompleteScreen();
-            } else {
-                renderCard();
-
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            }
+        if (currentCard >= cards.length) {
+            showCompleteScreen();
+        } else {
+            renderCard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     });
 
@@ -846,17 +1101,10 @@
         isNavigatingBack = false;
 
         clearProgress();
-
         localStorage.removeItem(COMPLETED_KEY);
 
-        /*
-         * Новый проход начинает новую последовательность карточек.
-         */
-        window.history.replaceState(
-            { moduleCard: 0 },
-            '',
-            window.location.href
-        );
+        sessionId = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+        window.history.replaceState(cardState(0), '', window.location.href);
 
         document.getElementById('complete-screen').style.display = 'none';
         document.getElementById('progress-section').style.display = 'block';
@@ -864,20 +1112,15 @@
         cardElement.style.display = 'block';
         nextButton.style.display = 'block';
 
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         renderCard();
     }
 
     nextButton.addEventListener('click', nextCard);
-
     document.getElementById('restart-btn').addEventListener('click', restartModule);
 
     if (typeof loadModule !== 'function') {
-        showError('Функция loadModule не найдена. Проверьте подключение registry.js.');
+        showError(ui.errRegistry);
         return;
     }
 
@@ -887,79 +1130,49 @@
             cards = getModuleCards(moduleId, lang);
 
             if (!meta || !Array.isArray(cards) || cards.length === 0) {
-                showError('Модуль ' + moduleId + ' не найден. Проверьте файл data.js.');
+                showError(ui.errNotFound);
                 return;
             }
 
             document.getElementById('module-id-display').innerText =
-                meta.moduleName || ('Модуль ' + moduleId);
+                meta.moduleName || ('Module ' + moduleId);
 
-            nextButton.innerText = meta.nextBtn || 'Далее';
+            nextButton.innerText = meta.nextBtn || ui.progress;
+            document.getElementById('sol-label').innerText = meta.solutionLabel || 'Solution';
+            document.getElementById('comp-title').innerText = meta.completeTitle || 'Module complete';
+            document.getElementById('comp-text').innerText = meta.completeText || 'Great job!';
 
-            document.getElementById('sol-label').innerText =
-                meta.solutionLabel || 'Объяснение';
+            if (meta.backText) {
+                document.getElementById('map-btn').innerText = meta.backText;
+            }
 
-            document.getElementById('comp-title').innerText =
-                meta.completeTitle || 'Модуль пройден';
-
-            document.getElementById('comp-text').innerText =
-                meta.completeText || 'Отличная работа!';
-
-            /*
-             * Восстанавливаем сохранённый прогресс.
-             */
             if (localStorage.getItem(COMPLETED_KEY) === '1') {
                 completionRecorded = true;
                 currentCard = 0;
-
-                window.history.replaceState(
-                    { moduleCard: 0 },
-                    '',
-                    window.location.href
-                );
-
+                window.history.replaceState(cardState(0), '', window.location.href);
                 showCompleteScreen();
                 return;
             }
 
-            var savedProgress = parseInt(
-                localStorage.getItem(PROGRESS_KEY),
-                10
-            );
+            var savedProgress = parseInt(localStorage.getItem(PROGRESS_KEY), 10);
 
-            if (
-                !isNaN(savedProgress) &&
-                savedProgress > 0 &&
-                savedProgress < cards.length
-            ) {
+            if (!isNaN(savedProgress) && savedProgress > 0 && savedProgress < cards.length) {
                 currentCard = savedProgress;
             } else {
                 currentCard = 0;
             }
 
-            /*
-             * Формируем историю карточек до восстановленной позиции.
-             * Поэтому кнопка назад работает и после повторного открытия модуля.
-             */
-            window.history.replaceState(
-                { moduleCard: 0 },
-                '',
-                window.location.href
-            );
+            window.history.replaceState(cardState(0), '', window.location.href);
 
             for (var i = 1; i <= currentCard; i++) {
-                window.history.pushState(
-                    { moduleCard: i },
-                    '',
-                    window.location.href
-                );
+                window.history.pushState(cardState(i), '', window.location.href);
             }
 
             renderCard();
 
         } catch (error) {
             console.error('Module loading error:', error);
-            showError('Произошла ошибка при обработке данных модуля.');
+            showError(ui.errData);
         }
     });
 
