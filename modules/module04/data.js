@@ -344,7 +344,7 @@ const MODULE04_DATA = {
     moduleName: "Módulo 04",
     moduleTitle: "Planificación del mix",
     completeTitle: "Módulo completado",
-    completeText: "¡Buen trabajo! Vuelve al mapa del курса.",
+    completeText: "¡Buen trabajo! Vuelve al mapa del curso.",
     backText: "Volver al mapa del curso",
     nextBtn: "Siguiente",
     solutionLabel: "Solución",
@@ -698,20 +698,20 @@ function getModule04Meta(lang) {
 function getModule04Cards(lang) {
   const data = MODULE04_DATA[lang] || MODULE04_DATA.ru;
   const visuals = m04Visuals(lang);
-  
+
   return data.cards.map((card, idx) => {
     const indexedOptions = card.options.map((opt, i) => ({
       text: opt,
       isCorrect: i === card.correct
     }));
-    
+
     for (let i = indexedOptions.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
     }
-    
+
     const newCorrectIndex = indexedOptions.findIndex(o => o.isCorrect);
-    
+
     return {
       title: card.title,
       body: card.body,
