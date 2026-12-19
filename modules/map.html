@@ -15,17 +15,19 @@
         :root {
             color-scheme: dark;
             --bg: #000000;
-            --surface: #1C1C1E;
-            --surface-hover: #2C2C2E;
-            --border: rgba(255, 255, 255, .10);
-            --border-active: rgba(255, 215, 0, .65);
+            --surface: #0d0d0d;
+            --surface-hover: #1a1a1a;
+            --border: rgba(255, 255, 255, .08);
+            --border-active: rgba(255, 204, 0, .65);
+            --border-gold: rgba(255, 204, 0, .35);
             --text: #ffffff;
-            --muted: #8E8E93;
-            --gold: #FFD700;
-            --gold-light: #FFE55C;
+            --muted: #888888;
+            --gold: #FFCC00;
+            --gold-light: #FFE066;
             --gold-deep: #B8860B;
             --green: #34C759;
-            --radius: 19px;
+            --radius: 20px;
+            --radius-sm: 14px;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-tap-highlight-color: transparent; }
@@ -41,17 +43,15 @@
                 max(28px, env(safe-area-inset-bottom));
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             color: var(--text);
-            background:
-                radial-gradient(ellipse at 50% -15%, rgba(255, 215, 0, .10), transparent 55%),
-                radial-gradient(ellipse at 100% 55%, rgba(184, 134, 11, .06), transparent 45%),
-                var(--bg);
+            background: var(--bg);
+            overflow-x: hidden;
         }
 
         button { font: inherit; }
 
         ::-webkit-scrollbar { width: 9px; height: 9px; }
         ::-webkit-scrollbar-track { background: #0d0d0f; }
-        ::-webkit-scrollbar-thumb { background: #3A3A3C; border-radius: 9px; border: 2px solid #0d0d0f; }
+        ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 9px; border: 2px solid #0d0d0f; }
         ::-webkit-scrollbar-thumb:hover { background: var(--gold-deep); }
 
         .back-btn:focus-visible,
@@ -60,7 +60,52 @@
             outline-offset: 3px;
         }
 
-        .app-container { width: 100%; max-width: 560px; margin: 0 auto; }
+        /* ===== Слой искр ===== */
+        .sparks {
+            position: fixed; inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .spark {
+            position: absolute;
+            border-radius: 50%;
+            background: #FFCC00;
+            box-shadow: 0 0 5px 1px rgba(255,204,0,0.6), 0 0 10px 2px rgba(255,170,0,0.25);
+            opacity: 0;
+            animation: sparkFloat linear infinite;
+            will-change: transform, opacity;
+        }
+        @keyframes sparkFloat {
+            0%   { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0; }
+            10%  { opacity: 0.65; }
+            50%  { transform: translate3d(var(--drift, 0px), -50vh, 0) scale(1); opacity: 0.5; }
+            90%  { opacity: 0.22; }
+            100% { transform: translate3d(calc(var(--drift, 0px) * 1.6), -110vh, 0) scale(0.2); opacity: 0; }
+        }
+        .spark.big {
+            background: radial-gradient(circle, #fff8cc 0%, #FFCC00 55%, rgba(255,204,0,0) 100%);
+            box-shadow: 0 0 12px 4px rgba(255,204,0,0.4);
+            animation-name: sparkFloatBig;
+        }
+        @keyframes sparkFloatBig {
+            0%   { transform: translate3d(0,0,0) scale(0.3); opacity: 0; }
+            15%  { opacity: 0.75; }
+            50%  { transform: translate3d(var(--drift, 0px), -45vh, 0) scale(1); opacity: 0.6; }
+            100% { transform: translate3d(calc(var(--drift, 0px) * 1.4), -105vh, 0) scale(0.3); opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .spark { animation: none; opacity: 0.25; }
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+        }
 
         .header { display: flex; align-items: center; gap: 14px; margin-bottom: 25px; padding-top: 5px; }
 
@@ -72,7 +117,7 @@
             cursor: pointer; transition: .2s ease;
         }
 
-        .back-btn:hover { border-color: rgba(255,215,0,.30); background: var(--surface-hover); }
+        .back-btn:hover { border-color: var(--border-gold); background: var(--surface-hover); }
         .back-btn:active { transform: scale(.94); background: var(--surface-hover); }
         .back-btn svg { width: 19px; height: 19px; }
 
@@ -88,8 +133,12 @@
 
         .progress-overview {
             margin-bottom: 22px; padding: 17px;
-            border: 1px solid var(--border); border-radius: 19px;
-            background: linear-gradient(135deg, rgba(255, 215, 0, .10), rgba(28, 28, 30, .72));
+            border: 1px solid var(--border-gold); border-radius: var(--radius);
+            background: linear-gradient(135deg, rgba(255, 204, 0, .10), rgba(13, 13, 13, .8));
+            box-shadow:
+                inset 0 1px 1px rgba(255,255,255,0.06),
+                0 0 16px rgba(255,204,0,0.12),
+                0 0 36px rgba(255,204,0,0.05);
         }
 
         .overview-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -101,7 +150,7 @@
         .progress-fill {
             height: 100%; width: 0%; border-radius: inherit;
             background: linear-gradient(90deg, var(--gold-deep), var(--gold));
-            box-shadow: 0 0 12px rgba(255,215,0,.40);
+            box-shadow: 0 0 12px rgba(255,204,0,.40);
             transition: width .35s ease;
         }
 
@@ -115,16 +164,23 @@
             position: relative; min-width: 0; min-height: 119px;
             padding: 15px 13px;
             display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
-            text-align: left; border: 1px solid var(--border); border-radius: var(--radius);
-            background: linear-gradient(145deg, #202023, #141416 78%);
+            text-align: left; border: 1px solid var(--border); border-radius: var(--radius-sm);
+            background: linear-gradient(145deg, #151517, #0d0d0f 78%);
             cursor: pointer;
-            transition: transform .2s ease, border-color .2s ease, background .2s ease;
+            transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
         }
 
         .module-card:active { transform: scale(.975); }
-        .module-card.active { border-color: rgba(255,215,0,.35); }
-        .module-card.active:hover { border-color: var(--border-active); background: linear-gradient(145deg, #2a2a2e, #1a1a1d 78%); }
-        .module-card.completed { border-color: rgba(52,199,89,.35); background: linear-gradient(145deg, rgba(20, 45, 30, .55), #141416 78%); }
+        .module-card.active { border-color: var(--border-gold); }
+        .module-card.active:hover {
+            border-color: var(--border-active);
+            background: linear-gradient(145deg, #1d1d20, #111113 78%);
+            box-shadow: 0 0 16px rgba(255,204,0,0.14), 0 0 36px rgba(255,204,0,0.06);
+        }
+        .module-card.completed {
+            border-color: rgba(52,199,89,.35);
+            background: linear-gradient(145deg, rgba(20, 45, 30, .55), #0d0d0f 78%);
+        }
         .module-card.completed:hover { border-color: rgba(52,199,89,.65); }
         .module-card.locked { opacity: .43; cursor: not-allowed; }
         .module-card.locked:active { transform: none; }
@@ -132,7 +188,7 @@
         .module-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
         .module-number { color: #a0a0a8; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; }
 
-        .module-indicator { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 9px rgba(255,215,0,.5); }
+        .module-indicator { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 9px rgba(255,204,0,.6); }
         .completed .module-indicator { background: var(--green); box-shadow: 0 0 9px rgba(52,199,89,.4); }
         .locked .module-indicator { background: #6E6E73; box-shadow: none; }
 
@@ -170,6 +226,8 @@
 </head>
 
 <body>
+<div class="sparks" id="sparks"></div>
+
 <div class="app-container">
 
     <header class="header">
@@ -215,79 +273,88 @@
 
 var lang = localStorage.getItem('appLang') || 'ru';
 
-var supportedLanguages = ['ru', 'en', 'es', 'ja', 'ko'];
+var supportedLanguages = ['ru', 'en', 'ja'];
 if (!supportedLanguages.includes(lang)) lang = 'ru';
+
+/* ===== Искры ===== */
+(function initSparks() {
+    var container = document.getElementById('sparks');
+    if (!container) return;
+    var COUNT = 45;
+    for (var i = 0; i < COUNT; i++) {
+        var s = document.createElement('div');
+        s.className = 'spark' + (Math.random() < 0.18 ? ' big' : '');
+
+        var size = s.classList.contains('big')
+            ? (4 + Math.random() * 4.5)
+            : (1 + Math.random() * 1.8);
+
+        s.style.width  = size + 'px';
+        s.style.height = size + 'px';
+        s.style.left   = (Math.random() * 100) + 'vw';
+        s.style.bottom = (-10 - Math.random() * 40) + 'px';
+
+        var duration = 8 + Math.random() * 12;
+        s.style.animationDuration = duration + 's';
+        s.style.animationDelay    = (-Math.random() * duration) + 's';
+        s.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+
+        container.appendChild(s);
+    }
+})();
 
 var mapTitles = {
     ru: 'Карта курса',
     en: 'Course Map',
-    es: 'Mapa del curso',
-    ja: 'コースマップ',
-    ko: '코스 맵'
+    ja: 'コースマップ'
 };
 
 var mapSubtitles = {
     ru: 'Твой путь к профессиональному звучанию',
     en: 'Your path to professional sound',
-    es: 'Tu camino hacia un sonido profesional',
-    ja: 'プロフェッショナルなサウンドへの道',
-    ko: '프로페셔널 사운드로 가는 길'
+    ja: 'プロフェッショナルなサウンドへの道'
 };
 
 var overviewLabels = {
     ru: 'Общий прогресс курса',
     en: 'Overall course progress',
-    es: 'Progreso general del curso',
-    ja: 'コース全体の進捗',
-    ko: '전체 과정 진행률'
+    ja: 'コース全体の進捗'
 };
 
 var modulesHeadings = {
     ru: 'Модули курса',
     en: 'Course modules',
-    es: 'Módulos del curso',
-    ja: 'コースモジュール',
-    ko: '강의 모듈'
+    ja: 'コースモジュール'
 };
 
 var moduleCountLabels = {
     ru: '52 модуля',
     en: '52 modules',
-    es: '52 módulos',
-    ja: '52 モジュール',
-    ko: '52개 모듈'
+    ja: '52 モジュール'
 };
 
 var modulePrefix = {
     ru: 'МОДУЛЬ',
     en: 'MODULE',
-    es: 'MÓDULO',
-    ja: 'モジュール',
-    ko: '모듈'
+    ja: 'モジュール'
 };
 
 var backLabels = {
     ru: 'Назад',
     en: 'Back',
-    es: 'Atrás',
-    ja: '戻る',
-    ko: '뒤로'
+    ja: '戻る'
 };
 
 var emptyLabels = {
     ru: 'Модули пока недоступны.',
     en: 'Modules are not available yet.',
-    es: 'Los módulos aún no están disponibles.',
-    ja: 'モジュールはまだ利用できません。',
-    ko: '아직 모듈을 사용할 수 없습니다.'
+    ja: 'モジュールはまだ利用できません。'
 };
 
 var registryErrorLabels = {
     ru: 'Не удалось загрузить registry.js',
     en: 'Could not load registry.js',
-    es: 'No se pudo cargar registry.js',
-    ja: 'registry.js を読み込めませんでした',
-    ko: 'registry.js를 불러올 수 없습니다'
+    ja: 'registry.js を読み込めませんでした'
 };
 
 var moduleNames = {
@@ -297,21 +364,15 @@ var moduleNames = {
     en: {
         1:'Sound Physics',2:'Project Setup',3:'Reference Tracks',4:'Mix Planning',5:'Gain Staging',6:'Top-Down Mixing',7:'Microphone Types',8:'Recording Process',9:'Working with Artist',10:'Vocal Health',11:'Comping',12:'Restoration',13:'Diagnostics',14:'Noise Reduction',15:'EQ Basics',16:'Spectral EQ',17:'Analog EQ',18:'De-essing',19:'Multing',20:'Compression Basics',21:'Compressor Types',22:'Multiband',23:'Pitch Correction',24:'Saturation',25:'Vocal Riding',26:'Reverb',27:'Delays',28:'Modulation',29:'Stereo Imaging',30:'3D Positioning',31:'Sidechain Ducking',32:'Mix Planes',33:'Pitch Shifting',34:'Vocoders',35:'Vocal Arrangement',36:'Layering',37:'Phase & Mono',38:'Bus Processing',39:'Problem Vocals',40:'Inside-Out',41:'Automation',42:'Timing & Groove',43:'Chain Building',44:'Genre Presets',45:'Genre Specifics',46:'Reference Matching',47:'Decision Making',48:'Blind Tests',49:'Limitations',50:'Psychology & Final',51:'Final Practice',52:'Checklist & Delivery'
     },
-    es: {
-        1:'Física del sonido',2:'Preparación del proyecto',3:'Pistas de referencia',4:'Planificación de la mezcla',5:'Gain Staging',6:'Top-Down Mixing',7:'Tipos de micrófono',8:'Proceso de grabación',9:'Trabajo con el artista',10:'Salud vocal',11:'Comping',12:'Restauración',13:'Diagnóstico',14:'Reducción de ruido',15:'Fundamentos de EQ',16:'EQ espectral',17:'EQ analógico',18:'De-essing',19:'Multing',20:'Fundamentos de compresión',21:'Tipos de compresor',22:'Multibanda',23:'Afinación',24:'Saturación',25:'Vocal Riding',26:'Reverberación',27:'Delays',28:'Modulación',29:'Imagen estéreo',30:'Posicionamiento 3D',31:'Sidechain',32:'Planos de mezcla',33:'Desplazamiento de tono',34:'Vocoders',35:'Arreglo vocal',36:'Layering',37:'Fase y mono',38:'Procesamiento de bus',39:'Voces problemáticas',40:'Inside-Out',41:'Automatización',42:'Timing y groove',43:'Construcción de cadena',44:'Presets de género',45:'Especificidad de género',46:'Reference Matching',47:'Toma de decisiones',48:'Pruebas a ciegas',49:'Limitaciones',50:'Psicología y final',51:'Práctica final',52:'Checklist y entrega'
-    },
     ja: {
         1:'音の物理学',2:'プロジェクト準備',3:'リファレンス曲',4:'ミックスの計画',5:'ゲインステージング',6:'トップダウンミキシング',7:'マイクの種類',8:'録音プロセス',9:'アーティストとの仕事',10:'ボーカルの健康',11:'コンピング',12:'修復',13:'診断',14:'ノイズ除去',15:'EQの基礎',16:'スペクトラルEQ',17:'アナログEQ',18:'ディエッシング',19:'マルティング',20:'コンプレッションの基礎',21:'コンプレッサーの種類',22:'マルチバンド',23:'ピッチ補正',24:'サチュレーション',25:'ボーカルライディング',26:'リバーブ',27:'ディレイ',28:'モジュレーション',29:'ステレオイメージ',30:'3Dポジショニング',31:'サイドチェイン',32:'ミックスプレーン',33:'ピッチシフト',34:'ボコーダー',35:'ボーカルアレンジ',36:'レイヤリング',37:'位相とモノラル',38:'バス処理',39:'問題のあるボーカル',40:'インサイドアウト',41:'オートメーション',42:'タイミングとグルーヴ',43:'チェーンの構築',44:'ジャンル別プリセット',45:'ジャンル別の特性',46:'リファレンスマッチング',47:'意思決定',48:'ブラインドテスト',49:'制限',50:'心理学と最終仕上げ',51:'最終実践',52:'チェックリストと提出'
-    },
-    ko: {
-        1:'소리의 물리학',2:'프로젝트 준비',3:'레퍼런스 트랙',4:'믹스 계획',5:'게인 스테이징',6:'톱다운 믹싱',7:'마이크 종류',8:'녹음 과정',9:'아티스트와의 작업',10:'보컬 건강',11:'컴핑',12:'복원',13:'진단',14:'노이즈 제거',15:'EQ 기초',16:'스펙트럴 EQ',17:'아날로그 EQ',18:'디에싱',19:'멀팅',20:'컴프레션 기초',21:'컴프레서 종류',22:'멀티밴드',23:'피치 보정',24:'새추레이션',25:'보컬 라이딩',26:'리버브',27:'딜레이',28:'모듈레이션',29:'스테레오 이미지',30:'3D 포지셔닝',31:'사이드체인',32:'믹스 플레인',33:'피치 시프트',34:'보코더',35:'보컬 어레인지',36:'레이어링',37:'위상과 모노',38:'버스 처리',39:'문제 있는 보컬',40:'인사이드 아웃',41:'오토메이션',42:'타이밍과 그루브',43:'체인 구축',44:'장르별 프리셋',45:'장르별 특성',46:'레퍼런스 매칭',47:'의사 결정',48:'블라인드 테스트',49:'제한 사항',50:'심리학과 최종 마무리',51:'최종 실습',52:'체크리스트와 제출'
     }
 };
 
-var soonLabels = { ru:'Скоро', en:'Soon', es:'Pronto', ja:'近日', ko:'곧' };
-var startLabels = { ru:'Начать', en:'Start', es:'Empezar', ja:'開始', ko:'시작' };
-var continueLabels = { ru:'Продолжить', en:'Continue', es:'Continuar', ja:'続ける', ko:'계속' };
-var completedLabels = { ru:'Пройдено', en:'Completed', es:'Completado', ja:'完了', ko:'완료' };
+var soonLabels = { ru:'Скоро', en:'Soon', ja:'近日' };
+var startLabels = { ru:'Начать', en:'Start', ja:'開始' };
+var continueLabels = { ru:'Продолжить', en:'Continue', ja:'続ける' };
+var completedLabels = { ru:'Пройдено', en:'Completed', ja:'完了' };
 
 function progressKey(moduleId) { return 'progress_' + lang + '_' + moduleId; }
 function completedKey(moduleId) { return 'completed_' + lang + '_' + moduleId; }
