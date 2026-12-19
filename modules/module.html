@@ -15,17 +15,17 @@
         :root {
             color-scheme: dark;
             --bg: #000000;
-            --surface: #1C1C1E;
-            --surface-2: #2C2C2E;
-            --surface-3: #3A3A3C;
-            --gold: #FFD700;
-            --gold-soft: #FFE55C;
+            --surface: #0d0d0d;
+            --surface-2: #1a1a1a;
+            --surface-3: #242424;
+            --gold: #FFCC00;
+            --gold-soft: #FFE066;
             --gold-deep: #B8860B;
             --text: #ffffff;
-            --body: #b6b6bd;
-            --muted: #8E8E93;
-            --border: rgba(255,255,255,.10);
-            --border-gold: rgba(255,215,0,.30);
+            --body: #b0b0b0;
+            --muted: #888888;
+            --border: rgba(255,255,255,.08);
+            --border-gold: rgba(255,204,0,.35);
             --green: #34C759;
             --red: #FF3B30;
         }
@@ -53,20 +53,59 @@
                 max(30px, env(safe-area-inset-bottom));
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             color: var(--text);
-            background:
-                radial-gradient(ellipse at 50% -15%, rgba(255,215,0,.10), transparent 55%),
-                radial-gradient(ellipse at 100% 55%, rgba(184,134,11,.06), transparent 45%),
-                var(--bg);
+            background: var(--bg);
+            overflow-x: hidden;
         }
 
         button { font-family: inherit; }
 
         ::-webkit-scrollbar { width: 9px; height: 9px; }
         ::-webkit-scrollbar-track { background: #0d0d0f; }
-        ::-webkit-scrollbar-thumb { background: #3A3A3C; border-radius: 9px; border: 2px solid #0d0d0f; }
+        ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 9px; border: 2px solid #0d0d0f; }
         ::-webkit-scrollbar-thumb:hover { background: var(--gold-deep); }
 
+        /* ===== Слой искр ===== */
+        .sparks {
+            position: fixed; inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .spark {
+            position: absolute;
+            border-radius: 50%;
+            background: #FFCC00;
+            box-shadow: 0 0 5px 1px rgba(255,204,0,0.6), 0 0 10px 2px rgba(255,170,0,0.25);
+            opacity: 0;
+            animation: sparkFloat linear infinite;
+            will-change: transform, opacity;
+        }
+        @keyframes sparkFloat {
+            0%   { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0; }
+            10%  { opacity: 0.65; }
+            50%  { transform: translate3d(var(--drift, 0px), -50vh, 0) scale(1); opacity: 0.5; }
+            90%  { opacity: 0.22; }
+            100% { transform: translate3d(calc(var(--drift, 0px) * 1.6), -110vh, 0) scale(0.2); opacity: 0; }
+        }
+        .spark.big {
+            background: radial-gradient(circle, #fff8cc 0%, #FFCC00 55%, rgba(255,204,0,0) 100%);
+            box-shadow: 0 0 12px 4px rgba(255,204,0,0.4);
+            animation-name: sparkFloatBig;
+        }
+        @keyframes sparkFloatBig {
+            0%   { transform: translate3d(0,0,0) scale(0.3); opacity: 0; }
+            15%  { opacity: 0.75; }
+            50%  { transform: translate3d(var(--drift, 0px), -45vh, 0) scale(1); opacity: 0.6; }
+            100% { transform: translate3d(calc(var(--drift, 0px) * 1.4), -105vh, 0) scale(0.3); opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .spark { animation: none; opacity: 0.25; }
+        }
+
         .app-container {
+            position: relative;
+            z-index: 1;
             width: 100%;
             max-width: 520px;
             margin: 0 auto;
@@ -155,17 +194,20 @@
             width: 0;
             border-radius: inherit;
             background: linear-gradient(90deg, var(--gold-deep), var(--gold));
-            box-shadow: 0 0 14px rgba(255,215,0,.45);
+            box-shadow: 0 0 14px rgba(255,204,0,.45);
             transition: width .4s ease;
         }
 
         .card {
             padding: 25px 22px;
             overflow: hidden;
-            border: 1px solid var(--border);
-            border-radius: 25px;
-            background: linear-gradient(145deg, #202023, #141416 78%);
-            box-shadow: 0 18px 55px rgba(0,0,0,.55);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            background: linear-gradient(145deg, #151517, #0d0d0f 78%);
+            box-shadow:
+                inset 0 1px 1px rgba(255,255,255,0.06),
+                0 0 16px rgba(255,204,0,0.14),
+                0 0 36px rgba(255,204,0,0.06);
             transition: opacity .3s ease, transform .3s ease;
         }
 
@@ -219,11 +261,11 @@
             overflow: hidden;
             padding: 22px 20px;
             margin-bottom: 23px;
-            border: 1px solid rgba(255,215,0,.12);
-            border-radius: 19px;
+            border: 1px solid rgba(255,204,0,.14);
+            border-radius: 14px;
             background:
-                radial-gradient(ellipse at center, rgba(255,215,0,.07), transparent 75%),
-                #0a0a0c;
+                radial-gradient(ellipse at center, rgba(255,204,0,.07), transparent 75%),
+                #050505;
         }
 
         .visual:empty { display: none; }
@@ -249,7 +291,7 @@
             position: relative;
             padding: 15px 16px;
             border: 1px solid var(--border);
-            border-radius: 15px;
+            border-radius: 14px;
             background: var(--surface-2);
             color: #c9c9d1;
             font-size: 13px;
@@ -261,7 +303,7 @@
         }
 
         .option:hover:not(:disabled) {
-            background: rgba(255,215,0,.08);
+            background: rgba(255,204,0,.08);
             border-color: var(--border-gold);
         }
 
@@ -290,7 +332,7 @@
             opacity: 0;
             border-left: 3px solid var(--gold);
             border-radius: 0 13px 13px 0;
-            background: rgba(255,215,0,.06);
+            background: rgba(255,204,0,.06);
             color: var(--body);
             font-size: 13px;
             line-height: 1.7;
@@ -320,22 +362,22 @@
             padding: 16px 20px;
             margin-top: 17px;
             border: 0;
-            border-radius: 17px;
+            border-radius: 40px;
             font-size: 14px;
-            font-weight: 800;
+            font-weight: 700;
             cursor: pointer;
             color: #000;
-            background: linear-gradient(110deg, var(--gold), #FFC400);
-            box-shadow: 0 8px 25px rgba(255,215,0,.20);
+            background: var(--gold);
+            box-shadow: 0 8px 25px rgba(255,204,0,.22);
             transition: transform .2s ease, opacity .2s ease, box-shadow .2s ease;
         }
 
         .next-btn { opacity: 0; pointer-events: none; }
         .next-btn.visible { opacity: 1; pointer-events: auto; }
-        .next-btn:active, .restart-btn:active { transform: scale(.98); }
+        .next-btn:active, .restart-btn:active { transform: scale(.97); }
 
         .next-btn:hover, .restart-btn:hover {
-            box-shadow: 0 10px 30px rgba(255,215,0,.32);
+            box-shadow: 0 10px 30px rgba(255,204,0,.35);
         }
 
         .complete-screen { animation: slideIn .4s ease; }
@@ -344,7 +386,7 @@
             padding: 30px 22px;
             text-align: center;
             border: 1px solid rgba(52,199,89,.28);
-            border-radius: 24px;
+            border-radius: 20px;
             background:
                 radial-gradient(ellipse at 50% 0%, rgba(52,199,89,.12), transparent 70%),
                 var(--surface);
@@ -358,7 +400,7 @@
             justify-content: center;
             margin: 0 auto 20px;
             border: 1px solid rgba(52,199,89,.35);
-            border-radius: 22px;
+            border-radius: 20px;
             background: rgba(52,199,89,.10);
             color: var(--green);
         }
@@ -384,7 +426,7 @@
             min-height: 50px;
             margin-top: 10px;
             border: 1px solid var(--border);
-            border-radius: 16px;
+            border-radius: 40px;
             background: var(--surface-2);
             color: var(--text);
             font-size: 13px;
@@ -427,7 +469,7 @@
         /* Визуалы карточек */
         .meter-wrap { display: flex; align-items: center; gap: 16px; }
         .meter { width: 24px; height: 120px; background: var(--surface-2); border-radius: 12px; position: relative; overflow: hidden; }
-        .meter-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 85%; background: linear-gradient(to top, #34C759 0%, #34C759 55%, #FFD700 55%, #FFD700 75%, #FF3B30 75%, #FF3B30 100%); border-radius: 12px; }
+        .meter-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 85%; background: linear-gradient(to top, #34C759 0%, #34C759 55%, #FFCC00 55%, #FFCC00 75%, #FF3B30 75%, #FF3B30 100%); border-radius: 12px; }
         .meter-markers { display: flex; flex-direction: column; justify-content: space-between; height: 120px; font-size: 10px; color: var(--muted); }
         .meter-markers span.top { color: var(--red); font-weight: 600; }
         .meter-markers span.mid { color: var(--gold); font-weight: 600; }
@@ -444,7 +486,7 @@
         .plat-val { font-size: 10px; color: var(--gold); font-weight: 700; }
         .plat-name { font-size: 9px; color: var(--muted); }
 
-        .timer-badge { background: rgba(255,215,0,.08); border: 2px solid var(--gold); border-radius: 16px; padding: 14px 28px; font-size: 18px; color: var(--gold); font-weight: 700; }
+        .timer-badge { background: rgba(255,204,0,.08); border: 2px solid var(--gold); border-radius: 16px; padding: 14px 28px; font-size: 18px; color: var(--gold); font-weight: 700; }
 
         .room-wrap { position: relative; width: 100px; height: 80px; margin: 0 auto; }
         .room-box { width: 100%; height: 100%; border: 2px solid var(--muted); border-radius: 8px; }
@@ -460,7 +502,7 @@
         .mode-label { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--red); white-space: nowrap; }
 
         .pink-noise { width: 100%; height: 80px; position: relative; overflow: hidden; }
-        .noise-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 100%; background: linear-gradient(to top, rgba(255,215,0,.3), transparent); clip-path: polygon(0 70%, 8% 55%, 16% 62%, 24% 48%, 32% 58%, 40% 42%, 48% 52%, 56% 38%, 64% 48%, 72% 35%, 80% 45%, 88% 32%, 96% 40%, 100% 38%, 100% 100%, 0 100%); }
+        .noise-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 100%; background: linear-gradient(to top, rgba(255,204,0,.3), transparent); clip-path: polygon(0 70%, 8% 55%, 16% 62%, 24% 48%, 32% 58%, 40% 42%, 48% 52%, 56% 38%, 64% 48%, 72% 35%, 80% 45%, 88% 32%, 96% 40%, 100% 38%, 100% 100%, 0 100%); }
         .noise-label { position: absolute; top: 8px; left: 8px; font-size: 10px; color: var(--gold); font-weight: 600; }
 
         .mono-pill { background: var(--gold); color: #000; padding: 12px 32px; border-radius: 20px; font-size: 14px; font-weight: 700; letter-spacing: 1px; }
@@ -519,7 +561,7 @@
 
         @media (max-width: 380px) {
             body { padding-left: 13px; padding-right: 13px; }
-            .card { padding: 21px 17px; border-radius: 21px; }
+            .card { padding: 21px 17px; border-radius: 18px; }
             .card-title { font-size: 23px; }
             .card-body { font-size: 13px; }
             .visual { padding: 18px 14px; }
@@ -544,6 +586,8 @@
 </head>
 
 <body>
+<div class="sparks" id="sparks"></div>
+
 <div class="app-container">
 
     <div class="card-header">
@@ -614,10 +658,37 @@
 (function () {
     'use strict';
 
+    /* ===== Искры ===== */
+    (function initSparks() {
+        var container = document.getElementById('sparks');
+        if (!container) return;
+        var COUNT = 45;
+        for (var i = 0; i < COUNT; i++) {
+            var s = document.createElement('div');
+            s.className = 'spark' + (Math.random() < 0.18 ? ' big' : '');
+
+            var size = s.classList.contains('big')
+                ? (4 + Math.random() * 4.5)
+                : (1 + Math.random() * 1.8);
+
+            s.style.width  = size + 'px';
+            s.style.height = size + 'px';
+            s.style.left   = (Math.random() * 100) + 'vw';
+            s.style.bottom = (-10 - Math.random() * 40) + 'px';
+
+            var duration = 8 + Math.random() * 12;
+            s.style.animationDuration = duration + 's';
+            s.style.animationDelay    = (-Math.random() * duration) + 's';
+            s.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+
+            container.appendChild(s);
+        }
+    })();
+
     var moduleId = new URLSearchParams(window.location.search).get('id') || '01';
     var lang = localStorage.getItem('appLang') || 'ru';
 
-    var supportedLanguages = ['ru', 'en', 'es', 'ja', 'ko'];
+    var supportedLanguages = ['ru', 'en', 'ja'];
     if (!supportedLanguages.includes(lang)) lang = 'ru';
 
     var PROGRESS_KEY = 'progress_' + lang + '_' + moduleId;
@@ -640,14 +711,6 @@
             errNotFound: 'Module not found. Check data.js file.',
             errData: 'An error occurred while processing module data.'
         },
-        es: {
-            progress: 'Progreso de aprendizaje', loading: 'Cargando módulo...', back: 'Atrás',
-            mapBtn: 'Volver al mapa del curso', restart: 'Reiniciar módulo',
-            errTitle: 'No se pudo cargar el módulo', errBack: 'Volver al mapa',
-            errRegistry: 'No se encontró la función loadModule. Revisa registry.js.',
-            errNotFound: 'Módulo no encontrado. Revisa el archivo data.js.',
-            errData: 'Ocurrió un error al procesar los datos del módulo.'
-        },
         ja: {
             progress: '学習の進捗', loading: 'モジュールを読み込み中...', back: '戻る',
             mapBtn: 'コースマップに戻る', restart: 'もう一度学習する',
@@ -655,14 +718,6 @@
             errRegistry: 'loadModule 関数が見つかりません。registry.js を確認してください。',
             errNotFound: 'モジュールが見つかりません。data.js を確認してください。',
             errData: 'モジュールデータの処理中にエラーが発生しました。'
-        },
-        ko: {
-            progress: '학습 진행률', loading: '모듈 불러오는 중...', back: '뒤로',
-            mapBtn: '코스 맵으로 돌아가기', restart: '다시 학습하기',
-            errTitle: '모듈을 불러올 수 없습니다', errBack: '맵으로 돌아가기',
-            errRegistry: 'loadModule 함수를 찾을 수 없습니다. registry.js를 확인하세요.',
-            errNotFound: '모듈을 찾을 수 없습니다. data.js 파일을 확인하세요.',
-            errData: '모듈 데이터를 처리하는 중 오류가 발생했습니다.'
         }
     };
 
@@ -694,7 +749,6 @@
     var progressCount = document.getElementById('progress-count');
     var optionsContainer = document.getElementById('options');
 
-    /* Всегда явный возврат в карту, без history.back() */
     function goToMap() {
         window.location.replace('map.html');
     }
@@ -708,12 +762,6 @@
     document.getElementById('back-btn').addEventListener('click', handleBackButton);
     document.getElementById('map-btn').addEventListener('click', goToMap);
 
-    /*
-     * Прогресс = количество пройденных карточек.
-     * currentCard — индекс текущей карточки (0-based).
-     * На карточке 0 пройдено 0, на карточке N пройдено N.
-     * Никогда не уменьшается.
-     */
     function saveProgress() {
         var saved = parseInt(localStorage.getItem(PROGRESS_KEY), 10);
         if (isNaN(saved)) saved = 0;
@@ -749,7 +797,6 @@
         document.getElementById('complete-screen').style.display = 'block';
     }
 
-    /* Безопасный показ ошибки без inline-обработчиков и экранирования */
     function showError(message) {
         var container = document.querySelector('.app-container');
         container.innerHTML = '';
