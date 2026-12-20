@@ -142,11 +142,11 @@ const MODULE07_DATA = {
       },
       {
         title: "Частые ошибки",
-        body: "Ошибка №1: круг в гулкой комнате — слышно всё<br>Ошибка №2: фантом на пассивную ленту через плохой патч<br>Ошибка №3: пение мимо оси — верх тускнеет<br><br>Ошибка №4: 5 см до микрофона без HPF — гул<br>Ошибка №5: выбор по цене, а не по голосу<br>Ошибка №6: апгрейд микрофона вместо обработки комнаты",
+        body: "Ошибка №1: круговая диаграмма (omni) в гулкой комнате — слышно всё<br>Ошибка №2: фантом на пассивную ленту через плохой патч<br>Ошибка №3: пение мимо оси — верх тускнеет<br><br>Ошибка №4: 5 см до микрофона без HPF — гул<br>Ошибка №5: выбор по цене, а не по голосу<br>Ошибка №6: апгрейд микрофона вместо обработки комнаты",
         question: "Самая частая ошибка выбора микрофона?",
         options: ["Слишком дешёвый микрофон", "Выбор по цене без учёта голоса и комнаты", "Слишком длинный кабель"],
         correct: 1,
-        solution: "Подбирай под голос и комнату, а не по цене<br>Круг в гулкой комнате и пение мимо оси — типичные промахи<br>Обработка комнаты важнее апгрейда микрофона"
+        solution: "Подбирай под голос и комнату, а не по цене<br>Круговая диаграмма в гулкой комнате и пение мимо оси — типичные промахи<br>Обработка комнаты важнее апгрейда микрофона"
       }
     ]
   },
@@ -186,7 +186,7 @@ const MODULE07_DATA = {
       },
       {
         title: "Ribbon Microphones",
-        body: "A ribbon mic uses a thin aluminium ribbon in a magnetic field<br>Its native pattern is figure-8, with smooth silky highs<br>Very low output: a preamp with 60-70 dB of gain is required<br><br>A passive ribbon can be damaged by phantom through bad patching<br>Active ribbons require +48V, so read the manual<br>It fears air blasts: never blow into it or leave it in a draft",
+        body: "A ribbon mic uses a thin aluminium ribbon in a magnetic field<br>Its native pattern is figure-8, with smooth silky highs<br>Very low output: a preamp with 60-70 dB of gain is required<br><br>A passive ribbon can be damaged by phantom through bad patching<br>Active ribbons require +48V, so read the manual<br>It is sensitive to air blasts: never blow into it or leave it in a draft",
         question: "What is the native pattern of a classic ribbon?",
         options: ["Cardioid", "Figure-8", "Omni"],
         correct: 1,
@@ -202,7 +202,7 @@ const MODULE07_DATA = {
       },
       {
         title: "Polar Patterns",
-        body: "Omni hears everything, is the most natural and has no proximity effect<br>Cardioid accepts the front and rejects the rear<br>Super and hypercardioid narrow the front but add a rear lobe<br>Figure-8 takes front and rear with side nulls and strong proximity<br><br>The tighter the pattern, the stronger the proximity effect<br>In a bad room a tight pattern is your friend",
+        body: "Omni hears everything, is the most natural, and has no proximity effect<br>Cardioid accepts the front and rejects the rear<br>Super and hypercardioid narrow the front but add a rear lobe<br>Figure-8 takes front and rear with side nulls and strong proximity<br><br>The tighter the pattern, the stronger the proximity effect<br>In a bad room a tight pattern is your friend",
         question: "Which pattern has no proximity effect?",
         options: ["Cardioid", "Omni", "Figure-8"],
         correct: 1,
@@ -242,7 +242,7 @@ const MODULE07_DATA = {
       },
       {
         title: "Choosing for the Task",
-        body: "Untreated room means a dynamic cardioid, up close<br>A treated room means an LDC at 15-20 cm<br>A harsh voice suits a ribbon or a tube for smoother highs<br>A dark voice suits a bright condenser for air on top<br><br>On a budget, treat the room before upgrading the mic<br>An expensive mic in a boomy room beats nothing but loses to a cheap mic in a quiet one<br>The room is part of the microphone",
+        body: "Untreated room means a dynamic cardioid, up close<br>A treated room means an LDC at 15-20 cm<br>A harsh voice suits a ribbon or a tube for smoother highs<br>A dark voice suits a bright condenser for air on top<br><br>On a budget, treat the room before upgrading the mic<br>An expensive mic in a boomy room loses to a cheap mic in a quiet one<br>The room is part of the microphone",
         question: "What should you pick for an untreated room?",
         options: ["An omni condenser", "A dynamic cardioid with close delivery", "A ribbon at a distance"],
         correct: 1,
@@ -318,7 +318,7 @@ const MODULE07_DATA = {
       },
       {
         title: "指向性",
-        body: "無指向性（omni）：すべてを拾い、最も自然で、近接効果がありません<br>単一指向性（cardioid）：正面を受け、背面を拒みます<br>超単一指向性とハイパー：正面は狭くなりますが背面のローブがあります<br>8の字：正面と背面を受け、側面にヌル、近接効果が強いです<br><br>指向性が狭いほど近接効果は強くなります<br>悪い部屋では狭い指向性が味方です",
+        body: "無指向性（omni）：すべてを拾い、最も自然で、近接効果がありません<br>単一指向性（cardioid）：正面を受け、背面を拒みます<br>スーパーカーディオイドとハイパーカーディオイド：正面は狭くなりますが背面のローブがあります<br>8の字：正面と背面を受け、側面にヌル、近接効果が強いです<br><br>指向性が狭いほど近接効果は強くなります<br>悪い部屋では狭い指向性が味方です",
         question: "近接効果がない指向性は？",
         options: ["単一指向性", "無指向性（omni）", "8の字"],
         correct: 1,
@@ -334,7 +334,7 @@ const MODULE07_DATA = {
       },
       {
         title: "近接効果",
-        body: "近接効果は近距离で歌うときの低域の持ち上がりです<br>15 cmから現れ、5 cmでは200 Hz以下が+6-10 dBになります<br>これは道具です：親密なボーカルに温かさと近さを与えます<br><br>低域が不要なら20-25 cm離れるかHPFを入れます<br>80-120 HzのHPFは声の芯を残してブームを除きます<br>距離を一定に保たないと音色が揺れます",
+        body: "近接効果は近距離で歌うときの低域の持ち上がりです<br>15 cmから現れ、5 cmでは200 Hz以下が+6-10 dBになります<br>これは道具です：親密なボーカルに温かさと近さを与えます<br><br>低域が不要なら20-25 cm離れるかHPFを入れます<br>80-120 HzのHPFは声の芯を残してブームを除きます<br>距離を一定に保たないと音色が揺れます",
         question: "近距離由来の余分な低域を除く方法は？",
         options: ["EQで低域を上げる", "離れるか80-120 HzのHPFを入れる", "より大きく歌う"],
         correct: 1,
@@ -342,7 +342,7 @@ const MODULE07_DATA = {
       },
       {
         title: "真空管とFET",
-        body: "真空管マイク：偶数次の倍音、柔らかい飽和、上質な高域<br>専用の電源と10-15分のウォームアップが必要です<br>FETマイク：クリーン、高速、低ノイズ、電源を入れてすぐ歌えます<br><br>真空管の色付けは常に長所ではありません<br>アグレッシブなポップではFETの方がクリーンなことが多いです<br>ジャズやバラードでは真空管が立体感を与えます",
+        body: "真空管マイク：偶数次の倍音、柔らかい飽和、リッチな高域<br>専用の電源と10-15分のウォームアップが必要です<br>FETマイク：クリーン、高速、低ノイズ、電源を入れてすぐ歌えます<br><br>真空管の色付けは常に長所ではありません<br>アグレッシブなポップではFETの方がクリーンなことが多いです<br>ジャズやバラードでは真空管が立体感を与えます",
         question: "真空管マイクの特徴は？",
         options: ["常に正確である", "倍音と色付け、電源とウォームアップが必要", "電源が不要"],
         correct: 1,
